@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHASE — Investments Dashboard Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            chase: {
+              navy: '#083368',
+              header: '#0B4182',
+              royal: '#005EB8',
+              bright: '#117ACA',
+              deep: '#0A4DA2',
+              sky: '#5BC0EB',
+              canvas: '#F3F6FA',
+              charcoal: '#111827',
+              muted: '#5A6577',
+              line: '#E2E8F0',
+              green: '#128842',
+              greenBg: '#E6F5EC',
+              red: '#C5221F',
+              redBg: '#FDECEC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F3F6FA;
+      color: #111827;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ===================================================================== */
+    /* TOP NAVIGATION BAR                                                    */
+    /* ===================================================================== */
+    .top-header {
+      background: linear-gradient(90deg, #07387A 0%, #0A4EA6 55%, #0D5BB8 100%);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-top: 3px solid #2A1614;
+      box-shadow: 0 2px 8px rgba(7, 56, 122, 0.22);
+    }
+
+    .header-inner {
+      width: 100%;
+      padding: 0 28px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 4px 2px;
+      flex-shrink: 0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .brand-octagon {
+      width: 21px;
+      height: 21px;
+      color: #1685F8;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-mark:hover .brand-octagon {
+      transform: rotate(45deg);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .main-nav-btn {
+      position: relative;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .main-nav-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .main-nav-btn.active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .main-nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: #FFFFFF;
+    }
+
+    .header-utilities {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .util-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .util-icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #EF4444;
+    }
+
+    .avatar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .avatar-pill:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #EEF3FA;
+      color: #083B7E;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-strip {
+      display: none;
+      background-color: #062F66;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0 16px;
+      overflow-x: auto;
+      gap: 20px;
+    }
+
+    .mobile-nav-strip .main-nav-btn {
+      height: 40px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 920px) {
+      .main-nav {
+        display: none;
+      }
+      .mobile-nav-strip {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0 14px;
+      }
+    }
+
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F6FA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-chase-royal selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVY / ROYAL BLUE HEADER BAR                                   -->
+  <!-- ===================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#top" onclick="event.preventDefault(); showToast('CHASE Investments Home');" class="brand-mark group" aria-label="Chase Home">
+        <span class="brand-wordmark">CHASE</span>
+        <svg class="brand-octagon" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <polygon points="33,4 67,4 82,19 67,33 33,33" />
+          <polygon points="96,33 96,67 81,82 67,67 67,33" />
+          <polygon points="67,96 33,96 18,81 33,67 67,67" />
+          <polygon points="4,67 4,33 19,18 33,33 33,67" />
+        </svg>
+      </a>
+
+       <nav aria-label="Main Banking Navigation" class="main-nav">
+        <button 
+    type="button" 
+    data-nav="Accounts" 
+    class="main-nav-btn active"
+    onclick="window.location.href='dashboard.html'">
+    Accounts
+</button>
+        <button
+          type="button"
+          data-nav="Pay & Transfer"
+          class="main-nav-btn"
+          onclick="window.location.href='TransferMoney.html'"
+        >
+          Pay &amp; Transfer
+        </button>
+       <button 
+    type="button" 
+    data-nav="Deposit Checks" 
+    class="main-nav-btn"
+    onclick="window.location.href='depositchecks.html'">
+    Deposit Checks
+</button>
+        <button 
+    type="button" 
+    data-nav="Invest & Trade" 
+    class="main-nav-btn"
+    onclick="window.location.href='invest&trade.html'">
+    Invest &amp; Trade
+</button>
+
+      </nav>
+
+      <div class="header-utilities">
+        <button
+          type="button"
+          onclick="openAddSymbolModal()"
+          aria-label="Search symbols"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openInfoModal('Portfolio Alerts (2)', '<div class=\'space-y-2.5 text-xs sm:text-sm text-gray-700 mt-2\'><div class=\'p-3 rounded-xl bg-emerald-50 border border-emerald-200\'><strong class=\'text-emerald-800\'>NVDA Up +2.73%:</strong> NVIDIA Corp. reached $1,167.90 (+31.04 today).</div><div class=\'p-3 rounded-xl bg-blue-50 border border-blue-200\'><strong class=\'text-chase-royal\'>Order Filled:</strong> Bought 5.000 shares of AAPL at $198.00 ($990.00).</div></div>')"
+          aria-label="Notifications"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openInfoModal('Messages & Trade Confirmations', '<p class=\'text-sm text-gray-600 mt-1\'>Your trade confirmation for <strong>Buy AAPL (Nov 27, 2026)</strong> and monthly brokerage statement are available in your document center.</p>')"
+          aria-label="Messages"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openInfoModal('J.P. Morgan Self-Directed Investing', '<div class=\'text-sm text-gray-600 space-y-2 mt-1\'><p>Account Holder: <strong class=\'text-gray-900\'>Kingsley A. (KA)</strong></p><p>Brokerage Account: <strong class=\'text-gray-900\'>Individual (...9988)</strong></p><p>Dividend Reinvestment (DRIP): <strong class=\'text-emerald-700\'>Enabled</strong></p></div>')"
+          aria-label="Profile menu KA"
+          class="avatar-pill"
+        >
+          <span class="avatar-circle">KA</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip" aria-label="Mobile Navigation">
+      <button type="button" data-nav="Accounts" class="main-nav-btn">Accounts</button>
+      <button type="button" data-nav="Pay & Transfer" class="main-nav-btn">Pay &amp; Transfer</button>
+      <button type="button" data-nav="Deposit Checks" class="main-nav-btn">Deposit Checks</button>
+      <button type="button" data-nav="Invest & Trade" class="main-nav-btn active">Invest &amp; Trade</button>
+      <button type="button" data-nav="Explore Products" class="main-nav-btn">Explore Products</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN DASHBOARD CONTAINER                                              -->
+  <!-- ===================================================================== -->
+  <main id="top" class="flex-grow max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- =================================================================== -->
+    <!-- 2. PAGE TITLE & TOP ACTION BAR                                      -->
+    <!-- =================================================================== -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-[28px] font-bold text-chase-charcoal tracking-tight leading-tight">
+          Investments
+        </h1>
+        <p class="text-sm text-chase-muted mt-0.5">
+          Your portfolio at a glance
+        </p>
+      </div>
+
+      <!-- Three Action Buttons Side-by-Side -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <!-- Primary Solid Royal Blue Button (#005EB8): Swap Arrows + Trade -->
+        <button
+          type="button"
+          onclick="openTradeModal()"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-chase-royal hover:bg-[#004C97] active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h11m0 0l-3-3m3 3l-3 3M17 16H6m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Trade</span>
+        </button>
+
+        <!-- Secondary White / Light-Blue Bordered Button: Bank Icon + Transfer money -->
+        <button
+          type="button"
+          onclick="openTransferModal()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50/70 text-chase-royal border border-[#BBD4F0] text-sm font-semibold shadow-2xs transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-6 9 6M5 10v8m5-8v8m4-8v8m5-8v8M3 20h18" />
+          </svg>
+          <span>Transfer money</span>
+        </button>
+
+        <!-- Secondary White / Light-Blue Bordered Button: Compass Icon + Explore investments -->
+        <button
+          type="button"
+          onclick="openExploreModal()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50/70 text-chase-royal border border-[#BBD4F0] text-sm font-semibold shadow-2xs transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Explore investments</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MAIN ASYMMETRIC 2-COLUMN GRID (LEFT ~68% / RIGHT ~32%)           -->
+    <!-- =================================================================== -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- ================================================================= -->
+      <!-- LEFT COLUMN (8 of 12 cols ~ 67%)                                  -->
+      <!-- ================================================================= -->
+      <div class="xl:col-span-8 space-y-5">
+
+        <!-- A) TOTAL INVESTMENT VALUE CARD -->
+        <section aria-labelledby="totalValueHeading" class="card-surface p-5 sm:p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Left Metrics Column -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 text-sm font-bold text-chase-charcoal">
+                  <h2 id="totalValueHeading">Total investment value</h2>
+                  <button
+                    type="button"
+                    onclick="showToast('Includes market value of all securities plus settled cash & buying power.')"
+                    aria-label="Total investment value info"
+                    class="w-4 h-4 rounded-full border border-chase-royal text-chase-royal text-[10px] font-bold inline-flex items-center justify-center hover:bg-blue-50 cursor-pointer"
+                  >
+                    i
+                  </button>
+                </div>
+
+                <div id="heroTotalValue" class="text-3xl sm:text-[34px] font-extrabold text-chase-charcoal tracking-tight mt-1.5 tabular-nums">
+                  $28,450.75
+                </div>
+
+                <!-- Today / Period Change -->
+                <div id="heroPeriodChange" class="flex items-center gap-1.5 text-sm font-semibold text-chase-green mt-1.5 tabular-nums">
+                  <span aria-hidden="true">&#9650;</span>
+                  <span>+$342.18 (+1.22%) Today</span>
+                </div>
+              </div>
+
+              <!-- Divider & Summary Rows -->
+              <div class="mt-5 pt-4 border-t border-chase-line space-y-3 text-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-chase-muted font-medium">Total gain / loss</span>
+                  <span id="heroTotalGain" class="font-bold text-chase-green tabular-nums">+$4,983.40 (+21.26%)</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-chase-muted font-medium">
+                    <span>Cash &amp; buying power</span>
+                    <button
+                      type="button"
+                      onclick="showToast('Settled sweep cash immediately available for equity & ETF orders.')"
+                      aria-label="Cash and buying power info"
+                      class="w-4 h-4 rounded-full border border-chase-royal text-chase-royal text-[10px] font-bold inline-flex items-center justify-center hover:bg-blue-50 cursor-pointer"
+                    >
+                      i
+                    </button>
+                  </span>
+                  <span id="heroCashValue" class="font-bold text-chase-charcoal tabular-nums">$2,150.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive SVG Line/Area Chart Column -->
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <!-- Timeframe Pill Selector -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div role="tablist" aria-label="Portfolio Value Timeframe" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                  <button type="button" data-main-tf="1D" class="main-tf-btn px-3 py-1 rounded-lg text-xs font-bold bg-chase-royal text-white shadow-2xs transition cursor-pointer">1D</button>
+                  <button type="button" data-main-tf="1W" class="main-tf-btn px-3 py-1 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">1W</button>
+                  <button type="button" data-main-tf="1M" class="main-tf-btn px-3 py-1 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">1M</button>
+                  <button type="button" data-main-tf="1Y" class="main-tf-btn px-3 py-1 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">1Y</button>
+                  <button type="button" data-main-tf="ALL" class="main-tf-btn px-3 py-1 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">ALL</button>
+                </div>
+
+                <!-- Dynamic Hover Readout Badge -->
+                <div id="chartHoverBadge" class="text-xs font-semibold text-chase-muted tabular-nums">
+                  4 PM: <span class="text-chase-charcoal font-bold">$28,450.75</span>
+                </div>
+              </div>
+
+              <!-- SVG Area Chart Container -->
+              <div class="relative w-full h-[185px] select-none">
+                <svg id="portfolioMainSvg" viewBox="0 0 540 185" class="w-full h-full overflow-visible" role="img" aria-label="Portfolio performance area chart">
+                  <defs>
+                    <linearGradient id="chaseGreenArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#128842" stop-opacity="0.24" />
+                      <stop offset="100%" stop-color="#128842" stop-opacity="0.01" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Horizontal Dashed Gridlines -->
+                  <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3">
+                    <line x1="12" y1="18" x2="466" y2="18" />
+                    <line x1="12" y1="53" x2="466" y2="53" />
+                    <line x1="12" y1="88" x2="466" y2="88" />
+                    <line x1="12" y1="123" x2="466" y2="123" />
+                    <line x1="12" y1="158" x2="466" y2="158" />
+                  </g>
+
+                  <!-- Right Y-Axis Labels -->
+                  <g id="mainChartYLabels" fill="#5A6577" font-size="11" font-weight="500" class="tabular-nums">
+                    <text x="476" y="22">$28,800</text>
+                    <text x="476" y="57">$28,400</text>
+                    <text x="476" y="92">$28,000</text>
+                    <text x="476" y="127">$27,600</text>
+                    <text x="476" y="162">$27,200</text>
+                  </g>
+
+                  <!-- Bottom X-Axis Labels -->
+                  <g id="mainChartXLabels" fill="#5A6577" font-size="11" font-weight="500" text-anchor="middle">
+                    <text x="26" y="178">10 AM</text>
+                    <text x="98" y="178">11 AM</text>
+                    <text x="170" y="178">12 PM</text>
+                    <text x="242" y="178">1 PM</text>
+                    <text x="314" y="178">2 PM</text>
+                    <text x="386" y="178">3 PM</text>
+                    <text x="458" y="178">4 PM</text>
+                  </g>
+
+                  <!-- Gradient Fill Under Line -->
+                  <path id="mainChartAreaPath" fill="url(#chaseGreenArea)" />
+
+                  <!-- Solid Green Line Stroke (#128842) -->
+                  <path id="mainChartLinePath" fill="none" stroke="#128842" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Hover Crosshair & Active Point -->
+                  <line id="mainChartGuide" x1="0" y1="14" x2="0" y2="160" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+                  <circle id="mainChartHoverDot" cx="0" cy="0" r="5" fill="#128842" stroke="#FFFFFF" stroke-width="2" opacity="0" />
+
+                  <!-- Green Endpoint Dot -->
+                  <circle id="mainChartEndDot" cx="462" cy="48" r="4.5" fill="#128842" stroke="#FFFFFF" stroke-width="1.5" />
+
+                  <!-- Transparent Hover Overlay -->
+                  <rect id="mainChartOverlay" x="12" y="10" width="454" height="150" fill="transparent" class="cursor-crosshair" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B) YOUR HOLDINGS CARD -->
+        <section aria-labelledby="holdingsHeading" class="card-surface p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 id="holdingsHeading" class="text-lg font-bold text-chase-charcoal">
+              Your holdings
+            </h2>
+            <button
+              type="button"
+              onclick="openFullPortfolioModal()"
+              class="text-xs sm:text-sm font-semibold text-chase-royal hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>View full portfolio</span>
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-chase-line text-xs font-semibold text-chase-muted">
+                  <th class="py-2.5 pr-3">
+                    <button
+                      type="button"
+                      id="sortHoldingsBtn"
+                      class="inline-flex items-center gap-1 text-chase-charcoal font-bold hover:text-chase-royal transition cursor-pointer"
+                      title="Sort holdings alphabetically"
+                    >
+                      <span>Investment</span>
+                      <span id="sortHoldingsArrow" aria-hidden="true">&#8597;</span>
+                    </button>
+                  </th>
+                  <th class="py-2.5 px-3 text-right">Shares</th>
+                  <th class="py-2.5 px-3 text-right">Price</th>
+                  <th class="py-2.5 px-3 text-right">Market value</th>
+                  <th class="py-2.5 pl-3 pr-1 text-right">Day change</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTableBody" class="divide-y divide-gray-100 text-sm tabular-nums">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- RIGHT SIDEBAR COLUMN (4 of 12 cols ~ 33%)                         -->
+      <!-- ================================================================= -->
+      <div class="xl:col-span-4 space-y-5">
+
+        <!-- A) WATCHLIST CARD -->
+        <section aria-labelledby="watchlistHeading" class="card-surface p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 id="watchlistHeading" class="text-lg font-bold text-chase-charcoal">
+              Watchlist
+            </h2>
+            <button
+              type="button"
+              id="editWatchlistBtn"
+              class="text-xs sm:text-sm font-semibold text-chase-royal hover:underline cursor-pointer"
+            >
+              Edit
+            </button>
+          </div>
+
+          <ul id="watchlistContainer" class="divide-y divide-gray-100">
+            <!-- Populated dynamically via JS -->
+          </ul>
+
+          <div class="mt-3 pt-3 border-t border-gray-100">
+            <button
+              type="button"
+              onclick="openAddSymbolModal()"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-chase-royal hover:underline cursor-pointer"
+            >
+              <span class="text-base leading-none font-bold">+</span>
+              <span>Add a symbol</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- B) MARKET SNAPSHOT CARD -->
+        <section aria-labelledby="marketSnapshotHeading" class="card-surface p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 id="marketSnapshotHeading" class="text-lg font-bold text-chase-charcoal">
+              Market snapshot
+            </h2>
+            <button
+              type="button"
+              onclick="openInfoModal('U.S. & Global Market Indices', '<div class=\'space-y-2.5 text-xs sm:text-sm mt-2\'><div class=\'flex justify-between p-2.5 rounded-lg bg-slate-50\'><span><strong>S&amp;P 500</strong> (Large-Cap U.S.)</span><span class=\'font-bold text-chase-green\'>5,981.27 (+0.92%)</span></div><div class=\'flex justify-between p-2.5 rounded-lg bg-slate-50\'><span><strong>Nasdaq Composite</strong> (Tech-Heavy)</span><span class=\'font-bold text-chase-green\'>19,478.88 (+1.31%)</span></div><div class=\'flex justify-between p-2.5 rounded-lg bg-slate-50\'><span><strong>Dow Jones Industrial</strong> (30 Blue-Chip)</span><span class=\'font-bold text-chase-green\'>44,296.51 (+0.67%)</span></div><div class=\'flex justify-between p-2.5 rounded-lg bg-slate-50\'><span><strong>10-Year U.S. Treasury Yield</strong></span><span class=\'font-bold text-gray-800\'>4.24% (-0.03%)</span></div></div>')"
+              class="text-xs sm:text-sm font-semibold text-chase-royal hover:underline cursor-pointer"
+            >
+              View markets
+            </button>
+          </div>
+
+          <ul class="divide-y divide-gray-100 text-sm tabular-nums">
+            <li class="py-2.5 flex items-center justify-between gap-2">
+              <span class="font-bold text-chase-charcoal">S&amp;P 500</span>
+              <div class="flex items-center gap-2.5">
+                <span class="font-semibold text-chase-charcoal">5,981.27</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-chase-greenBg text-chase-green">
+                  &#9650; +0.92%
+                </span>
+              </div>
+            </li>
+
+            <li class="py-2.5 flex items-center justify-between gap-2">
+              <span class="font-bold text-chase-charcoal">Nasdaq</span>
+              <div class="flex items-center gap-2.5">
+                <span class="font-semibold text-chase-charcoal">19,478.88</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-chase-greenBg text-chase-green">
+                  &#9650; +1.31%
+                </span>
+              </div>
+            </li>
+
+            <li class="py-2.5 flex items-center justify-between gap-2">
+              <span class="font-bold text-chase-charcoal">Dow Jones</span>
+              <div class="flex items-center gap-2.5">
+                <span class="font-semibold text-chase-charcoal">44,296.51</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-chase-greenBg text-chase-green">
+                  &#9650; +0.67%
+                </span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. BOTTOM 3-CARD ROW                                                -->
+    <!-- =================================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- CARD 1: ASSET ALLOCATION (4 of 12 cols) -->
+      <section aria-labelledby="allocationHeading" class="lg:col-span-4 card-surface p-5 flex flex-col justify-between">
+        <div class="flex items-center gap-1.5 mb-3">
+          <h2 id="allocationHeading" class="text-base sm:text-lg font-bold text-chase-charcoal">
+            Asset allocation
+          </h2>
+          <button
+            type="button"
+            onclick="showToast('Breakdown of your portfolio across equities, ETFs, settled cash, and other holdings.')"
+            aria-label="Asset allocation info"
+            class="w-4 h-4 rounded-full border border-chase-royal text-chase-royal text-[10px] font-bold inline-flex items-center justify-center hover:bg-blue-50 cursor-pointer"
+          >
+            i
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-5 my-auto">
+          <!-- SVG Donut Chart -->
+          <div class="relative w-36 h-36 shrink-0">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="Asset allocation donut chart">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#E2E8F0" stroke-width="15" />
+              <g id="allocationDonutSegments"></g>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-2">
+              <span id="donutTotalValue" class="text-xs sm:text-[13px] font-extrabold text-chase-charcoal tabular-nums leading-tight">
+                $28,450.75
+              </span>
+              <span class="text-[10px] font-medium text-chase-muted mt-0.5">
+                Total value
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Legend List -->
+          <ul id="allocationLegendList" class="w-full space-y-2.5 text-xs sm:text-sm tabular-nums">
+            <!-- Populated dynamically via JS -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- CARD 2: PORTFOLIO PERFORMANCE (4 of 12 cols) -->
+      <section aria-labelledby="performanceHeading" class="lg:col-span-4 card-surface p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h2 id="performanceHeading" class="text-base sm:text-lg font-bold text-chase-charcoal">
+              Portfolio performance
+            </h2>
+            <button
+              type="button"
+              onclick="showToast('Time-weighted cumulative return across the selected horizon.')"
+              aria-label="Portfolio performance info"
+              class="w-4 h-4 rounded-full border border-chase-royal text-chase-royal text-[10px] font-bold inline-flex items-center justify-center hover:bg-blue-50 cursor-pointer"
+            >
+              i
+            </button>
+          </div>
+
+          <div class="mt-3 flex items-end justify-between gap-3">
+            <div>
+              <div id="perfReturnPct" class="text-2xl sm:text-[28px] font-extrabold text-chase-green tracking-tight tabular-nums">
+                +21.26%
+              </div>
+              <div id="perfReturnSub" class="text-xs text-chase-muted mt-0.5">
+                Total return (all time)
+              </div>
+            </div>
+
+            <!-- Mini Green Sparkline Area Chart -->
+            <div class="w-36 h-16 shrink-0">
+              <svg id="perfSparkSvg" viewBox="0 0 150 64" class="w-full h-full overflow-visible" role="img" aria-label="Performance sparkline">
+                <defs>
+                  <linearGradient id="miniGreenFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#128842" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#128842" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <path id="perfSparkArea" fill="url(#miniGreenFill)" />
+                <path id="perfSparkLine" fill="none" stroke="#128842" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Pill Switcher (1M, 3M, 6M, 1Y active in blue, ALL) -->
+        <div role="tablist" aria-label="Performance Timeframe" class="mt-4 grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl">
+          <button type="button" data-perf-tf="1M" class="perf-tf-btn py-1.5 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">1M</button>
+          <button type="button" data-perf-tf="3M" class="perf-tf-btn py-1.5 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">3M</button>
+          <button type="button" data-perf-tf="6M" class="perf-tf-btn py-1.5 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">6M</button>
+          <button type="button" data-perf-tf="1Y" class="perf-tf-btn py-1.5 rounded-lg text-xs font-bold bg-chase-royal text-white shadow-2xs transition cursor-pointer">1Y</button>
+          <button type="button" data-perf-tf="ALL" class="perf-tf-btn py-1.5 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer">ALL</button>
+        </div>
+      </section>
+
+      <!-- CARD 3: RECENT ACTIVITY (4 of 12 cols) -->
+      <section aria-labelledby="recentActivityHeading" class="lg:col-span-4 card-surface p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h2 id="recentActivityHeading" class="text-base sm:text-lg font-bold text-chase-charcoal">
+              Recent activity
+            </h2>
+            <button
+              type="button"
+              onclick="openAllActivityModal()"
+              class="text-xs sm:text-sm font-semibold text-chase-royal hover:underline cursor-pointer"
+            >
+              View all activity
+            </button>
+          </div>
+
+          <ul id="recentActivityList" class="divide-y divide-gray-100 text-sm tabular-nums">
+            <!-- Populated dynamically via JS -->
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODAL DIALOG                                              -->
+  <!-- ===================================================================== -->
+  <div
+    id="appModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modalTitle" class="text-lg font-bold text-chase-charcoal">Action</h3>
+        <button
+          type="button"
+          id="closeModalX"
+          aria-label="Close modal"
+          class="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="mt-3 text-sm text-gray-700"></div>
+
+      <div id="modalFooter" class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="modalCloseBtn"
+          class="px-4 py-2 rounded-xl bg-chase-royal hover:bg-[#004C97] text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-chase-charcoal text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5 max-w-sm"
+  >
+    <span class="w-2 h-2 rounded-full bg-chase-bright shrink-0"></span>
+    <span id="toastText">Updated</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT STATE, CHARTS & INTERACTIONS                               -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // 1. Portfolio State matching the reference screenshot
+      let cashBalance = 2150.00;
+      const otherAllocationValue = 450.05; // Represents 1.6% "Other" slice so total equals $28,450.75
+      let holdingsSortAsc = null; // null = default order, true = A-Z, false = Z-A
+      let watchlistEditMode = false;
+
+      const HOLDINGS = [
+        {
+          symbol: 'AAPL',
+          name: 'Apple Inc.',
+          shares: 50.000,
+          price: 198.42,
+          dayChangePerShare: 3.59,
+          dayPct: 1.84,
+          assetType: 'stock',
+          brand: 'apple'
+        },
+        {
+          symbol: 'MSFT',
+          name: 'Microsoft Corp.',
+          shares: 30.000,
+          price: 420.36,
+          dayChangePerShare: 4.56,
+          dayPct: 1.10,
+          assetType: 'stock',
+          brand: 'msft'
+        },
+        {
+          symbol: 'VOO',
+          name: 'Vanguard S&P 500 ETF',
+          shares: 15.000,
+          price: 387.26,
+          dayChangePerShare: -1.55,
+          dayPct: -0.40,
+          assetType: 'etf',
+          brand: 'voo'
+        }
+      ];
+
+      const WATCHLIST = [
+        { symbol: 'AAPL', name: 'Apple Inc.', price: 198.42, changePct: 1.84, brand: 'apple' },
+        { symbol: 'MSFT', name: 'Microsoft Corp.', price: 420.36, changePct: 1.10, brand: 'msft' },
+        { symbol: 'NVDA', name: 'NVIDIA Corp.', price: 1167.90, changePct: 2.73, brand: 'nvda' },
+        { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 233.74, changePct: -0.56, brand: 'amzn' }
+      ];
+
+      const RECENT_ACTIVITY = [
+        {
+          id: 'act-1',
+          type: 'buy',
+          title: 'Buy AAPL',
+          date: 'Nov 27, 2026',
+          amountText: '-$990.00',
+          isPositive: false
+        },
+        {
+          id: 'act-2',
+          type: 'buy',
+          title: 'Buy MSFT',
+          date: 'Nov 25, 2026',
+          amountText: '-$1,260.00',
+          isPositive: false
+        },
+        {
+          id: 'act-3',
+          type: 'transfer',
+          title: 'Transfer from Checking',
+          date: 'Nov 24, 2026',
+          amountText: '+$2,000.00',
+          isPositive: true
+        }
+      ];
+
+      const EXTRA_QUOTES = {
+        GOOGL: { name: 'Alphabet Inc.', price: 176.85, changePct: 1.42, brand: 'generic' },
+        TSLA: { name: 'Tesla Inc.', price: 342.10, changePct: 2.15, brand: 'generic' },
+        META: { name: 'Meta Platforms Inc.', price: 589.40, changePct: 0.94, brand: 'generic' },
+        JPM: { name: 'JPMorgan Chase & Co.', price: 248.60, changePct: 0.78, brand: 'generic' },
+        QQQ: { name: 'Invesco QQQ Trust', price: 508.15, changePct: 1.18, brand: 'voo' }
+      };
+
+      // Timeframe datasets for Main Portfolio Chart
+      const MAIN_TIMEFRAMES = {
+        '1D': {
+          changeText: '+$342.18 (+1.22%) Today',
+          isPositive: true,
+          yLabels: ['$28,800', '$28,400', '$28,000', '$27,600', '$27,200'],
+          xLabels: ['10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM'],
+          points: [27420, 27680, 27660, 27840, 27960, 27940, 28160, 28120, 28060, 28180, 28240, 28310, 28360, 28320, 28440, 28410, 28450.75]
+        },
+        '1W': {
+          changeText: '+$685.40 (+2.47%) Past week',
+          isPositive: true,
+          yLabels: ['$28,800', '$28,400', '$28,000', '$27,600', '$27,200'],
+          xLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'],
+          points: [27765, 27840, 27920, 28050, 28110, 28290, 28450.75]
+        },
+        '1M': {
+          changeText: '+$1,290.15 (+4.75%) Past month',
+          isPositive: true,
+          yLabels: ['$29,000', '$28,500', '$28,000', '$27,500', '$27,000'],
+          xLabels: ['Nov 1', 'Nov 6', 'Nov 11', 'Nov 16', 'Nov 21', 'Nov 25', 'Nov 28'],
+          points: [27160, 27340, 27510, 27460, 27890, 28180, 28450.75]
+        },
+        '1Y': {
+          changeText: '+$4,112.90 (+16.90%) Past year',
+          isPositive: true,
+          yLabels: ['$29,000', '$27,500', '$26,000', '$24,500', '$23,000'],
+          xLabels: ['Dec', 'Feb', 'Apr', 'Jun', 'Aug', 'Oct', 'Nov'],
+          points: [24338, 24980, 25620, 26390, 27010, 27820, 28450.75]
+        },
+        'ALL': {
+          changeText: '+$4,983.40 (+21.26%) All time',
+          isPositive: true,
+          yLabels: ['$29,000', '$27,000', '$25,000', '$23,000', '$21,000'],
+          xLabels: ['2021', '2022', '2023', '2024', '2025', 'Mid 26', 'Now'],
+          points: [23467, 22950, 24410, 25890, 27140, 27920, 28450.75]
+        }
+      };
+
+      // Bottom Card 2 Performance Sparkline Timeframes
+      const PERF_TIMEFRAMES = {
+        '1M': { pct: '+4.75%', sub: 'Cumulative return (1 month)', pts: [18, 22, 20, 28, 34, 41, 48] },
+        '3M': { pct: '+9.18%', sub: 'Cumulative return (3 months)', pts: [14, 19, 25, 23, 33, 42, 52] },
+        '6M': { pct: '+14.62%', sub: 'Cumulative return (6 months)', pts: [10, 16, 15, 26, 35, 44, 54] },
+        '1Y': { pct: '+21.26%', sub: 'Total return (all time)', pts: [8, 18, 17, 27, 25, 36, 35, 47, 46, 56] },
+        'ALL': { pct: '+34.80%', sub: 'Total return since inception', pts: [6, 12, 19, 17, 29, 38, 49, 58] }
+      };
+
+      let activeMainTf = '1D';
+      let activePerfTf = '1Y';
+
+      // Format Helpers
+      function formatMoney(val) {
+        return '$' + Number(val).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatSignedMoney(val) {
+        const sign = val >= 0 ? '+' : '-';
+        return sign + '$' + Math.abs(Number(val)).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Compute current portfolio total value
+      function getPortfolioTotals() {
+        let stocksTotal = 0;
+        let etfsTotal = 0;
+
+        HOLDINGS.forEach((h) => {
+          const mv = h.shares * h.price;
+          if (h.assetType === 'etf') {
+            etfsTotal += mv;
+          } else {
+            stocksTotal += mv;
+          }
+        });
+
+        const totalValue = stocksTotal + etfsTotal + cashBalance + otherAllocationValue;
+        return {
+          stocksTotal,
+          etfsTotal,
+          cashTotal: cashBalance,
+          otherTotal: otherAllocationValue,
+          totalValue
+        };
+      }
+
+      // Custom Vector Brand Badges
+      function renderBrandBadge(brand, ticker) {
+        if (brand === 'apple') {
+          return `
+            <span class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-900 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+              </svg>
+            </span>
+          `;
+        }
+        if (brand === 'msft') {
+          return `
+            <span class="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 20 20">
+                <rect x="1" y="1" width="8" height="8" fill="#F25022" />
+                <rect x="11" y="1" width="8" height="8" fill="#7FBA00" />
+                <rect x="1" y="11" width="8" height="8" fill="#00A4EF" />
+                <rect x="11" y="11" width="8" height="8" fill="#FFB900" />
+              </svg>
+            </span>
+          `;
+        }
+        if (brand === 'voo') {
+          return `
+            <span class="w-9 h-9 rounded-lg bg-[#96151D] text-white font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-2xs" aria-hidden="true">
+              V
+            </span>
+          `;
+        }
+        if (brand === 'nvda') {
+          return `
+            <span class="w-9 h-9 rounded-lg bg-[#76B900]/15 border border-[#76B900]/30 text-[#4D7C0F] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+              </svg>
+            </span>
+          `;
+        }
+        if (brand === 'amzn') {
+          return `
+            <span class="w-9 h-9 rounded-lg bg-slate-900 text-white flex flex-col items-center justify-center shrink-0" aria-hidden="true">
+              <span class="text-sm font-extrabold leading-none">a</span>
+              <span class="w-4 h-1 border-b-2 border-amber-400 rounded-full -mt-0.5"></span>
+            </span>
+          `;
+        }
+        return `
+          <span class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200 text-chase-royal font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">
+            ${escapeHtml((ticker || 'EQ').slice(0, 3))}
+          </span>
+        `;
+      }
+
+      // Render Holdings Table
+      function renderHoldings() {
+        const tbody = document.getElementById('holdingsTableBody');
+        const list = [...HOLDINGS];
+        if (holdingsSortAsc === true) {
+          list.sort((a, b) => a.symbol.localeCompare(b.symbol));
+        } else if (holdingsSortAsc === false) {
+          list.sort((a, b) => b.symbol.localeCompare(a.symbol));
+        }
+
+        tbody.innerHTML = list
+          .map((h) => {
+            const marketVal = h.shares * h.price;
+            const dayDollars = h.shares * h.dayChangePerShare;
+            const isPos = dayDollars >= 0;
+            const changeColor = isPos ? 'text-chase-green' : 'text-chase-red';
+            const sign = isPos ? '+' : '';
+
+            return `
+              <tr
+                onclick="openTradeModal('${escapeHtml(h.symbol)}')"
+                class="hover:bg-slate-50/90 transition cursor-pointer group"
+              >
+                <td class="py-3.5 pr-3">
+                  <div class="flex items-center gap-3">
+                    ${renderBrandBadge(h.brand, h.symbol)}
+                    <div>
+                      <div class="font-bold text-chase-charcoal group-hover:text-chase-royal transition">${escapeHtml(h.symbol)}</div>
+                      <div class="text-xs text-chase-muted">${escapeHtml(h.name)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3 text-right font-semibold text-chase-charcoal">${h.shares.toFixed(3)}</td>
+                <td class="py-3.5 px-3 text-right font-semibold text-chase-charcoal">${formatMoney(h.price)}</td>
+                <td class="py-3.5 px-3 text-right font-bold text-chase-charcoal">${formatMoney(marketVal)}</td>
+                <td class="py-3.5 pl-3 pr-1 text-right">
+                  <div class="inline-flex items-center justify-end gap-2">
+                    <span class="font-bold ${changeColor}">
+                      ${formatSignedMoney(dayDollars)} (${sign}${h.dayPct.toFixed(2)}%)
+                    </span>
+                    <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-royal group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      // Render Watchlist
+      function renderWatchlist() {
+        const container = document.getElementById('watchlistContainer');
+        container.innerHTML = WATCHLIST.map((item, idx) => {
+          const isPos = item.changePct >= 0;
+          const badgeClass = isPos
+            ? 'bg-chase-greenBg text-chase-green'
+            : 'bg-chase-redBg text-chase-red';
+          const arrow = isPos ? '&#9650;' : '&#9660;';
+          const sign = isPos ? '+' : '';
+
+          return `
+            <li class="py-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="openTradeModal('${escapeHtml(item.symbol)}')"
+                class="flex items-center gap-2.5 text-left min-w-0 group cursor-pointer"
+              >
+                ${renderBrandBadge(item.brand, item.symbol)}
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-chase-charcoal group-hover:text-chase-royal transition">${escapeHtml(item.symbol)}</div>
+                  <div class="text-xs text-chase-muted truncate">${escapeHtml(item.name)}</div>
+                </div>
+              </button>
+
+              <div class="flex items-center gap-2 shrink-0 tabular-nums">
+                <span class="text-sm font-bold text-chase-charcoal">${formatMoney(item.price)}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold ${badgeClass}">
+                  <span>${arrow}</span>
+                  <span>${sign}${item.changePct.toFixed(2)}%</span>
+                </span>
+                ${
+                  watchlistEditMode
+                    ? `<button type="button" onclick="removeWatchlistItem(${idx})" aria-label="Remove ${escapeHtml(item.symbol)}" class="ml-1 px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">Remove</button>`
+                    : ''
+                }
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      window.removeWatchlistItem = function (index) {
+        const removed = WATCHLIST.splice(index, 1)[0];
+        renderWatchlist();
+        if (removed) showToast(`Removed ${removed.symbol} from Watchlist`);
+      };
+
+      // Render Recent Activity
+      function renderRecentActivity() {
+        const list = document.getElementById('recentActivityList');
+        list.innerHTML = RECENT_ACTIVITY.slice(0, 3)
+          .map((act) => {
+            const iconHtml =
+              act.type === 'transfer'
+                ? `<span class="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 text-chase-royal flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10m0 0l-3-3m3 3l-3 3M17 16H7m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                  </span>`
+                : `<span class="w-9 h-9 rounded-full bg-chase-greenBg text-chase-green flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5" />
+                    </svg>
+                  </span>`;
+
+            const amountClass = act.isPositive
+              ? 'font-bold text-chase-green'
+              : 'font-bold text-chase-charcoal';
+
+            return `
+              <li class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${iconHtml}
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-chase-charcoal truncate">${escapeHtml(act.title)}</div>
+                    <div class="text-xs text-chase-muted">${escapeHtml(act.date)}</div>
+                  </div>
+                </div>
+                <span class="text-sm shrink-0 ${amountClass}">${escapeHtml(act.amountText)}</span>
+              </li>
+            `;
+          })
+          .join('');
+      }
+
+      // Render Asset Allocation Donut & Legend
+      function renderAssetAllocation() {
+        const totals = getPortfolioTotals();
+        const slices = [
+          { label: 'U.S. Stocks', value: totals.stocksTotal, color: '#0A4DA2' },
+          { label: 'ETFs', value: totals.etfsTotal, color: '#117ACA' },
+          { label: 'Cash', value: totals.cashTotal, color: '#5BC0EB' },
+          { label: 'Other', value: totals.otherTotal, color: '#6F42C1' }
+        ];
+
+        const radius = 46;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        const segmentsGroup = document.getElementById('allocationDonutSegments');
+        segmentsGroup.innerHTML = slices
+          .map((s) => {
+            const pct = totals.totalValue > 0 ? s.value / totals.totalValue : 0;
+            const dashLen = pct * circumference;
+            const circle = `
+              <circle
+                cx="60"
+                cy="60"
+                r="${radius}"
+                fill="none"
+                stroke="${s.color}"
+                stroke-width="15"
+                stroke-dasharray="${dashLen.toFixed(2)} ${circumference.toFixed(2)}"
+                stroke-dashoffset="${(-offset).toFixed(2)}"
+              />
+            `;
+            offset += dashLen;
+            return circle;
+          })
+          .join('');
+
+        document.getElementById('donutTotalValue').textContent = formatMoney(totals.totalValue);
+
+        const legendList = document.getElementById('allocationLegendList');
+        legendList.innerHTML = slices
+          .map((s) => {
+            const pctDisplay = totals.totalValue > 0 ? ((s.value / totals.totalValue) * 100).toFixed(1) : '0.0';
+            return `
+              <li class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-chase-charcoal font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${s.color};"></span>
+                  <span>${escapeHtml(s.label)}</span>
+                </span>
+                <span class="font-bold text-chase-charcoal">${pctDisplay}%</span>
+              </li>
+            `;
+          })
+          .join('');
+      }
+
+      // Render Main Portfolio Area Chart + Interactive Hover
+      let currentChartCoords = [];
+
+      function renderMainPortfolioChart() {
+        const totals = getPortfolioTotals();
+        const cfg = MAIN_TIMEFRAMES[activeMainTf];
+
+        const deltaOffset = totals.totalValue - 28450.75;
+        const scaledPoints = cfg.points.map((pt, idx) =>
+          idx === cfg.points.length - 1 ? totals.totalValue : pt + deltaOffset
+        );
+
+        const minVal = Math.min(...scaledPoints) * 0.994;
+        const maxVal = Math.max(...scaledPoints) * 1.006;
+        const xStart = 18;
+        const xEnd = 462;
+        const yTop = 22;
+        const yBottom = 152;
+
+        currentChartCoords = scaledPoints.map((val, i) => {
+          const x = xStart + (i / (scaledPoints.length - 1)) * (xEnd - xStart);
+          const norm = (val - minVal) / (maxVal - minVal || 1);
+          const y = yBottom - norm * (yBottom - yTop);
+          const labelIndex = Math.round((i / (scaledPoints.length - 1)) * (cfg.xLabels.length - 1));
+          return { x, y, val, label: cfg.xLabels[labelIndex] };
+        });
+
+        const lineD = currentChartCoords
+          .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+          .join(' ');
+        const lastPt = currentChartCoords[currentChartCoords.length - 1];
+        const firstPt = currentChartCoords[0];
+        const areaD = `${lineD} L ${lastPt.x.toFixed(1)} 158 L ${firstPt.x.toFixed(1)} 158 Z`;
+
+        document.getElementById('mainChartLinePath').setAttribute('d', lineD);
+        document.getElementById('mainChartAreaPath').setAttribute('d', areaD);
+        document.getElementById('mainChartEndDot').setAttribute('cx', lastPt.x.toFixed(1));
+        document.getElementById('mainChartEndDot').setAttribute('cy', lastPt.y.toFixed(1));
+
+        document.getElementById('mainChartYLabels').innerHTML = cfg.yLabels
+          .map((lbl, idx) => `<text x="476" y="${22 + idx * 35}">${escapeHtml(lbl)}</text>`)
+          .join('');
+
+        document.getElementById('mainChartXLabels').innerHTML = cfg.xLabels
+          .map((lbl, idx) => `<text x="${26 + idx * 72}" y="178">${escapeHtml(lbl)}</text>`)
+          .join('');
+
+        document.getElementById('heroTotalValue').textContent = formatMoney(totals.totalValue);
+        document.getElementById('heroCashValue').textContent = formatMoney(totals.cashTotal);
+
+        const periodEl = document.getElementById('heroPeriodChange');
+        periodEl.innerHTML = `<span aria-hidden="true">&#9650;</span><span>${escapeHtml(cfg.changeText)}</span>`;
+
+        document.getElementById('chartHoverBadge').innerHTML =
+          `${escapeHtml(cfg.xLabels[cfg.xLabels.length - 1])}: <span class="text-chase-charcoal font-bold">${formatMoney(totals.totalValue)}</span>`;
+      }
+
+      // Interactive Hover over Main Portfolio Chart
+      const overlayRect = document.getElementById('mainChartOverlay');
+      const guideLine = document.getElementById('mainChartGuide');
+      const hoverDot = document.getElementById('mainChartHoverDot');
+
+      function handleChartPointer(clientX) {
+        const svg = document.getElementById('portfolioMainSvg');
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * 540;
+
+        let nearest = currentChartCoords[0];
+        let minDist = Infinity;
+        currentChartCoords.forEach((pt) => {
+          const d = Math.abs(pt.x - relX);
+          if (d < minDist) {
+            minDist = d;
+            nearest = pt;
+          }
+        });
+
+        if (nearest) {
+          guideLine.setAttribute('x1', nearest.x.toFixed(1));
+          guideLine.setAttribute('x2', nearest.x.toFixed(1));
+          guideLine.setAttribute('opacity', '1');
+          hoverDot.setAttribute('cx', nearest.x.toFixed(1));
+          hoverDot.setAttribute('cy', nearest.y.toFixed(1));
+          hoverDot.setAttribute('opacity', '1');
+          document.getElementById('chartHoverBadge').innerHTML =
+            `${escapeHtml(nearest.label)}: <span class="text-chase-charcoal font-bold">${formatMoney(nearest.val)}</span>`;
+        }
+      }
+
+      overlayRect.addEventListener('mousemove', (e) => handleChartPointer(e.clientX));
+      overlayRect.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) handleChartPointer(e.touches[0].clientX);
+      }, { passive: true });
+      overlayRect.addEventListener('mouseleave', () => {
+        guideLine.setAttribute('opacity', '0');
+        hoverDot.setAttribute('opacity', '0');
+        const cfg = MAIN_TIMEFRAMES[activeMainTf];
+        document.getElementById('chartHoverBadge').innerHTML =
+          `${escapeHtml(cfg.xLabels[cfg.xLabels.length - 1])}: <span class="text-chase-charcoal font-bold">${formatMoney(getPortfolioTotals().totalValue)}</span>`;
+      });
+
+      // Render Mini Performance Sparkline
+      function renderPerformanceSparkline() {
+        const data = PERF_TIMEFRAMES[activePerfTf];
+        document.getElementById('perfReturnPct').textContent = data.pct;
+        document.getElementById('perfReturnSub').textContent = data.sub;
+
+        const pts = data.pts;
+        const minV = Math.min(...pts) - 4;
+        const maxV = Math.max(...pts) + 4;
+        const coords = pts.map((v, i) => {
+          const x = 4 + (i / (pts.length - 1)) * 142;
+          const y = 58 - ((v - minV) / (maxV - minV || 1)) * 50;
+          return { x, y };
+        });
+
+        const lineD = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaD = `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} 62 L ${coords[0].x.toFixed(1)} 62 Z`;
+        document.getElementById('perfSparkLine').setAttribute('d', lineD);
+        document.getElementById('perfSparkArea').setAttribute('d', areaD);
+      }
+
+      // Main Timeframe Buttons
+      document.querySelectorAll('.main-tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMainTf = btn.getAttribute('data-main-tf');
+          document.querySelectorAll('.main-tf-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'main-tf-btn px-3 py-1 rounded-lg text-xs font-bold bg-chase-royal text-white shadow-2xs transition cursor-pointer'
+              : 'main-tf-btn px-3 py-1 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer';
+          });
+          renderMainPortfolioChart();
+        });
+      });
+
+      // Performance Sparkline Timeframe Buttons
+      document.querySelectorAll('.perf-tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePerfTf = btn.getAttribute('data-perf-tf');
+          document.querySelectorAll('.perf-tf-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'perf-tf-btn py-1.5 rounded-lg text-xs font-bold bg-chase-royal text-white shadow-2xs transition cursor-pointer'
+              : 'perf-tf-btn py-1.5 rounded-lg text-xs font-semibold text-chase-muted hover:text-chase-charcoal transition cursor-pointer';
+          });
+          renderPerformanceSparkline();
+        });
+      });
+
+      // Sortable Holdings Header
+      document.getElementById('sortHoldingsBtn').addEventListener('click', () => {
+        holdingsSortAsc = holdingsSortAsc === null ? true : holdingsSortAsc === true ? false : null;
+        const arrow = document.getElementById('sortHoldingsArrow');
+        arrow.innerHTML = holdingsSortAsc === true ? '&#8593;' : holdingsSortAsc === false ? '&#8595;' : '&#8597;';
+        renderHoldings();
+        showToast(
+          holdingsSortAsc === true
+            ? 'Sorted holdings A–Z'
+            : holdingsSortAsc === false
+            ? 'Sorted holdings Z–A'
+            : 'Default holdings order'
+        );
+      });
+
+      // Watchlist Edit Mode Toggle
+      const editWatchlistBtn = document.getElementById('editWatchlistBtn');
+      editWatchlistBtn.addEventListener('click', () => {
+        watchlistEditMode = !watchlistEditMode;
+        editWatchlistBtn.textContent = watchlistEditMode ? 'Done' : 'Edit';
+        renderWatchlist();
+      });
+
+      // Top Navigation Links
+      document.querySelectorAll('.top-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          document.querySelectorAll('.top-nav-btn').forEach((b) => {
+            const match = b.getAttribute('data-nav') === target;
+            b.classList.toggle('active', match);
+          });
+          showToast(target === 'Invest & Trade' ? 'Viewing Invest & Trade dashboard' : `Switched to ${target}`);
+        });
+      });
+
+      // Modal Helpers
+      const appModal = document.getElementById('appModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalFooter = document.getElementById('modalFooter');
+
+      window.openInfoModal = function (title, bodyHtml, footerHtml) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHtml;
+        modalFooter.innerHTML =
+          footerHtml ||
+          `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl bg-chase-royal hover:bg-[#004C97] text-white text-sm font-semibold transition cursor-pointer">Done</button>`;
+        appModal.classList.remove('hidden');
+        appModal.classList.add('flex');
+      };
+
+      window.closeAppModal = function () {
+        appModal.classList.add('hidden');
+        appModal.classList.remove('flex');
+      };
+
+      document.getElementById('closeModalX').addEventListener('click', closeAppModal);
+      appModal.addEventListener('click', (e) => {
+        if (e.target === appModal) closeAppModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !appModal.classList.contains('hidden')) closeAppModal();
+      });
+
+      // Working Trade Modal (Buy / Sell Shares)
+      window.openTradeModal = function (defaultSymbol = 'AAPL') {
+        const allSymbols = [
+          { symbol: 'AAPL', name: 'Apple Inc.', price: 198.42, brand: 'apple', assetType: 'stock' },
+          { symbol: 'MSFT', name: 'Microsoft Corp.', price: 420.36, brand: 'msft', assetType: 'stock' },
+          { symbol: 'VOO', name: 'Vanguard S&P 500 ETF', price: 387.26, brand: 'voo', assetType: 'etf' },
+          { symbol: 'NVDA', name: 'NVIDIA Corp.', price: 1167.90, brand: 'nvda', assetType: 'stock' },
+          { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 233.74, brand: 'amzn', assetType: 'stock' }
+        ];
+
+        const optionsHtml = allSymbols
+          .map(
+            (s) =>
+              `<option value="${s.symbol}" ${s.symbol === defaultSymbol ? 'selected' : ''}>${s.symbol} — ${s.name} (${formatMoney(s.price)})</option>`
+          )
+          .join('');
+
+        const bodyHtml = `
+          <div class="space-y-3.5 mt-1">
+            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+              <button type="button" id="tradeSideBuy" onclick="setTradeSide('buy')" class="py-1.5 rounded-lg text-xs font-bold bg-chase-royal text-white cursor-pointer">Buy</button>
+              <button type="button" id="tradeSideSell" onclick="setTradeSide('sell')" class="py-1.5 rounded-lg text-xs font-semibold text-chase-muted cursor-pointer">Sell</button>
+            </div>
+            <input type="hidden" id="tradeSideVal" value="buy" />
+
+            <div>
+              <label for="tradeSymbolSelect" class="block text-xs font-semibold text-gray-700 mb-1">Security</label>
+              <select id="tradeSymbolSelect" onchange="updateTradeEstimate()" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-semibold text-gray-900 bg-white">
+                ${optionsHtml}
+              </select>
+            </div>
+
+            <div>
+              <label for="tradeSharesInput" class="block text-xs font-semibold text-gray-700 mb-1">Quantity (Shares)</label>
+              <input id="tradeSharesInput" type="number" min="0.5" step="0.5" value="2" oninput="updateTradeEstimate()" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-gray-900" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 tabular-nums">
+              <div class="flex justify-between"><span class="text-chase-muted">Estimated total</span><strong id="tradeEstTotal" class="text-chase-charcoal">$396.84</strong></div>
+              <div class="flex justify-between"><span class="text-chase-muted">Cash &amp; buying power</span><strong class="text-chase-charcoal">${formatMoney(cashBalance)}</strong></div>
+            </div>
+          </div>
+        `;
+
+        const footerHtml = `
+          <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button type="button" onclick="submitTradeOrder()" class="px-4 py-2 rounded-xl bg-chase-royal hover:bg-[#004C97] text-white text-sm font-semibold cursor-pointer">Place order</button>
+        `;
+
+        openInfoModal('Trade Stocks & ETFs', bodyHtml, footerHtml);
+        setTimeout(updateTradeEstimate, 0);
+      };
+
+      window.setTradeSide = function (side) {
+        document.getElementById('tradeSideVal').value = side;
+        const buyBtn = document.getElementById('tradeSideBuy');
+        const sellBtn = document.getElementById('tradeSideSell');
+        buyBtn.className = side === 'buy'
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-chase-royal text-white cursor-pointer'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-chase-muted cursor-pointer';
+        sellBtn.className = side === 'sell'
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-chase-royal text-white cursor-pointer'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-chase-muted cursor-pointer';
+      };
+
+      window.updateTradeEstimate = function () {
+        const priceMap = { AAPL: 198.42, MSFT: 420.36, VOO: 387.26, NVDA: 1167.90, AMZN: 233.74 };
+        const sym = document.getElementById('tradeSymbolSelect')?.value || 'AAPL';
+        const qty = parseFloat(document.getElementById('tradeSharesInput')?.value) || 0;
+        const estEl = document.getElementById('tradeEstTotal');
+        if (estEl) estEl.textContent = formatMoney(qty * (priceMap[sym] || 0));
+      };
+
+      window.submitTradeOrder = function () {
+        const metaMap = {
+          AAPL: { name: 'Apple Inc.', price: 198.42, dayChangePerShare: 3.59, dayPct: 1.84, assetType: 'stock', brand: 'apple' },
+          MSFT: { name: 'Microsoft Corp.', price: 420.36, dayChangePerShare: 4.56, dayPct: 1.10, assetType: 'stock', brand: 'msft' },
+          VOO: { name: 'Vanguard S&P 500 ETF', price: 387.26, dayChangePerShare: -1.55, dayPct: -0.40, assetType: 'etf', brand: 'voo' },
+          NVDA: { name: 'NVIDIA Corp.', price: 1167.90, dayChangePerShare: 31.04, dayPct: 2.73, assetType: 'stock', brand: 'nvda' },
+          AMZN: { name: 'Amazon.com Inc.', price: 233.74, dayChangePerShare: -1.32, dayPct: -0.56, assetType: 'stock', brand: 'amzn' }
+        };
+
+        const side = document.getElementById('tradeSideVal').value;
+        const sym = document.getElementById('tradeSymbolSelect').value;
+        const qty = parseFloat(document.getElementById('tradeSharesInput').value);
+        const info = metaMap[sym];
+
+        if (isNaN(qty) || qty <= 0) {
+          showToast('Enter a valid share quantity');
+          return;
+        }
+
+        const orderTotal = Number((qty * info.price).toFixed(2));
+        let existing = HOLDINGS.find((h) => h.symbol === sym);
+
+        if (side === 'buy') {
+          if (orderTotal > cashBalance) {
+            showToast('Insufficient cash & buying power');
+            return;
+          }
+          cashBalance = Number((cashBalance - orderTotal).toFixed(2));
+          if (existing) {
+            existing.shares = Number((existing.shares + qty).toFixed(3));
+          } else {
+            HOLDINGS.push({
+              symbol: sym,
+              name: info.name,
+              shares: qty,
+              price: info.price,
+              dayChangePerShare: info.dayChangePerShare,
+              dayPct: info.dayPct,
+              assetType: info.assetType,
+              brand: info.brand
+            });
+          }
+          RECENT_ACTIVITY.unshift({
+            id: 'act-' + Date.now(),
+            type: 'buy',
+            title: `Buy ${sym}`,
+            date: 'Nov 28, 2026',
+            amountText: `-${formatMoney(orderTotal)}`,
+            isPositive: false
+          });
+        } else {
+          if (!existing || existing.shares < qty) {
+            showToast(`Not enough ${sym} shares to sell`);
+            return;
+          }
+          existing.shares = Number((existing.shares - qty).toFixed(3));
+          cashBalance = Number((cashBalance + orderTotal).toFixed(2));
+          RECENT_ACTIVITY.unshift({
+            id: 'act-' + Date.now(),
+            type: 'transfer',
+            title: `Sell ${sym}`,
+            date: 'Nov 28, 2026',
+            amountText: `+${formatMoney(orderTotal)}`,
+            isPositive: true
+          });
+        }
+
+        refreshAllDashboard();
+        closeAppModal();
+        showToast(`${side === 'buy' ? 'Bought' : 'Sold'} ${qty} ${sym} (${formatMoney(orderTotal)})`);
+      };
+
+      // Working Transfer Money Modal
+      window.openTransferModal = function () {
+        const bodyHtml = `
+          <div class="space-y-3.5 mt-1">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">From account</label>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-gray-800">
+                CHASE CHECKING (...1123) &bull; Available: $4,892.31
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">To account</label>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-gray-800">
+                Chase Investing (...9988) &bull; Cash: ${formatMoney(cashBalance)}
+              </div>
+            </div>
+            <div>
+              <label for="investTransferAmt" class="block text-xs font-semibold text-gray-700 mb-1">Amount (USD)</label>
+              <input id="investTransferAmt" type="number" min="1" step="0.01" value="500.00" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-gray-900" />
+            </div>
+          </div>
+        `;
+        const footerHtml = `
+          <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button type="button" onclick="submitCashTransfer()" class="px-4 py-2 rounded-xl bg-chase-royal hover:bg-[#004C97] text-white text-sm font-semibold cursor-pointer">Transfer now</button>
+        `;
+        openInfoModal('Transfer money to Investments', bodyHtml, footerHtml);
+      };
+
+      window.submitCashTransfer = function () {
+        const amt = parseFloat(document.getElementById('investTransferAmt')?.value);
+        if (isNaN(amt) || amt <= 0) {
+          showToast('Please enter a valid transfer amount');
+          return;
+        }
+        cashBalance = Number((cashBalance + amt).toFixed(2));
+        RECENT_ACTIVITY.unshift({
+          id: 'act-' + Date.now(),
+          type: 'transfer',
+          title: 'Transfer from Checking',
+          date: 'Nov 28, 2026',
+          amountText: `+${formatMoney(amt)}`,
+          isPositive: true
+        });
+        refreshAllDashboard();
+        closeAppModal();
+        showToast(`Transferred ${formatMoney(amt)} to Cash & buying power`);
+      };
+
+      // Add Symbol to Watchlist Modal
+      window.openAddSymbolModal = function () {
+        const bodyHtml = `
+          <div class="space-y-3 mt-1">
+            <p class="text-xs text-chase-muted">Enter a U.S. stock or ETF ticker symbol (e.g., GOOGL, TSLA, META, JPM, QQQ).</p>
+            <input id="newTickerInput" type="text" maxlength="6" placeholder="Ticker symbol (e.g., GOOGL)" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-bold uppercase text-gray-900" />
+          </div>
+        `;
+        const footerHtml = `
+          <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 cursor-pointer">Cancel</button>
+          <button type="button" onclick="confirmAddSymbol()" class="px-4 py-2 rounded-xl bg-chase-royal hover:bg-[#004C97] text-white text-sm font-semibold cursor-pointer">Add symbol</button>
+        `;
+        openInfoModal('Add to Watchlist', bodyHtml, footerHtml);
+        setTimeout(() => document.getElementById('newTickerInput')?.focus(), 50);
+      };
+
+      window.confirmAddSymbol = function () {
+        const raw = (document.getElementById('newTickerInput')?.value || '').trim().toUpperCase();
+        if (!raw) {
+          showToast('Please enter a ticker symbol');
+          return;
+        }
+        if (WATCHLIST.some((w) => w.symbol === raw)) {
+          showToast(`${raw} is already on your Watchlist`);
+          return;
+        }
+        const preset = EXTRA_QUOTES[raw] || {
+          name: `${raw} Holdings Inc.`,
+          price: 142.80,
+          changePct: 0.85,
+          brand: 'generic'
+        };
+        WATCHLIST.push({
+          symbol: raw,
+          name: preset.name,
+          price: preset.price,
+          changePct: preset.changePct,
+          brand: preset.brand
+        });
+        renderWatchlist();
+        closeAppModal();
+        showToast(`Added ${raw} to Watchlist`);
+      };
+
+      // Explore Investments, Full Portfolio & All Activity Modals
+      window.openExploreModal = function () {
+        const bodyHtml = `
+          <div class="space-y-2.5 text-xs sm:text-sm mt-1">
+            <div class="p-3 rounded-xl border border-slate-200 hover:border-chase-royal transition">
+              <div class="font-bold text-chase-charcoal">Zero-Commission Stocks &amp; ETFs</div>
+              <p class="text-xs text-chase-muted mt-0.5">Trade U.S.-listed equities and ETFs online with $0 commission.</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 hover:border-chase-royal transition">
+              <div class="font-bold text-chase-charcoal">J.P. Morgan Automated Investing</div>
+              <p class="text-xs text-chase-muted mt-0.5">Professionally built ETF portfolios rebalanced automatically.</p>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 hover:border-chase-royal transition">
+              <div class="font-bold text-chase-charcoal">U.S. Treasuries &amp; CDs</div>
+              <p class="text-xs text-chase-muted mt-0.5">Lock in fixed yields with Treasury bills and brokered CDs.</p>
+            </div>
+          </div>
+        `;
+        openInfoModal('Explore Investments', bodyHtml);
+      };
+
+      window.openFullPortfolioModal = function () {
+        const rows = HOLDINGS.map(
+          (h) => `
+            <div class="flex items-center justify-between py-2 border-b border-gray-100 text-xs sm:text-sm tabular-nums">
+              <div>
+                <strong>${escapeHtml(h.symbol)}</strong>
+                <span class="text-chase-muted ml-1">${h.shares.toFixed(3)} sh @ ${formatMoney(h.price)}</span>
+              </div>
+              <strong>${formatMoney(h.shares * h.price)}</strong>
+            </div>
+          `
+        ).join('');
+        openInfoModal('Full Portfolio Summary', `<div class="mt-1">${rows}</div>`);
+      };
+
+      window.openAllActivityModal = function () {
+        const rows = RECENT_ACTIVITY.map(
+          (a) => `
+            <div class="flex items-center justify-between py-2 border-b border-gray-100 text-xs sm:text-sm tabular-nums">
+              <div>
+                <strong>${escapeHtml(a.title)}</strong>
+                <div class="text-xs text-chase-muted">${escapeHtml(a.date)}</div>
+              </div>
+              <strong class="${a.isPositive ? 'text-chase-green' : 'text-chase-charcoal'}">${escapeHtml(a.amountText)}</strong>
+            </div>
+          `
+        ).join('');
+        openInfoModal('All Brokerage Activity', `<div class="mt-1">${rows}</div>`);
+      };
+
+      // Toast Notification
+      let toastTimeout = null;
+      window.showToast = function (msg) {
+        const banner = document.getElementById('toastBanner');
+        document.getElementById('toastText').textContent = msg;
+        banner.classList.remove('opacity-0', 'translate-y-3');
+        banner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('opacity-0', 'translate-y-3');
+          banner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      };
+
+      function refreshAllDashboard() {
+        renderHoldings();
+        renderAssetAllocation();
+        renderMainPortfolioChart();
+        renderRecentActivity();
+      }
+
+      // Initial Render
+      renderHoldings();
+      renderWatchlist();
+      renderRecentActivity();
+      renderAssetAllocation();
+      renderMainPortfolioChart();
+      renderPerformanceSparkline();
+    })();
+  </script>
+</body>
+</html>

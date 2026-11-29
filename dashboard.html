@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHASE — Banking Dashboard Overview</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            chase: {
+              navy: '#07377B',
+              royal: '#0B4FA3',
+              bright: '#1A82F7',
+              btnBlue: '#0F62FE',
+              btnHover: '#084CC9',
+              canvas: '#EEF3F8',
+              charcoal: '#111827',
+              muted: '#5A6577',
+              line: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ===================================================================== */
+    /* TOP NAVIGATION BAR                                                    */
+    /* ===================================================================== */
+    .top-header {
+      background: linear-gradient(90deg, #07387A 0%, #0A4EA6 55%, #0D5BB8 100%);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-top: 3px solid #2A1614;
+      box-shadow: 0 2px 8px rgba(7, 56, 122, 0.22);
+    }
+
+    .header-inner {
+      width: 100%;
+      padding: 0 28px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 4px 2px;
+      flex-shrink: 0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .brand-octagon {
+      width: 21px;
+      height: 21px;
+      color: #1685F8;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-mark:hover .brand-octagon {
+      transform: rotate(45deg);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .main-nav-btn {
+      position: relative;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .main-nav-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .main-nav-btn.active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .main-nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: #FFFFFF;
+    }
+
+    .header-utilities {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .util-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .util-icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #EF4444;
+    }
+
+    .avatar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .avatar-pill:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #EEF3FA;
+      color: #083B7E;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-strip {
+      display: none;
+      background-color: #062F66;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0 16px;
+      overflow-x: auto;
+      gap: 20px;
+    }
+
+    .mobile-nav-strip .main-nav-btn {
+      height: 40px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 920px) {
+      .main-nav {
+        display: none;
+      }
+      .mobile-nav-strip {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0 14px;
+      }
+    }
+
+    /* Dusk skyline scene rendered via layered gradients + crisp SVG silhouette */
+    .skyline-hero {
+      background:
+        linear-gradient(180deg, rgba(7, 35, 78, 0.72) 0%, rgba(11, 79, 163, 0.58) 55%, rgba(7, 55, 123, 0.88) 100%),
+        linear-gradient(135deg, #091E3F 0%, #153E75 45%, #2B5876 80%, #C97A4B 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Realistic dark metallic Freedom Unlimited card thumbnail */
+    .freedom-card-visual {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 52%, #1D4ED8 135%);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.24);
+    }
+
+    /* Smooth custom scrollbars on wider viewports */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEF3F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-chase-canvas text-chase-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-chase-bright selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#top" onclick="handleBrandReset(event)" class="brand-mark group" aria-label="Chase Home">
+        <span class="brand-wordmark">CHASE</span>
+        <svg class="brand-octagon" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <polygon points="33,4 67,4 82,19 67,33 33,33" />
+          <polygon points="96,33 96,67 81,82 67,67 67,33" />
+          <polygon points="67,96 33,96 18,81 33,67 67,67" />
+          <polygon points="4,67 4,33 19,18 33,33 33,67" />
+        </svg>
+      </a>
+
+      <nav aria-label="Main Banking Navigation" class="main-nav">
+        <button 
+    type="button" 
+    data-nav="Accounts" 
+    class="main-nav-btn active"
+    onclick="window.location.href='dashboard.html'">
+    Accounts
+</button>
+        <button
+          type="button"
+          data-nav="Pay & Transfer"
+          class="main-nav-btn"
+          onclick="window.location.href='TransferMoney.html'"
+        >
+          Pay &amp; Transfer
+        </button>
+       <button 
+    type="button" 
+    data-nav="Deposit Checks" 
+    class="main-nav-btn"
+    onclick="window.location.href='depositchecks.html'">
+    Deposit Checks
+</button>
+        <button 
+    type="button" 
+    data-nav="Invest & Trade" 
+    class="main-nav-btn"
+    onclick="window.location.href='invest&trade.html'">
+    Invest &amp; Trade
+</button>
+
+      </nav>
+
+      <div class="header-utilities">
+        <button
+          type="button"
+          onclick="openDetailModal('Search Activity & Accounts', 'Search transactions by merchant (e.g., Starbucks, Amazon.com, Shell), account numbers, or statements.', '<div class=\'mt-3\'><input id=\'quickSearchInput\' type=\'text\' placeholder=\'Type merchant or account...\' class=\'w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-chase-btnBlue\' /></div>', 'Search', () => { const q = document.getElementById(\'quickSearchInput\')?.value?.trim(); showToast(q ? `Searching for &quot;${q}&quot;...` : \'Opened quick search\'); })"
+          aria-label="Search"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openDetailModal('Notifications (2)', 'You have 2 recent account alerts:', '<ul class=\'mt-3 space-y-2.5 text-sm text-gray-700\'><li class=\'p-3 rounded-xl bg-emerald-50 border border-emerald-200\'><strong class=\'text-emerald-800\'>Direct Deposit Received:</strong> +$2,850.00 from ACME Corp posted to Checking (...1123).</li><li class=\'p-3 rounded-xl bg-blue-50 border border-blue-200\'><strong class=\'text-chase-royal\'>Monthly Spending Alert:</strong> You have used 74% ($1,482.60 of $2,000.00) of your November budget.</li></ul>')"
+          aria-label="Notifications"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openDetailModal('Messages & Statements', 'Your November 2026 eStatements for Chase Checking (...1123) and Chase Freedom Unlimited® (...4455) are ready to view.', '<div class=\'mt-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-600\'>Paperless delivery enabled &bull; Encrypted document vault active</div>')"
+          aria-label="Messages"
+          class="util-icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openDetailModal('Kingsley A. — Profile & Preferences', 'Signed in as <strong>Kingsley A.</strong> &bull; Member since 2019', '<div class=\'mt-3 space-y-2 text-xs text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200\'><div><strong>Primary Checking:</strong> CHASE CHECKING (...1123)</div><div><strong>Security Status:</strong> Two-step verification recommended</div><div><strong>Demo Mode:</strong> Interactive overview prototype</div></div>')"
+          aria-label="Account profile menu for Kingsley A."
+          class="avatar-pill"
+        >
+          <span class="avatar-circle">KA</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip" aria-label="Mobile Banking Navigation">
+      <button 
+    type="button" 
+    class="main-nav-btn" 
+    data-top-nav="Accounts"
+    onclick="window.location.href='dashboard.html'">
+    Accounts
+</button>
+
+      <button
+        type="button"
+        data-nav="Pay & Transfer"
+        class="main-nav-btn"
+        onclick="window.location.href='TransferMoney.html'"
+      >
+        Pay &amp; Transfer
+      </button>
+
+      <button 
+    type="button" 
+    data-nav="Deposit Checks" 
+    class="main-nav-btn"
+    onclick="window.location.href='depositchecks.html'">
+    Deposit Checks
+</button>
+
+     <button 
+    type="button" 
+    data-nav="Invest & Trade" 
+    class="main-nav-btn"
+    onclick="window.location.href='invest&trade.html'">
+    Invest &amp; Trade
+</button>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO BANNER WITH EVENING/DUSK SKYLINE & DEEP BLUE GRADIENT OVERLAY  -->
+  <!-- ===================================================================== -->
+  <section id="top" class="skyline-hero text-white">
+    <!-- Crisp Evening City Skyline Silhouette + Warm Lit Windows -->
+    <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-36 sm:h-44 opacity-55" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Distant Skyline Layer -->
+      <path fill="#061A38" d="M0,220 L0,130 L45,130 L45,95 L85,95 L85,140 L120,140 L120,75 L165,75 L165,125 L210,125 L210,60 L250,60 L250,115 L295,115 L295,85 L340,85 L340,135 L395,135 L395,50 L435,50 L435,110 L485,110 L485,70 L535,70 L535,125 L590,125 L590,42 L630,42 L630,98 L685,98 L685,62 L735,62 L735,120 L795,120 L795,35 L835,35 L835,105 L890,105 L890,68 L945,68 L945,128 L1005,128 L1005,54 L1045,54 L1045,112 L1105,112 L1105,80 L1160,80 L1160,132 L1220,132 L1220,64 L1265,64 L1265,118 L1325,118 L1325,88 L1380,88 L1380,125 L1440,125 L1440,220 Z" />
+      <!-- Foreground Skyline Layer -->
+      <path fill="#041126" d="M0,220 L0,152 L60,152 L60,112 L105,112 L105,158 L155,158 L155,92 L195,92 L195,146 L255,146 L255,104 L305,104 L305,154 L365,154 L365,78 L410,78 L410,142 L470,142 L470,96 L520,96 L520,150 L585,150 L585,68 L625,68 L625,138 L690,138 L690,88 L745,88 L745,148 L810,148 L810,58 L850,58 L850,136 L915,136 L915,94 L970,94 L970,152 L1035,152 L1035,84 L1080,84 L1080,144 L1145,144 L1145,106 L1200,106 L1200,155 L1265,155 L1265,92 L1315,92 L1315,148 L1385,148 L1385,116 L1440,116 L1440,220 Z" />
+      <!-- Warm Dusk Tower Lights -->
+      <g fill="#FBBF24" opacity="0.85">
+        <rect x="378" y="92" width="4" height="6" rx="1" />
+        <rect x="388" y="92" width="4" height="6" rx="1" />
+        <rect x="378" y="106" width="4" height="6" rx="1" />
+        <rect x="598" y="82" width="4" height="6" rx="1" />
+        <rect x="608" y="82" width="4" height="6" rx="1" />
+        <rect x="598" y="96" width="4" height="6" rx="1" />
+        <rect x="822" y="72" width="4" height="6" rx="1" />
+        <rect x="832" y="72" width="4" height="6" rx="1" />
+        <rect x="822" y="86" width="4" height="6" rx="1" />
+        <rect x="1048" y="98" width="4" height="6" rx="1" />
+        <rect x="1058" y="98" width="4" height="6" rx="1" />
+      </g>
+    </svg>
+
+    <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-14 sm:pt-9 sm:pb-16">
+      <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white drop-shadow-xs">
+        Good morning, Kingsley
+      </h1>
+      <p class="mt-1 text-sm sm:text-base text-blue-100 font-normal">
+        Here's your account summary
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3-COLUMN MAIN GRID ON LIGHT COOL GRAY/BLUE CANVAS (#EEF3F8)         -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-12 relative z-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- ================================================================= -->
+      <!-- 1. LEFT COLUMN ("Accounts" Card)                                  -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="accountsHeading" class="lg:col-span-4 bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 id="accountsHeading" class="text-lg font-bold text-chase-charcoal">
+            Accounts
+          </h2>
+
+          <!-- Interactive Sort Control: "Sort by: Account type v" -->
+          <div class="relative">
+            <button
+              type="button"
+              id="sortToggleBtn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-semibold text-chase-btnBlue hover:text-chase-btnHover px-2 py-1 rounded-lg hover:bg-blue-50 transition cursor-pointer"
+            >
+              <span id="sortLabelText">Sort by: Account type</span>
+              <svg class="w-4 h-4 transition-transform" id="sortChevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              id="sortMenu"
+              role="listbox"
+              class="hidden absolute right-0 mt-1.5 w-48 bg-white rounded-xl shadow-lg border border-chase-line py-1 z-30 text-xs sm:text-sm"
+            >
+              <button type="button" data-sort="type" class="sort-option w-full text-left px-3.5 py-2 font-semibold text-chase-btnBlue bg-blue-50/70 hover:bg-blue-50 flex items-center justify-between cursor-pointer">
+                <span>Account type</span>
+                <span>&#10003;</span>
+              </button>
+              <button type="button" data-sort="balance-desc" class="sort-option w-full text-left px-3.5 py-2 font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-between cursor-pointer">
+                <span>Balance: High to Low</span>
+                <span class="hidden">&#10003;</span>
+              </button>
+              <button type="button" data-sort="balance-asc" class="sort-option w-full text-left px-3.5 py-2 font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-between cursor-pointer">
+                <span>Balance: Low to High</span>
+                <span class="hidden">&#10003;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Container for Grouped or Sorted Accounts -->
+        <div id="accountsContainer" class="space-y-5">
+          <!-- Sub-section: Checking & Savings -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-chase-muted mb-2.5">
+              Checking &amp; Savings
+            </h3>
+            <div class="space-y-2.5">
+              <!-- Card 1: CHASE CHECKING (...1123) -->
+              <button
+                type="button"
+                onclick="inspectAccount('CHASE CHECKING (...1123)', '$4,892.31', 'Available balance', 'Routing: 021000021 • Monthly fee waived with qualifying direct deposits.')"
+                class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 border-l-4 border-l-chase-bright rounded-xl p-3.5 transition group cursor-pointer"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs sm:text-[13px] font-bold tracking-wide text-chase-charcoal group-hover:text-chase-btnBlue transition">
+                    CHASE CHECKING <span class="font-medium text-chase-muted">(...1123)</span>
+                  </span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div class="mt-2">
+                  <div class="text-xl sm:text-[22px] font-bold text-chase-charcoal tracking-tight">$4,892.31</div>
+                  <div class="text-xs text-chase-muted mt-0.5">Available balance</div>
+                </div>
+              </button>
+
+              <!-- Card 2: CHASE SAVINGS (...7789) -->
+              <button
+                type="button"
+                onclick="inspectAccount('CHASE SAVINGS (...7789)', '$12,500.00', 'Available balance', 'Autosave active • Transfers to checking occur instantly in online banking.')"
+                class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 border-l-4 border-l-chase-bright rounded-xl p-3.5 transition group cursor-pointer"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs sm:text-[13px] font-bold tracking-wide text-chase-charcoal group-hover:text-chase-btnBlue transition">
+                    CHASE SAVINGS <span class="font-medium text-chase-muted">(...7789)</span>
+                  </span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div class="mt-2">
+                  <div class="text-xl sm:text-[22px] font-bold text-chase-charcoal tracking-tight">$12,500.00</div>
+                  <div class="text-xs text-chase-muted mt-0.5">Available balance</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-section: Credit cards -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-chase-muted mb-2.5">
+              Credit cards
+            </h3>
+            <!-- Card 3: Chase Freedom Unlimited® (...4455) -->
+            <button
+              type="button"
+              onclick="inspectAccount('Chase Freedom Unlimited® (...4455)', '$1,248.90', 'Current balance', 'Credit limit: $15,000.00 • Statement closing date: Dec 12, 2026.')"
+              class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 rounded-xl p-3.5 transition group cursor-pointer flex items-center gap-3.5"
+            >
+              <!-- Dark Chase Freedom Unlimited Visa Card Thumbnail -->
+              <div class="freedom-card-visual w-14 h-9 rounded-md p-1.5 text-white flex flex-col justify-between shrink-0 border border-slate-700">
+                <div class="flex items-center justify-between">
+                  <span class="text-[7px] font-extrabold tracking-wider uppercase">CHASE</span>
+                  <span class="w-2.5 h-2 rounded-xs bg-amber-300/90 inline-block"></span>
+                </div>
+                <div class="flex items-end justify-between">
+                  <span class="text-[6px] tracking-widest text-slate-300">•••• 4455</span>
+                  <span class="text-[7px] font-black italic tracking-tighter">VISA</span>
+                </div>
+              </div>
+
+              <div class="flex-grow min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-[13px] font-bold text-chase-charcoal group-hover:text-chase-btnBlue transition truncate">
+                    Chase Freedom Unlimited® <span class="font-medium text-chase-muted">(...4455)</span>
+                  </span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div class="mt-1.5">
+                  <div class="text-lg sm:text-xl font-bold text-chase-charcoal tracking-tight">$1,248.90</div>
+                  <div class="text-xs text-chase-muted">Current balance</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Sub-section: Investments -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-chase-muted mb-2.5">
+              Investments
+            </h3>
+            <!-- Card 4: Chase Investing (...9988) -->
+            <button
+              type="button"
+              onclick="inspectAccount('Chase Investing (...9988)', '$18,320.45', 'Total value', 'Self-Directed brokerage portfolio • +$1,412.80 (+8.36%) year-to-date gain.')"
+              class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 rounded-xl p-3.5 transition group cursor-pointer flex items-center gap-3.5"
+            >
+              <!-- Light Blue Circular Trend Icon Badge -->
+              <div class="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 text-chase-btnBlue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+
+              <div class="flex-grow min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-[13px] font-bold text-chase-charcoal group-hover:text-chase-btnBlue transition truncate">
+                    Chase Investing <span class="font-medium text-chase-muted">(...9988)</span>
+                  </span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div class="mt-1.5">
+                  <div class="text-lg sm:text-xl font-bold text-chase-charcoal tracking-tight">$18,320.45</div>
+                  <div class="text-xs text-chase-muted">Total value</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 2. MIDDLE COLUMN (Promo Banner Card + Recent Transactions Card)   -->
+      <!-- ================================================================= -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- Top Promo Banner Card -->
+        <aside id="promoBannerCard" aria-label="Credit Card Promotion" class="relative bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+          <!-- Dismiss (X) Button in Top-Right Corner -->
+          <button
+            type="button"
+            id="dismissPromoBtn"
+            aria-label="Dismiss promotion"
+            class="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pr-6">
+            <!-- Dark Chase Freedom Unlimited Card Visual on Left -->
+            <div class="freedom-card-visual w-28 h-[72px] rounded-xl p-2.5 text-white flex flex-col justify-between shrink-0 border border-slate-700">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1">
+                  <span class="text-[9px] font-extrabold tracking-wider uppercase">CHASE</span>
+                  <svg class="w-2.5 h-2.5 text-sky-400" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <polygon points="33,4 67,4 82,19 67,33 33,33" />
+                    <polygon points="96,33 96,67 81,82 67,67 67,33" />
+                    <polygon points="67,96 33,96 18,81 33,67 67,67" />
+                    <polygon points="4,67 4,33 19,18 33,33 33,67" />
+                  </svg>
+                </div>
+                <span class="w-4 h-3 rounded-xs bg-amber-300/90 inline-block"></span>
+              </div>
+              <div class="flex items-end justify-between">
+                <span class="text-[8px] font-medium tracking-wide text-slate-300">Freedom Unlimited</span>
+                <span class="text-[10px] font-black italic tracking-tighter">VISA</span>
+              </div>
+            </div>
+
+            <!-- Copy & Actions -->
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-[17px] font-bold text-chase-charcoal leading-snug">
+                Earn more with Chase Freedom Unlimited®
+              </h2>
+              <p class="text-xs sm:text-sm text-chase-muted mt-1">
+                Earn 1.5% cash back on all purchases.
+              </p>
+
+              <div class="mt-3.5 flex items-center gap-4">
+                <button
+                  type="button"
+                  onclick="openDetailModal('Chase Freedom Unlimited® Benefits', 'Earn unlimited 1.5% cash back on all purchases, plus bonus rewards on dining, drugstores, and travel booked through Chase.', '<div class=\'mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-chase-navy font-medium\'>No annual fee &bull; Cash back rewards do not expire as long as your account is open.</div>')"
+                  class="px-4 py-2 rounded-lg bg-chase-btnBlue hover:bg-chase-btnHover text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+                >
+                  Explore card
+                </button>
+                <button
+                  type="button"
+                  id="notNowPromoBtn"
+                  class="text-xs sm:text-sm font-semibold text-chase-btnBlue hover:text-chase-btnHover hover:underline transition cursor-pointer"
+                >
+                  Not now
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Bottom "Recent transactions" Card -->
+        <section aria-labelledby="recentTxHeading" class="bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <h2 id="recentTxHeading" class="text-lg font-bold text-chase-charcoal">
+              Recent transactions
+            </h2>
+            <button
+              type="button"
+              onclick="openDetailModal('Full Activity Ledger', 'Showing November 2026 transactions across your linked Chase accounts.', '<div class=\'mt-3 text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200\'>Use the filter tabs on the Recent transactions card to view All transactions, Deposits, Withdrawals, or Payments.</div>')"
+              class="text-xs sm:text-sm font-semibold text-chase-btnBlue hover:text-chase-btnHover inline-flex items-center gap-0.5 hover:underline cursor-pointer"
+            >
+              <span>See all activity</span>
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </div>
+
+          <!-- Filter Tabs: All transactions (active with blue underline), Deposits, Withdrawals, Payments -->
+          <div role="tablist" aria-label="Filter recent transactions" class="flex items-center gap-4 sm:gap-5 border-b border-chase-line text-xs sm:text-[13px] overflow-x-auto">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+              class="tx-tab pb-2.5 whitespace-nowrap font-semibold text-chase-btnBlue border-b-2 border-chase-btnBlue transition cursor-pointer"
+            >
+              All transactions
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="deposits"
+              class="tx-tab pb-2.5 whitespace-nowrap font-medium text-chase-muted hover:text-chase-charcoal border-b-2 border-transparent transition cursor-pointer"
+            >
+              Deposits
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="withdrawals"
+              class="tx-tab pb-2.5 whitespace-nowrap font-medium text-chase-muted hover:text-chase-charcoal border-b-2 border-transparent transition cursor-pointer"
+            >
+              Withdrawals
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="payments"
+              class="tx-tab pb-2.5 whitespace-nowrap font-medium text-chase-muted hover:text-chase-charcoal border-b-2 border-transparent transition cursor-pointer"
+            >
+              Payments
+            </button>
+          </div>
+
+          <!-- Transaction Rows Container -->
+          <ul id="transactionsList" class="divide-y divide-gray-100 mt-1">
+            <!-- Populated and dynamically filtered by JavaScript -->
+          </ul>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 3. RIGHT COLUMN (Quick actions, Monthly spending, Security Card)  -->
+      <!-- ================================================================= -->
+      <div class="lg:col-span-3 space-y-5">
+
+        <!-- "Quick actions" Card (4-Column Grid of Rounded Outlined Tiles) -->
+        <section aria-labelledby="quickActionsHeading" class="bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+          <h2 id="quickActionsHeading" class="text-lg font-bold text-chase-charcoal mb-3.5">
+            Quick actions
+          </h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
+            <!-- Transfer money -->
+            <button
+              type="button"
+              onclick="openActionModal('Transfer money', 'Move funds between your Chase accounts or send money via Zelle®.', 'Transfer')"
+              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-btnBlue bg-chase-btnBlue hover:bg-chase-btnHover text-white transition group cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-white mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10m0 0l-3-3m3 3l-3 3M17 16H7m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span class="text-xs font-bold text-white leading-tight">Transfer money</span>
+            </button>
+
+            <!-- Pay bills -->
+            <button
+              type="button"
+              onclick="openActionModal('Pay bills', 'Schedule or submit a one-time payment to utilities, rent, or service providers.', 'Pay Bill')"
+              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-line hover:border-chase-btnBlue bg-white hover:bg-blue-50/50 transition group cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-chase-btnBlue mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span class="text-xs font-semibold text-chase-charcoal leading-tight">Pay bills</span>
+            </button>
+
+            <!-- Deposit checks -->
+            <button
+              type="button"
+              onclick="openActionModal('Deposit checks', 'Capture front and back images of a check to deposit directly into CHASE CHECKING (...1123).', 'Deposit Check')"
+              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-line hover:border-chase-btnBlue bg-white hover:bg-blue-50/50 transition group cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-chase-btnBlue mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              <span class="text-xs font-semibold text-chase-charcoal leading-tight">Deposit checks</span>
+            </button>
+
+            <!-- Manage cards -->
+            <button
+              type="button"
+              onclick="openDetailModal('Manage Cards', 'Active cards linked to your profile:', '<div class=\'mt-3 space-y-2.5 text-xs\'><div class=\'p-3 rounded-xl border border-gray-200 flex items-center justify-between\'><div><strong class=\'text-gray-900\'>Chase Freedom Unlimited® (...4455)</strong><div class=\'text-gray-500\'>Status: Active &bull; Apple Pay enabled</div></div><span class=\'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold\'>Unlocked</span></div><div class=\'p-3 rounded-xl border border-gray-200 flex items-center justify-between\'><div><strong class=\'text-gray-900\'>Chase Debit Card (...1123)</strong><div class=\'text-gray-500\'>Status: Active &bull; Daily limit $3,000</div></div><span class=\'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold\'>Unlocked</span></div></div>')"
+              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-line hover:border-chase-btnBlue bg-white hover:bg-blue-50/50 transition group cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-chase-btnBlue mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+              <span class="text-xs font-semibold text-chase-charcoal leading-tight">Manage cards</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- "Monthly spending" Card -->
+        <section aria-labelledby="monthlySpendingHeading" class="bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+          <button
+            type="button"
+            onclick="openDetailModal('November Spending Breakdown', 'You have spent $1,482.60 of your $2,000.00 monthly budget (74%).', '<div class=\'mt-3 space-y-2 text-xs text-gray-700\'><div class=\'flex justify-between py-1.5 border-b border-gray-100\'><span>Shopping &amp; Retail</span><strong>$612.40</strong></div><div class=\'flex justify-between py-1.5 border-b border-gray-100\'><span>Dining &amp; Coffee</span><strong>$384.20</strong></div><div class=\'flex justify-between py-1.5 border-b border-gray-100\'><span>Gas &amp; Auto</span><strong>$276.00</strong></div><div class=\'flex justify-between py-1.5\'><span>Transfers &amp; Other</span><strong>$210.00</strong></div></div>')"
+            class="w-full flex items-center justify-between text-left group cursor-pointer"
+          >
+            <h2 id="monthlySpendingHeading" class="text-lg font-bold text-chase-charcoal group-hover:text-chase-btnBlue transition">
+              Monthly spending
+            </h2>
+            <svg class="w-4 h-4 text-gray-500 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="mt-3">
+            <div class="text-2xl sm:text-[26px] font-bold text-chase-charcoal tracking-tight">
+              $1,482.60
+            </div>
+            <p class="text-xs sm:text-sm text-chase-muted mt-0.5">
+              Spent so far in November
+            </p>
+          </div>
+
+          <!-- Horizontal Progress Bar (~74% solid rich blue fill on soft gray track) -->
+          <div class="mt-4">
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget used">
+              <div class="h-full bg-chase-btnBlue rounded-full transition-all duration-500" style="width: 74%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-chase-muted mt-2 font-medium">
+              <span>$2,000 monthly budget</span>
+              <span class="font-bold text-chase-charcoal">74%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- "Keep your account secure" Card -->
+        <aside aria-label="Security Recommendation" class="bg-white rounded-2xl border border-chase-line shadow-sm p-5">
+          <div class="flex items-start gap-3.5">
+            <!-- Light Blue Shield Icon Badge on Left -->
+            <div class="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 text-chase-btnBlue flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <h2 class="text-base font-bold text-chase-charcoal">
+                Keep your account secure
+              </h2>
+              <p class="text-xs sm:text-sm text-chase-muted mt-1 leading-relaxed">
+                Turn on two-step verification for added protection.
+              </p>
+              <button
+                type="button"
+                id="updateSecurityBtn"
+                class="mt-3 text-xs sm:text-sm font-semibold text-chase-btnBlue hover:text-chase-btnHover inline-flex items-center gap-1 hover:underline cursor-pointer"
+              >
+                <span>Update security settings</span>
+                <span aria-hidden="true">&gt;</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-chase-charcoal text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5 max-w-sm"
+  >
+    <span class="w-2 h-2 rounded-full bg-chase-bright shrink-0"></span>
+    <span id="toastMessage">Updated</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DETAIL / ACTION MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="infoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalHeading"
+  >
+    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-md w-full p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modalHeading" class="text-lg font-bold text-chase-charcoal">Details</h3>
+        <button
+          type="button"
+          id="closeModalX"
+          aria-label="Close dialog"
+          class="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalSubtitle" class="mt-2 text-sm text-chase-muted leading-relaxed"></p>
+      <div id="modalExtraContent"></div>
+
+      <div id="modalFooter" class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="modalPrimaryBtn"
+          class="px-4 py-2 rounded-xl bg-chase-btnBlue hover:bg-chase-btnHover text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: SORTING, FILTERING, PROMO DISMISS, MODAL & TOAST          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // Transaction data matching the exact 5 items in the overview
+      const TRANSACTIONS = [
+        {
+          id: 'tx-1',
+          title: 'Starbucks',
+          category: 'Purchase',
+          date: 'Nov 26, 2026',
+          amountText: '-$6.75',
+          amountType: 'negative',
+          filterGroup: 'payments',
+          badgeType: 'starbucks'
+        },
+        {
+          id: 'tx-2',
+          title: 'Chase QuickPay to Michael A.',
+          category: 'Transfer',
+          date: 'Nov 25, 2026',
+          amountText: '-$50.00',
+          amountType: 'negative',
+          filterGroup: 'withdrawals',
+          badgeType: 'chase'
+        },
+        {
+          id: 'tx-3',
+          title: 'Direct Deposit – ACME Corp',
+          category: 'Deposit',
+          date: 'Nov 24, 2026',
+          amountText: '+$2,850.00',
+          amountType: 'positive',
+          filterGroup: 'deposits',
+          badgeType: 'deposit'
+        },
+        {
+          id: 'tx-4',
+          title: 'Amazon.com',
+          category: 'Purchase',
+          date: 'Nov 23, 2026',
+          amountText: '-$89.99',
+          amountType: 'negative',
+          filterGroup: 'payments',
+          badgeType: 'amazon'
+        },
+        {
+          id: 'tx-5',
+          title: 'Shell',
+          category: 'Purchase',
+          date: 'Nov 22, 2026',
+          amountText: '-$45.20',
+          amountType: 'negative',
+          filterGroup: 'payments',
+          badgeType: 'shell'
+        }
+      ];
+
+      // Account items for dynamic sorting
+      const ACCOUNTS = [
+        {
+          id: 'acc-checking',
+          group: 'Checking & Savings',
+          groupOrder: 1,
+          title: 'CHASE CHECKING',
+          mask: '(...1123)',
+          balance: 4892.31,
+          balanceText: '$4,892.31',
+          label: 'Available balance',
+          kind: 'banking',
+          note: 'Routing: 021000021 • Monthly fee waived with qualifying direct deposits.'
+        },
+        {
+          id: 'acc-savings',
+          group: 'Checking & Savings',
+          groupOrder: 1,
+          title: 'CHASE SAVINGS',
+          mask: '(...7789)',
+          balance: 12500.00,
+          balanceText: '$12,500.00',
+          label: 'Available balance',
+          kind: 'banking',
+          note: 'Autosave active • Transfers to checking occur instantly in online banking.'
+        },
+        {
+          id: 'acc-card',
+          group: 'Credit cards',
+          groupOrder: 2,
+          title: 'Chase Freedom Unlimited®',
+          mask: '(...4455)',
+          balance: 1248.90,
+          balanceText: '$1,248.90',
+          label: 'Current balance',
+          kind: 'card',
+          note: 'Credit limit: $15,000.00 • Statement closing date: Dec 12, 2026.'
+        },
+        {
+          id: 'acc-invest',
+          group: 'Investments',
+          groupOrder: 3,
+          title: 'Chase Investing',
+          mask: '(...9988)',
+          balance: 18320.45,
+          balanceText: '$18,320.45',
+          label: 'Total value',
+          kind: 'invest',
+          note: 'Self-Directed brokerage portfolio • +$1,412.80 (+8.36%) year-to-date gain.'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let currentSort = 'type';
+
+      // Render merchant / transaction icon badge
+      function renderTxBadge(type) {
+        if (type === 'starbucks') {
+          return `
+            <span class="w-10 h-10 rounded-full bg-[#00704A] text-white flex items-center justify-center shrink-0 shadow-2xs" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 6.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 6.5z" />
+              </svg>
+            </span>
+          `;
+        }
+        if (type === 'chase') {
+          return `
+            <span class="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 text-chase-bright flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 100 100" fill="currentColor">
+                <polygon points="33,4 67,4 82,19 67,33 33,33" />
+                <polygon points="96,33 96,67 81,82 67,67 67,33" />
+                <polygon points="67,96 33,96 18,81 33,67 67,67" />
+                <polygon points="4,67 4,33 19,18 33,33 33,67" />
+              </svg>
+            </span>
+          `;
+        }
+        if (type === 'deposit') {
+          return `
+            <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5" />
+              </svg>
+            </span>
+          `;
+        }
+        if (type === 'amazon') {
+          return `
+            <span class="w-10 h-10 rounded-full bg-slate-900 text-white flex flex-col items-center justify-center shrink-0 relative" aria-hidden="true">
+              <span class="text-sm font-extrabold leading-none tracking-tight">a</span>
+              <span class="w-4 h-1 border-b-2 border-amber-400 rounded-full -mt-0.5"></span>
+            </span>
+          `;
+        }
+        // Shell badge
+        return `
+          <span class="w-10 h-10 rounded-full bg-amber-50 border border-amber-200 text-red-600 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3c-4.5 0-8 3.2-8 7.5 0 2.5 1.3 4.8 3.3 6.2L12 21l4.7-4.3c2-1.4 3.3-3.7 3.3-6.2C20 6.2 16.5 3 12 3zm0 2.2c1.4 0 2.6.6 3.5 1.5L12 12 8.5 6.7c.9-.9 2.1-1.5 3.5-1.5z" />
+            </svg>
+          </span>
+        `;
+      }
+
+      // Render filtered transactions list
+      function renderTransactions() {
+        const listEl = document.getElementById('transactionsList');
+        const filtered = TRANSACTIONS.filter((tx) => {
+          if (currentFilter === 'all') return true;
+          return tx.filterGroup === currentFilter;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <li class="py-8 text-center text-sm text-chase-muted">
+              No transactions match this filter.
+            </li>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((tx) => {
+            const amountColor = tx.amountType === 'positive'
+              ? 'text-emerald-600 font-bold'
+              : 'text-chase-charcoal font-bold';
+
+            return `
+              <li>
+                <button
+                  type="button"
+                  onclick="openDetailModal('${escapeAttr(tx.title)}', '${escapeAttr(tx.category)} • ${escapeAttr(tx.date)}', '<div class=\'mt-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between text-sm\'><span class=\'text-gray-600\'>Posted Amount</span><span class=\'font-bold ${tx.amountType === 'positive' ? 'text-emerald-600' : 'text-gray-900'}\'>${escapeAttr(tx.amountText)}</span></div>')"
+                  class="w-full py-3 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-50 transition flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderTxBadge(tx.badgeType)}
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-chase-charcoal truncate">
+                        ${escapeHtml(tx.title)}
+                      </div>
+                      <div class="text-xs text-chase-muted mt-0.5">
+                        ${escapeHtml(tx.category)} &bull; ${escapeHtml(tx.date)}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-sm shrink-0 ${amountColor}">
+                    ${escapeHtml(tx.amountText)}
+                  </div>
+                </button>
+              </li>
+            `;
+          })
+          .join('');
+      }
+
+      // Render single account card HTML
+      function buildAccountCardHtml(acc) {
+        const escapedTitle = escapeAttr(`${acc.title} ${acc.mask}`);
+        const escapedBal = escapeAttr(acc.balanceText);
+        const escapedLabel = escapeAttr(acc.label);
+        const escapedNote = escapeAttr(acc.note);
+
+        if (acc.kind === 'banking') {
+          return `
+            <button
+              type="button"
+              onclick="inspectAccount('${escapedTitle}', '${escapedBal}', '${escapedLabel}', '${escapedNote}')"
+              class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 border-l-4 border-l-chase-bright rounded-xl p-3.5 transition group cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-xs sm:text-[13px] font-bold tracking-wide text-chase-charcoal group-hover:text-chase-btnBlue transition">
+                  ${escapeHtml(acc.title)} <span class="font-medium text-chase-muted">${escapeHtml(acc.mask)}</span>
+                </span>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="mt-2">
+                <div class="text-xl sm:text-[22px] font-bold text-chase-charcoal tracking-tight">${escapeHtml(acc.balanceText)}</div>
+                <div class="text-xs text-chase-muted mt-0.5">${escapeHtml(acc.label)}</div>
+              </div>
+            </button>
+          `;
+        }
+
+        if (acc.kind === 'card') {
+          return `
+            <button
+              type="button"
+              onclick="inspectAccount('${escapedTitle}', '${escapedBal}', '${escapedLabel}', '${escapedNote}')"
+              class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 rounded-xl p-3.5 transition group cursor-pointer flex items-center gap-3.5"
+            >
+              <div class="freedom-card-visual w-14 h-9 rounded-md p-1.5 text-white flex flex-col justify-between shrink-0 border border-slate-700">
+                <div class="flex items-center justify-between">
+                  <span class="text-[7px] font-extrabold tracking-wider uppercase">CHASE</span>
+                  <span class="w-2.5 h-2 rounded-xs bg-amber-300/90 inline-block"></span>
+                </div>
+                <div class="flex items-end justify-between">
+                  <span class="text-[6px] tracking-widest text-slate-300">•••• 4455</span>
+                  <span class="text-[7px] font-black italic tracking-tighter">VISA</span>
+                </div>
+              </div>
+              <div class="flex-grow min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-[13px] font-bold text-chase-charcoal group-hover:text-chase-btnBlue transition truncate">
+                    ${escapeHtml(acc.title)} <span class="font-medium text-chase-muted">${escapeHtml(acc.mask)}</span>
+                  </span>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <div class="mt-1.5">
+                  <div class="text-lg sm:text-xl font-bold text-chase-charcoal tracking-tight">${escapeHtml(acc.balanceText)}</div>
+                  <div class="text-xs text-chase-muted">${escapeHtml(acc.label)}</div>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="inspectAccount('${escapedTitle}', '${escapedBal}', '${escapedLabel}', '${escapedNote}')"
+            class="w-full text-left bg-white hover:bg-slate-50/90 border border-chase-line hover:border-blue-300 rounded-xl p-3.5 transition group cursor-pointer flex items-center gap-3.5"
+          >
+            <div class="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 text-chase-btnBlue flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <div class="flex-grow min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-[13px] font-bold text-chase-charcoal group-hover:text-chase-btnBlue transition truncate">
+                  ${escapeHtml(acc.title)} <span class="font-medium text-chase-muted">${escapeHtml(acc.mask)}</span>
+                </span>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-chase-btnBlue group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="mt-1.5">
+                <div class="text-lg sm:text-xl font-bold text-chase-charcoal tracking-tight">${escapeHtml(acc.balanceText)}</div>
+                <div class="text-xs text-chase-muted">${escapeHtml(acc.label)}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      // Render accounts in grouped or sorted order
+      function renderAccounts() {
+        const container = document.getElementById('accountsContainer');
+
+        if (currentSort === 'type') {
+          const groups = [
+            { title: 'Checking & Savings', items: ACCOUNTS.filter((a) => a.groupOrder === 1) },
+            { title: 'Credit cards', items: ACCOUNTS.filter((a) => a.groupOrder === 2) },
+            { title: 'Investments', items: ACCOUNTS.filter((a) => a.groupOrder === 3) }
+          ];
+          container.innerHTML = groups
+            .map(
+              (g) => `
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-chase-muted mb-2.5">${escapeHtml(g.title)}</h3>
+                  <div class="space-y-2.5">${g.items.map(buildAccountCardHtml).join('')}</div>
+                </div>
+              `
+            )
+            .join('');
+          return;
+        }
+
+        const sorted = [...ACCOUNTS].sort((a, b) =>
+          currentSort === 'balance-desc' ? b.balance - a.balance : a.balance - b.balance
+        );
+        const label = currentSort === 'balance-desc' ? 'All Accounts (High to Low)' : 'All Accounts (Low to High)';
+        container.innerHTML = `
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-chase-muted mb-2.5">${escapeHtml(label)}</h3>
+            <div class="space-y-2.5">${sorted.map(buildAccountCardHtml).join('')}</div>
+          </div>
+        `;
+      }
+
+      // Filter tabs logic
+      document.querySelectorAll('.tx-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.getAttribute('data-filter');
+          document.querySelectorAll('.tx-tab').forEach((t) => {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', String(isActive));
+            if (isActive) {
+              t.className = 'tx-tab pb-2.5 whitespace-nowrap font-semibold text-chase-btnBlue border-b-2 border-chase-btnBlue transition cursor-pointer';
+            } else {
+              t.className = 'tx-tab pb-2.5 whitespace-nowrap font-medium text-chase-muted hover:text-chase-charcoal border-b-2 border-transparent transition cursor-pointer';
+            }
+          });
+          renderTransactions();
+        });
+      });
+
+      // Sort dropdown logic
+      const sortToggleBtn = document.getElementById('sortToggleBtn');
+      const sortMenu = document.getElementById('sortMenu');
+      const sortLabelText = document.getElementById('sortLabelText');
+
+      sortToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !sortMenu.classList.contains('hidden');
+        sortMenu.classList.toggle('hidden', isOpen);
+        sortToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.sort-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          currentSort = opt.getAttribute('data-sort');
+          const shortNames = {
+            type: 'Sort by: Account type',
+            'balance-desc': 'Sort by: High balance',
+            'balance-asc': 'Sort by: Low balance'
+          };
+          sortLabelText.textContent = shortNames[currentSort] || 'Sort by: Account type';
+
+          document.querySelectorAll('.sort-option').forEach((o) => {
+            const selected = o === opt;
+            o.classList.toggle('font-semibold', selected);
+            o.classList.toggle('text-chase-btnBlue', selected);
+            o.classList.toggle('bg-blue-50/70', selected);
+            o.classList.toggle('font-medium', !selected);
+            o.classList.toggle('text-gray-700', !selected);
+            o.querySelector('span:last-child').classList.toggle('hidden', !selected);
+          });
+
+          sortMenu.classList.add('hidden');
+          sortToggleBtn.setAttribute('aria-expanded', 'false');
+          renderAccounts();
+          showToast(shortNames[currentSort]);
+        });
+      });
+
+      document.addEventListener('click', () => {
+        sortMenu.classList.add('hidden');
+        sortToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // Promo Banner Dismiss & "Not now"
+      const promoBannerCard = document.getElementById('promoBannerCard');
+      function hidePromoBanner(message) {
+        if (!promoBannerCard) return;
+        promoBannerCard.classList.add('opacity-0', 'scale-[0.98]', 'transition-all', 'duration-200');
+        setTimeout(() => {
+          promoBannerCard.classList.add('hidden');
+          showToast(message);
+        }, 180);
+      }
+      document.getElementById('dismissPromoBtn').addEventListener('click', () => hidePromoBanner('Promotion dismissed'));
+      document.getElementById('notNowPromoBtn').addEventListener('click', () => hidePromoBanner('We will keep this offer out of your way'));
+
+      // Top navigation highlight feedback
+      document.querySelectorAll('.main-nav-btn').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetName = link.getAttribute('data-nav');
+          document.querySelectorAll('.main-nav-btn').forEach((item) => {
+            const match = item.getAttribute('data-nav') === targetName;
+            item.classList.toggle('active', match);
+          });
+          if (targetName !== 'Accounts' && targetName !== 'Pay & Transfer') {
+            showToast(`${targetName} view selected`);
+          }
+        });
+      });
+
+      window.handleBrandReset = function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Chase Banking Overview');
+      };
+
+      // Security settings modal trigger
+      document.getElementById('updateSecurityBtn').addEventListener('click', () => {
+        openDetailModal(
+          'Two-Step Verification',
+          'Protect your sign-in with an authenticator app, SMS verification code, or biometric passkey.',
+          '<div class=\'mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-chase-navy\'><strong>Recommended:</strong> Enable passkey + SMS backup code for strongest protection.</div>',
+          'Enable 2SV',
+          () => showToast('Two-step verification setup started')
+        );
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      window.showToast = function (msg) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastMessage');
+        textEl.textContent = msg;
+        banner.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        banner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          banner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      };
+
+      // Modal helpers
+      const infoModal = document.getElementById('infoModal');
+      const modalHeading = document.getElementById('modalHeading');
+      const modalSubtitle = document.getElementById('modalSubtitle');
+      const modalExtraContent = document.getElementById('modalExtraContent');
+      const modalFooter = document.getElementById('modalFooter');
+      let pendingPrimaryAction = null;
+
+      window.openDetailModal = function (title, subtitle, extraHtml = '', primaryLabel = 'Close', onPrimary = null) {
+        modalHeading.textContent = title;
+        modalSubtitle.innerHTML = subtitle;
+        modalExtraContent.innerHTML = extraHtml;
+        pendingPrimaryAction = onPrimary;
+
+        if (onPrimary) {
+          modalFooter.innerHTML = `
+            <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold transition cursor-pointer">
+              Cancel
+            </button>
+            <button type="button" id="dynamicPrimaryActionBtn" class="px-4 py-2 rounded-xl bg-chase-btnBlue hover:bg-chase-btnHover text-white text-sm font-semibold transition cursor-pointer">
+              ${escapeHtml(primaryLabel)}
+            </button>
+          `;
+          document.getElementById('dynamicPrimaryActionBtn').addEventListener('click', () => {
+            const cb = pendingPrimaryAction;
+            closeDetailModal();
+            if (typeof cb === 'function') cb();
+          });
+        } else {
+          modalFooter.innerHTML = `
+            <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-chase-btnBlue hover:bg-chase-btnHover text-white text-sm font-semibold transition cursor-pointer">
+              Close
+            </button>
+          `;
+        }
+
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+      };
+
+      window.openActionModal = function (title, description, verb) {
+        const extraHtml = `
+          <div class="mt-3.5 space-y-3">
+            <div>
+              <label for="quickActionAmt" class="block text-xs font-semibold text-gray-700 mb-1">Amount (USD)</label>
+              <input id="quickActionAmt" type="number" min="1" step="0.01" value="125.00" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-chase-btnBlue" />
+            </div>
+            <p class="text-xs text-gray-500">From: CHASE CHECKING (...1123) • Available: $4,892.31</p>
+          </div>
+        `;
+        openDetailModal(title, description, extraHtml, verb, () => {
+          const val = parseFloat(document.getElementById('quickActionAmt')?.value);
+          const formatted = !isNaN(val) && val > 0 ? `$${val.toFixed(2)}` : '$125.00';
+          showToast(`${verb} completed for ${formatted}`);
+        });
+      };
+
+      window.inspectAccount = function (name, balText, balLabel, note) {
+        const extraHtml = `
+          <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-chase-line">
+            <div class="text-xs text-chase-muted">${escapeHtml(balLabel)}</div>
+            <div class="text-2xl font-bold text-chase-charcoal mt-0.5">${escapeHtml(balText)}</div>
+            <p class="text-xs text-gray-600 mt-2.5 leading-relaxed">${escapeHtml(note)}</p>
+          </div>
+        `;
+        openDetailModal(name, 'Account summary & details', extraHtml);
+      };
+
+      window.closeDetailModal = function () {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+        pendingPrimaryAction = null;
+      };
+
+      document.getElementById('closeModalX').addEventListener('click', closeDetailModal);
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) closeDetailModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !infoModal.classList.contains('hidden')) {
+          closeDetailModal();
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/`/g, '&#96;');
+      }
+
+      // Initial render
+      renderAccounts();
+      renderTransactions();
+    })();
+  </script>
+</body>
+</html>

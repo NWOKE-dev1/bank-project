@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHASE — Online Banking Sign In (UI Design Prototype)</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            chase: {
+              blue: '#117ACA',
+              darkBlue: '#0659A5',
+              navy: '#003A70',
+              lightBlue: '#E8F3FC',
+              charcoal: '#211E1E',
+              slate: '#4B5563',
+              surface: '#F5F7FA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-chase-surface text-chase-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-chase-blue selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- TOP UTILITY / DEMO TRANSPARENCY BAR                       -->
+  <!-- ========================================================= -->
+  <div class="bg-chase-navy text-white text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400 text-chase-charcoal tracking-wide uppercase">
+          UI Design Prototype / Demo
+        </span>
+        <span class="text-blue-100 hidden sm:inline">
+          Interactive visual interface demonstration — no real banking credentials are transmitted or stored.
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-blue-100">
+        <button type="button" onclick="openInfoModal('Security Center', 'This interface demonstrates modern banking authentication UI patterns including passkey sign-in, hardware/soft security tokens, and real-time client-side input validation.')" class="hover:text-white underline underline-offset-2 transition">
+          Security Info
+        </button>
+        <span>Español</span>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN HEADER BAR WITH BRAND LOGO & NAVIGATION              -->
+  <!-- ========================================================= -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Wordmark + Geometric Octagon Emblem -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="text-2xl sm:text-[26px] font-extrabold tracking-[0.06em] text-chase-charcoal">
+          CHASE
+        </span>
+        <!-- Iconic Four-Wedge Octagon Emblem -->
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-chase-blue transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <!-- Top Wedge -->
+          <polygon points="33,4 67,4 82,19 67,33 33,33" />
+          <!-- Right Wedge -->
+          <polygon points="96,33 96,67 81,82 67,67 67,33" />
+          <!-- Bottom Wedge -->
+          <polygon points="67,96 33,96 18,81 33,67 67,67" />
+          <!-- Left Wedge -->
+          <polygon points="4,67 4,33 19,18 33,33 33,67" />
+        </svg>
+      </a>
+
+      <!-- Desktop Category Navigation -->
+      <nav aria-label="Primary Banking Categories" class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+        <a href="#products" class="hover:text-chase-blue transition py-1">Checking</a>
+        <a href="#products" class="hover:text-chase-blue transition py-1">Savings &amp; CDs</a>
+        <a href="#products" class="hover:text-chase-blue transition py-1">Credit Cards</a>
+        <a href="#products" class="hover:text-chase-blue transition py-1">Home Loans</a>
+        <a href="#products" class="hover:text-chase-blue transition py-1">Auto</a>
+        <a href="#products" class="hover:text-chase-blue transition py-1">Investing</a>
+      </nav>
+
+      <!-- Right Action / Quick Demo Auto-Fill -->
+      <div class="flex items-center gap-2">
+       
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- DEEP BLUE HERO BANNER & FLOATING SIGN-IN CARD             -->
+  <!-- ========================================================= -->
+  <main class="flex-grow">
+    <section class="relative bg-gradient-to-br from-chase-navy via-chase-darkBlue to-chase-blue text-white overflow-hidden">
+      <!-- Subtle Architectural Geometric Background Accent -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-10">
+        <svg class="absolute -right-24 -top-24 w-[520px] h-[520px] text-white" viewBox="0 0 100 100" fill="currentColor">
+          <polygon points="33,4 67,4 82,19 67,33 33,33" />
+          <polygon points="96,33 96,67 81,82 67,67 67,33" />
+          <polygon points="67,96 33,96 18,81 33,67 67,67" />
+          <polygon points="4,67 4,33 19,18 33,33 33,67" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Left Hero Marketing & Security Highlights -->
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium text-blue-50">
+              <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <span>24/7 Digital Fraud Monitoring &amp; Biometric Protection</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+              Welcome to Chase Online Banking
+            </h1>
+
+            <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Manage your checking, savings, credit cards, and investments in one secure place. Sign in to view real-time balances, send money with Zelle®, or track your credit health.
+            </p>
+
+            <!-- Feature Highlights Row -->
+            <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto lg:mx-0 text-left">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+                <p class="text-sm font-semibold text-white">Instant Alerts</p>
+                <p class="text-xs text-blue-100 mt-0.5">Real-time card &amp; deposit notifications</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+                <p class="text-sm font-semibold text-white">Passkey Ready</p>
+                <p class="text-xs text-blue-100 mt-0.5">Sign in faster with Face ID or fingerprint</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
+                <p class="text-sm font-semibold text-white">Credit Journey®</p>
+                <p class="text-xs text-blue-100 mt-0.5">Free weekly credit score monitoring</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Floating White "Sign in" Card -->
+          <div class="lg:col-span-5 w-full max-w-md mx-auto">
+            <div class="bg-white text-chase-charcoal rounded-2xl shadow-2xl border border-gray-100 p-6 sm:p-8">
+              <div class="flex items-center justify-between mb-5">
+                <h2 class="text-2xl font-bold text-chase-charcoal">Sign in</h2>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+                  </svg>
+                  Encrypted
+                </span>
+              </div>
+
+              <!-- Validation / Error Alert Banner (Hidden by Default) -->
+              <div id="formAlert" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5" role="alert">
+                <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                </svg>
+                <span id="formAlertText">Please check your entries and try again.</span>
+              </div>
+
+              <!-- Sign In Form -->
+              <form id="loginForm" novalidate class="space-y-4">
+                <!-- Username Field -->
+                <div>
+                  <label for="username" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Username
+                  </label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    placeholder="Enter your username"
+                    class="w-full px-3.5 py-2.5 text-base text-chase-charcoal bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-chase-blue focus:border-chase-blue transition"
+                  />
+                  <p id="usernameError" class="hidden mt-1 text-xs font-medium text-red-600">
+                    Please enter your username.
+                  </p>
+                </div>
+
+                <!-- Password Field with Show/Hide Toggle -->
+                <div>
+                  <label for="password" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Password
+                  </label>
+                  <div class="relative">
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      autocomplete="current-password"
+                      placeholder="Enter your password"
+                      class="w-full pl-3.5 pr-16 py-2.5 text-base text-chase-charcoal bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-chase-blue focus:border-chase-blue transition"
+                    />
+                    <button
+                      type="button"
+                      id="togglePasswordBtn"
+                      aria-label="Show password"
+                      class="absolute inset-y-0 right-1.5 my-1 px-2.5 text-xs font-bold text-chase-blue hover:bg-chase-lightBlue rounded-lg transition cursor-pointer"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <p id="passwordError" class="hidden mt-1 text-xs font-medium text-red-600">
+                    Please enter your password.
+                  </p>
+                </div>
+
+                <!-- Checkboxes: Remember me & Use token -->
+                <div class="flex items-center justify-between pt-1">
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      id="rememberMe"
+                      class="w-4 h-4 rounded border-gray-300 text-chase-blue focus:ring-chase-blue cursor-pointer"
+                    />
+                    <span class="text-sm text-gray-700">Remember me</span>
+                  </label>
+
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      id="useToken"
+                      class="w-4 h-4 rounded border-gray-300 text-chase-blue focus:ring-chase-blue cursor-pointer"
+                    />
+                    <span class="text-sm text-gray-700">Use token</span>
+                  </label>
+                </div>
+
+                <!-- Collapsible Security Token Field (Revealed when "Use token" is checked) -->
+                <div
+                  id="tokenContainer"
+                  class="overflow-hidden transition-all duration-300 max-h-0 opacity-0"
+                  aria-hidden="true"
+                >
+                  <div class="pt-1 pb-0.5">
+                    <label for="securityToken" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                      Token code
+                    </label>
+                    <input
+                      type="text"
+                      id="securityToken"
+                      name="securityToken"
+                      inputmode="numeric"
+                      maxlength="8"
+                      placeholder="Enter 6- to 8-digit token"
+                      class="w-full px-3.5 py-2.5 text-base tracking-widest text-chase-charcoal bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-chase-blue focus:bg-white focus:border-chase-blue transition"
+                    />
+                    <p id="tokenError" class="hidden mt-1 text-xs font-medium text-red-600">
+                      Please enter a valid 6- to 8-digit security token.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Primary Blue "Sign in" Button -->
+                <button
+                  type="submit"
+                  id="signInBtn"
+                  class="w-full py-3 px-4 bg-chase-blue hover:bg-chase-darkBlue active:scale-[0.99] text-white font-semibold text-base rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span id="signInBtnText">Sign in</span>
+                  <svg id="signInSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </button>
+
+                <!-- Divider -->
+                <div class="relative flex py-1 items-center">
+                  <div class="flex-grow border-t border-gray-200"></div>
+                  <span class="flex-shrink mx-3 text-xs font-medium uppercase tracking-wider text-gray-400">or</span>
+                  <div class="flex-grow border-t border-gray-200"></div>
+                </div>
+
+                <!-- Secondary Option: Sign in with passkey -->
+                <button
+                  type="button"
+                  id="passkeyBtn"
+                  class="w-full py-2.5 px-4 bg-white hover:bg-chase-lightBlue text-chase-blue border border-chase-blue font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                  </svg>
+                  <span>Sign in with passkey</span>
+                </button>
+              </form>
+
+              <!-- Recovery & Enrollment Links -->
+              <div class="mt-5 pt-4 border-t border-gray-100 space-y-2 text-sm">
+                <div>
+                  <button
+                    type="button"
+                    onclick="openInfoModal('Username & Password Recovery', 'In a live banking portal, this workflow verifies your Social Security Number (or Tax ID) and account/card number to recover your username or reset your password.')"
+                    class="text-chase-blue hover:text-chase-darkBlue font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
+                  >
+                    <span>Forgot username/password?</span>
+                    <span aria-hidden="true">&rsaquo;</span>
+                  </button>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onclick="openInfoModal('Online Banking Enrollment', 'New Chase customers can enroll in online and mobile banking using their debit card, credit card, or deposit account number to set up a personal User ID.')"
+                    class="text-chase-blue hover:text-chase-darkBlue font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
+                  >
+                    <span>Not enrolled? Sign up now.</span>
+                    <span aria-hidden="true">&rsaquo;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3-COLUMN BANKING QUICK-LINKS / PRODUCT CARDS GRID         -->
+    <!-- ========================================================= -->
+    <section id="products" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-chase-charcoal">
+          Choose what's right for you
+        </h2>
+        <p class="text-gray-600 mt-2 text-sm sm:text-base">
+          Explore everyday checking, rewards credit cards, and flexible savings options built around your goals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Checking -->
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-chase-lightBlue text-chase-blue flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-chase-blue">Everyday Banking</span>
+            <h3 class="text-xl font-bold text-chase-charcoal mt-1">Checking</h3>
+            <p class="text-sm text-gray-600 mt-2.5 leading-relaxed">
+              Access over 15,000 ATMs and more than 4,700 branches nationwide, plus seamless mobile check deposits and Zelle® transfers.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100">
+            <button
+              type="button"
+              onclick="openInfoModal('Chase Checking Accounts', 'Compare Chase Total Checking®, Chase Premier Plus Checking℠, and Chase Secure Banking℠ options in this UI demo.')"
+              class="w-full py-2.5 px-4 rounded-xl bg-chase-blue hover:bg-chase-darkBlue text-white text-sm font-semibold transition cursor-pointer"
+            >
+              Explore Checking
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Credit Cards -->
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-chase-lightBlue text-chase-blue flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-chase-blue">Ultimate Rewards®</span>
+            <h3 class="text-xl font-bold text-chase-charcoal mt-1">Credit Cards</h3>
+            <p class="text-sm text-gray-600 mt-2.5 leading-relaxed">
+              Earn cash back, travel rewards, or partner points with flexible cards tailored for everyday spending and global travel.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100">
+            <button
+              type="button"
+              onclick="openInfoModal('Chase Credit Cards', 'Browse cash-back, travel rewards, and business credit card categories in this interactive UI prototype.')"
+              class="w-full py-2.5 px-4 rounded-xl bg-chase-blue hover:bg-chase-darkBlue text-white text-sm font-semibold transition cursor-pointer"
+            >
+              Compare Cards
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Savings & CDs -->
+        <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-chase-lightBlue text-chase-blue flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-chase-blue">Grow Your Money</span>
+            <h3 class="text-xl font-bold text-chase-charcoal mt-1">Savings &amp; CDs</h3>
+            <p class="text-sm text-gray-600 mt-2.5 leading-relaxed">
+              Build an emergency fund with automated Autosave transfers or lock in fixed-rate Certificates of Deposit (CDs).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100">
+            <button
+              type="button"
+              onclick="openInfoModal('Savings & Certificates of Deposit', 'Explore Chase Savings℠, Chase Premier Savings℠, and fixed-term CD rates in this UI prototype.')"
+              class="w-full py-2.5 px-4 rounded-xl bg-chase-blue hover:bg-chase-darkBlue text-white text-sm font-semibold transition cursor-pointer"
+            >
+              View Savings Options
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MINIMAL COMPLIANCE & PROTOTYPE FOOTER                     -->
+  <!-- ========================================================= -->
+  <footer class="bg-white border-t border-gray-200 text-gray-600 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
+        <div class="flex items-center gap-2 font-bold text-chase-charcoal text-sm">
+          <span>CHASE</span>
+          <svg class="w-4 h-4 text-chase-blue" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <polygon points="33,4 67,4 82,19 67,33 33,33" />
+            <polygon points="96,33 96,67 81,82 67,67 67,33" />
+            <polygon points="67,96 33,96 18,81 33,67 67,67" />
+            <polygon points="4,67 4,33 19,18 33,33 33,67" />
+          </svg>
+        </div>
+        <div class="flex flex-wrap gap-4 sm:gap-6">
+          <a href="#top" class="hover:text-chase-blue transition">Privacy</a>
+          <a href="#top" class="hover:text-chase-blue transition">Security</a>
+          <a href="#top" class="hover:text-chase-blue transition">Terms of Use</a>
+          <a href="#top" class="hover:text-chase-blue transition">Accessibility</a>
+          <a href="#top" class="hover:text-chase-blue transition">AdChoices</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-gray-500">
+       
+        <p class="shrink-0">
+          Member FDIC &bull; Equal Housing Opportunity
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE DEMO FEEDBACK MODAL (NO alert() USED)         -->
+  <!-- ========================================================= -->
+  <div
+    id="demoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-gray-100 transform transition-all">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div id="modalIconWrap" class="w-10 h-10 rounded-xl bg-chase-lightBlue text-chase-blue flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+          <h3 id="modalTitle" class="text-lg font-bold text-chase-charcoal">
+            Demo Sign-In Successful
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeModalIconBtn"
+          aria-label="Close modal"
+          class="text-gray-400 hover:text-gray-600 p-1 rounded-lg transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="mt-4 text-sm text-gray-600 leading-relaxed space-y-2">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="px-5 py-2.5 bg-chase-blue hover:bg-chase-darkBlue text-white text-sm font-semibold rounded-xl transition cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT INTERACTIVITY & CLIENT-SIDE VALIDATION         -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Element References
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const rememberMeCheckbox = document.getElementById('rememberMe');
+      const useTokenCheckbox = document.getElementById('useToken');
+      const tokenContainer = document.getElementById('tokenContainer');
+      const securityTokenInput = document.getElementById('securityToken');
+
+      const usernameError = document.getElementById('usernameError');
+      const passwordError = document.getElementById('passwordError');
+      const tokenError = document.getElementById('tokenError');
+      const formAlert = document.getElementById('formAlert');
+      const formAlertText = document.getElementById('formAlertText');
+
+      const signInBtn = document.getElementById('signInBtn');
+      const signInBtnText = document.getElementById('signInBtnText');
+      const signInSpinner = document.getElementById('signInSpinner');
+      const passkeyBtn = document.getElementById('passkeyBtn');
+      const fillDemoBtn = document.getElementById('fillDemoBtn');
+
+      const demoModal = document.getElementById('demoModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const closeModalIconBtn = document.getElementById('closeModalIconBtn');
+
+      // 1. Password Show / Hide Toggle
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        passwordInput.focus();
+      });
+
+      // 2. Smoothly Reveal / Hide Security Token Field
+      function updateTokenVisibility() {
+        if (useTokenCheckbox.checked) {
+          tokenContainer.classList.remove('max-h-0', 'opacity-0');
+          tokenContainer.classList.add('max-h-32', 'opacity-100');
+          tokenContainer.setAttribute('aria-hidden', 'false');
+          setTimeout(() => securityTokenInput.focus(), 150);
+        } else {
+          tokenContainer.classList.remove('max-h-32', 'opacity-100');
+          tokenContainer.classList.add('max-h-0', 'opacity-0');
+          tokenContainer.setAttribute('aria-hidden', 'true');
+          securityTokenInput.value = '';
+          clearFieldError(securityTokenInput, tokenError);
+        }
+      }
+
+      useTokenCheckbox.addEventListener('change', updateTokenVisibility);
+
+      // 3. Input Validation Helpers
+      function setFieldError(inputEl, errorEl) {
+        inputEl.classList.remove('border-gray-300', 'focus:border-chase-blue', 'focus:ring-chase-blue');
+        inputEl.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+        errorEl.classList.remove('hidden');
+      }
+
+      function clearFieldError(inputEl, errorEl) {
+        inputEl.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+        inputEl.classList.add('border-gray-300', 'focus:border-chase-blue', 'focus:ring-chase-blue');
+        errorEl.classList.add('hidden');
+      }
+
+      usernameInput.addEventListener('input', () => {
+        clearFieldError(usernameInput, usernameError);
+        formAlert.classList.add('hidden');
+      });
+
+      passwordInput.addEventListener('input', () => {
+        clearFieldError(passwordInput, passwordError);
+        formAlert.classList.add('hidden');
+      });
+
+      securityTokenInput.addEventListener('input', () => {
+        // Restrict token field to digits only
+        securityTokenInput.value = securityTokenInput.value.replace(/\D/g, '');
+        clearFieldError(securityTokenInput, tokenError);
+        formAlert.classList.add('hidden');
+      });
+
+      // 4. Fill Sample Demo Credentials Button
+      fillDemoBtn.addEventListener('click', () => {
+        usernameInput.value = 'jordan.taylor_demo';
+        passwordInput.value = 'DemoPass2026!';
+        rememberMeCheckbox.checked = true;
+        clearFieldError(usernameInput, usernameError);
+        clearFieldError(passwordInput, passwordError);
+        formAlert.classList.add('hidden');
+        usernameInput.focus();
+      });
+
+      // 5. Form Submission with Client-Side Validation & Simulated Loading
+      loginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        let isValid = true;
+        const usernameVal = usernameInput.value.trim();
+        const passwordVal = passwordInput.value;
+        const tokenVal = securityTokenInput.value.trim();
+
+        if (!usernameVal) {
+          setFieldError(usernameInput, usernameError);
+          isValid = false;
+        }
+
+        if (!passwordVal) {
+          setFieldError(passwordInput, passwordError);
+          isValid = false;
+        }
+
+        if (useTokenCheckbox.checked && !/^\d{6,8}$/.test(tokenVal)) {
+          setFieldError(securityTokenInput, tokenError);
+          isValid = false;
+        }
+
+        if (!isValid) {
+          formAlertText.textContent = 'Please complete all highlighted fields before signing in.';
+          formAlert.classList.remove('hidden');
+          return;
+        }
+
+        formAlert.classList.add('hidden');
+
+        // Enter Simulated Loading State
+        signInBtn.disabled = true;
+        signInBtn.classList.add('opacity-85', 'cursor-not-allowed');
+        signInBtnText.textContent = 'Signing in...';
+        signInSpinner.classList.remove('hidden');
+
+        setTimeout(() => {
+          // Restore Button State
+          signInBtn.disabled = false;
+          signInBtn.classList.remove('opacity-85', 'cursor-not-allowed');
+          signInBtnText.textContent = 'Sign in';
+          signInSpinner.classList.add('hidden');
+
+          // Show Interactive Demo Confirmation Modal
+          const summaryHtml = `
+            <p>Client-side validation passed for UI prototype user <strong class="text-chase-charcoal">${escapeHtml(usernameVal)}</strong>.</p>
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 mt-2 text-xs space-y-1">
+              <div><strong>Remember Username:</strong> ${rememberMeCheckbox.checked ? 'Enabled' : 'Disabled'}</div>
+              <div><strong>Hardware/Soft Token:</strong> ${useTokenCheckbox.checked ? 'Verified (' + escapeHtml(tokenVal) + ')' : 'Not requested'}</div>
+              <div><strong>Environment:</strong> Static Front-End Design Mockup</div>
+            </div>
+          `;
+          window.openInfoModal('Simulated Sign-In Verified', summaryHtml, true);
+        }, 950);
+      });
+
+      // 6. Passkey Secondary Button Interaction
+      passkeyBtn.addEventListener('click', () => {
+        window.openInfoModal(
+          'Passkey Authentication Prompt',
+          'In a live browser session supporting WebAuthn, your device would now prompt for Face ID, Touch ID, Windows Hello, or a hardware security key to sign you in without typing a password.'
+        );
+      });
+
+      // 7. Modal Controls
+      window.openInfoModal = function (title, content, isHtml = false) {
+        modalTitle.textContent = title;
+        if (isHtml) {
+          modalBody.innerHTML = content;
+        } else {
+          modalBody.textContent = content;
+        }
+        demoModal.classList.remove('hidden');
+        demoModal.classList.add('flex');
+        closeModalBtn.focus();
+      };
+
+      function closeInfoModal() {
+        demoModal.classList.add('hidden');
+        demoModal.classList.remove('flex');
+      }
+
+      closeModalBtn.addEventListener('click', closeInfoModal);
+      closeModalIconBtn.addEventListener('click', closeInfoModal);
+      demoModal.addEventListener('click', (e) => {
+        if (e.target === demoModal) {
+          closeInfoModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !demoModal.classList.contains('hidden')) {
+          closeInfoModal();
+        }
+      });
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    });
+  </script>
+</body>
+</html>

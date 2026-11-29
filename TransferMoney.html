@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHASE — Schedule a Transfer (UI Design Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --chase-navy: #003B73;
+      --chase-royal: #005EB8;
+      --chase-bright: #117ACA;
+      --chase-btn: #0B57D0;
+      --chase-btn-hover: #0842A0;
+      --bg-page: #F5F7FA;
+      --surface: #FFFFFF;
+      --ice-banner: #EDF4FC;
+      --ice-border: #C9DEF6;
+      --text-primary: #111827;
+      --text-secondary: #5A6577;
+      --text-muted: #718096;
+      --border-subtle: #D5DEE8;
+      --border-card: #E2E8F0;
+      --completed-bg: #E6F6EC;
+      --completed-text: #1B7A43;
+      --scheduled-bg: #EBF2FA;
+      --scheduled-text: #1D5A9E;
+      --danger: #C5221F;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-dropdown: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius-card: 14px;
+      --radius-control: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* TOP NAVIGATION BAR                                                    */
+    /* ===================================================================== */
+    .top-header {
+      background: linear-gradient(90deg, #07387A 0%, #0A4EA6 55%, #0D5BB8 100%);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-top: 3px solid #2A1614;
+      box-shadow: 0 2px 8px rgba(7, 56, 122, 0.22);
+    }
+
+    .header-inner {
+      width: 100%;
+      padding: 0 28px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 4px 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .brand-octagon {
+      width: 21px;
+      height: 21px;
+      color: #1685F8;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-mark:hover .brand-octagon {
+      transform: rotate(45deg);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .main-nav-btn {
+      position: relative;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .main-nav-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .main-nav-btn.active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .main-nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: #FFFFFF;
+    }
+
+    .header-utilities {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .util-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .util-icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #EF4444;
+    }
+
+    .avatar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .avatar-pill:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #EEF3FA;
+      color: #083B7E;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-strip {
+      display: none;
+      background-color: #062F66;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0 16px;
+      overflow-x: auto;
+      gap: 20px;
+    }
+
+    .mobile-nav-strip .main-nav-btn {
+      height: 40px;
+      font-size: 12.5px;
+    }
+
+    /* ===================================================================== */
+    /* PAGE SHELL, BREADCRUMB, HEADING & SUB-TABS                            */
+    /* ===================================================================== */
+    .page-main {
+      flex: 1;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--chase-royal);
+      margin-bottom: 6px;
+    }
+
+    .breadcrumb a {
+      color: var(--chase-royal);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span.sep {
+      color: var(--text-muted);
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--border-card);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+
+    .subtab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 10px 2px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .subtab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .subtab-btn.active {
+      color: var(--chase-royal);
+      font-weight: 600;
+    }
+
+    .subtab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background-color: var(--chase-royal);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* ===================================================================== */
+    /* 2-COLUMN LAYOUT                                                       */
+    /* ===================================================================== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.68fr) minmax(300px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ===================================================================== */
+    /* TRANSFER FORM CARD                                                    */
+    /* ===================================================================== */
+    .transfer-card {
+      padding: 24px 26px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 152px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-row.align-top {
+      align-items: start;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-label.top-pad {
+      padding-top: 11px;
+    }
+
+    /* Custom Account Dropdown Selector */
+    .account-select-wrapper {
+      position: relative;
+    }
+
+    .account-select-trigger {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .account-select-trigger:hover {
+      border-color: #9BB0C8;
+    }
+
+    .account-select-trigger:focus,
+    .account-select-trigger[aria-expanded="true"] {
+      outline: none;
+      border-color: var(--chase-royal);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.14);
+    }
+
+    .account-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .account-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background-color: #EEF5FC;
+      color: var(--chase-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-badge-icon.external {
+      background-color: #EEF2F6;
+      color: var(--chase-navy);
+    }
+
+    .account-meta {
+      min-width: 0;
+    }
+
+    .account-title-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .account-mask {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .account-subtext {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .account-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-dropdown);
+      z-index: 25;
+      padding: 6px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .account-dropdown-menu.open {
+      display: block;
+    }
+
+    .account-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .account-option:hover {
+      background-color: #F2F6FA;
+    }
+
+    .account-option.selected {
+      background-color: #EBF4FC;
+    }
+
+    .account-option-check {
+      color: var(--chase-royal);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Amount Input */
+    .amount-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .amount-input-box:focus-within {
+      border-color: var(--chase-royal);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.14);
+    }
+
+    .amount-dollar-prefix {
+      padding-left: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .amount-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 14px 11px 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* Transfer Date Control */
+    .date-control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .date-select-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-select-box:focus-within {
+      border-color: var(--chase-royal);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.14);
+    }
+
+    .date-icon-left {
+      position: absolute;
+      left: 13px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .date-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      padding: 11px 38px 11px 38px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .date-chevron-right {
+      position: absolute;
+      right: 13px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .custom-date-input {
+      display: none;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background-color: #FAFBFD;
+    }
+
+    .custom-date-input.visible {
+      display: block;
+    }
+
+    /* Memo Input */
+    .text-input {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: #8A96A8;
+    }
+
+    .text-input:focus {
+      border-color: var(--chase-royal);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.14);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--danger);
+      margin-top: 5px;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Repeating Transfers Checkbox & Frequency Drawer */
+    .repeating-section {
+      margin-top: 4px;
+      margin-bottom: 18px;
+      padding-left: 168px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .custom-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--chase-royal);
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .checkbox-subtext {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .frequency-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background-color: #F7FAFD;
+      border: 1px solid #D9E5F2;
+      border-radius: 10px;
+    }
+
+    .frequency-panel.open {
+      display: block;
+    }
+
+    .frequency-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .freq-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .freq-pill.active {
+      background-color: var(--chase-royal);
+      border-color: var(--chase-royal);
+      color: #FFFFFF;
+    }
+
+    /* Info Banner */
+    .info-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--ice-banner);
+      border: 1px solid var(--ice-border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #163A5F;
+      margin-bottom: 22px;
+    }
+
+    .info-circle-i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--chase-royal);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Action Buttons */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-cancel {
+      min-width: 116px;
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: 1.5px solid var(--chase-royal);
+      background-color: #FFFFFF;
+      color: var(--chase-royal);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-cancel:hover {
+      background-color: #F0F6FC;
+    }
+
+    .btn-next {
+      min-width: 116px;
+      height: 40px;
+      padding: 0 26px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(180deg, var(--chase-bright) 0%, var(--chase-royal) 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 94, 184, 0.28);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-next:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-next:active {
+      transform: scale(0.99);
+    }
+
+    /* ===================================================================== */
+    /* RECENT TRANSFERS CARD                                                 */
+    /* ===================================================================== */
+    .recent-card {
+      padding: 20px 24px;
+    }
+
+    .recent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .recent-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .view-activity-link {
+      background: transparent;
+      border: none;
+      color: var(--chase-royal);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .view-activity-link:hover {
+      text-decoration: underline;
+    }
+
+    .recent-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #EDF2F7;
+      background-color: #FAFBFD;
+      transition: background-color 0.15s ease;
+    }
+
+    .recent-item:hover {
+      background-color: #F2F6FB;
+    }
+
+    .recent-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .swap-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #E7F1FC;
+      color: var(--chase-royal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .recent-item-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .recent-item-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .recent-item-amount {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pill.completed {
+      background-color: var(--completed-bg);
+      color: var(--completed-text);
+    }
+
+    .status-pill.scheduled {
+      background-color: var(--scheduled-bg);
+      color: var(--scheduled-text);
+    }
+
+    /* ===================================================================== */
+    /* RIGHT SIDEBAR ("Need help?")                                          */
+    /* ===================================================================== */
+    .help-card {
+      padding: 20px 22px;
+    }
+
+    .help-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .help-list {
+      list-style: none;
+    }
+
+    .help-row-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #EDF2F7;
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .help-list li:last-child .help-row-btn {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .help-row-btn:hover {
+      background-color: #F7FAFD;
+    }
+
+    .help-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .help-icon {
+      color: var(--chase-royal);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .help-item-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--chase-royal);
+    }
+
+    .help-item-desc {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .help-chevron {
+      color: #8A96A8;
+      flex-shrink: 0;
+    }
+
+    /* ===================================================================== */
+    /* SECONDARY SUB-TAB PANELS (Transfer activity & External accounts)      */
+    /* ===================================================================== */
+    .subtab-panel {
+      display: none;
+    }
+
+    .subtab-panel.active {
+      display: block;
+    }
+
+    .activity-table-wrap {
+      overflow-x: auto;
+    }
+
+    .activity-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .activity-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .activity-table td {
+      padding: 12px;
+      border-bottom: 1px solid #EDF2F7;
+      color: var(--text-primary);
+    }
+
+    .external-acc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      background-color: #FAFBFD;
+      margin-bottom: 10px;
+    }
+
+    /* ===================================================================== */
+    /* MODAL & TOAST                                                         */
+    /* ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 470px;
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+      padding: 22px 24px;
+      border: 1px solid var(--border-card);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-x:hover {
+      background-color: #F1F5F9;
+      color: var(--text-primary);
+    }
+
+    .modal-summary-box {
+      background-color: #F7FAFD;
+      border: 1px solid #DCE7F3;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+    }
+
+    .modal-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #E5EEF7;
+    }
+
+    .modal-summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .modal-summary-label {
+      color: var(--text-secondary);
+    }
+
+    .modal-summary-val {
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 70;
+      background-color: #111827;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 360px;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================================================================== */
+    /* RESPONSIVE BREAKPOINTS                                                */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .main-nav {
+        display: none;
+      }
+      .mobile-nav-strip {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0 14px;
+      }
+      .page-main {
+        padding: 16px 14px 36px;
+      }
+      .page-title {
+        font-size: 24px;
+      }
+      .transfer-card,
+      .recent-card,
+      .help-card {
+        padding: 18px 16px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .form-label.top-pad {
+        padding-top: 0;
+      }
+      .repeating-section {
+        padding-left: 0;
+      }
+      .recent-item {
+        flex-wrap: wrap;
+      }
+      .recent-item-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 46px;
+      }
+      .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .btn-cancel,
+      .btn-next {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button type="button" class="brand-mark" id="brandHomeBtn" aria-label="Chase Home">
+        <span class="brand-wordmark">CHASE</span>
+        <svg class="brand-octagon" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <polygon points="33,4 67,4 82,19 67,33 33,33" />
+          <polygon points="96,33 96,67 81,82 67,67 67,33" />
+          <polygon points="67,96 33,96 18,81 33,67 67,67" />
+          <polygon points="4,67 4,33 19,18 33,33 33,67" />
+        </svg>
+      </button>
+
+      <nav aria-label="Main Banking Navigation" class="main-nav">
+        <button 
+    type="button" 
+    data-nav="Accounts" 
+    class="main-nav-btn active"
+    onclick="window.location.href='dashboard.html'">
+    Accounts
+</button>
+        <button
+          type="button"
+          data-nav="Pay & Transfer"
+          class="main-nav-btn"
+          onclick="window.location.href='TransferMoney.html'"
+        >
+          Pay &amp; Transfer
+        </button>
+       <button 
+    type="button" 
+    data-nav="Deposit Checks" 
+    class="main-nav-btn"
+    onclick="window.location.href='depositchecks.html'">
+    Deposit Checks
+</button>
+        <button 
+    type="button" 
+    data-nav="Invest & Trade" 
+    class="main-nav-btn"
+    onclick="window.location.href='invest&trade.html'">
+    Invest &amp; Trade
+</button>
+
+      </nav>
+
+      <div class="header-utilities">
+        <button type="button" class="util-icon-btn" id="searchBtn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="util-icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="util-icon-btn" id="mailBtn" aria-label="Messages">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="avatar-pill" id="profileMenuBtn" aria-label="Profile menu for KA">
+          <span class="avatar-circle">KA</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip" aria-label="Mobile Navigation">
+<button 
+    type="button" 
+    class="main-nav-btn" 
+    data-top-nav="Accounts"
+    onclick="window.location.href='dashboard.html'">
+    Accounts
+</button>
+      <button type="button" class="main-nav-btn active" data-top-nav="Pay & Transfer">Pay &amp; Transfer</button>
+      <button type="button" class="main-nav-btn" data-top-nav="Deposit Checks">Deposit Checks</button>
+      <button type="button" class="main-nav-btn" data-top-nav="Invest & Trade">Invest &amp; Trade</button>
+      <button type="button" class="main-nav-btn" data-top-nav="Explore Products">Explore Products</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE HEADER & SUB-TABS                                                -->
+  <!-- ===================================================================== -->
+  <main class="page-main">
+    <div class="breadcrumb">
+      <a href="#pay-transfer" id="breadcrumbPayLink">Pay &amp; transfer</a>
+      <span class="sep">/</span>
+      <a href="#transfer-money" id="breadcrumbTransferLink">Transfer money</a>
+    </div>
+
+    <h1 class="page-title">Schedule a transfer</h1>
+
+    <div class="subtabs-bar" role="tablist" aria-label="Transfer Sections">
+      <button type="button" role="tab" aria-selected="true" class="subtab-btn active" data-subtab="transfer-money">
+        Transfer money
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-subtab="transfer-activity">
+        Transfer activity
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-subtab="external-accounts">
+        External accounts
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUB-TAB 1: TRANSFER MONEY (DEFAULT ACTIVE VIEW)                     -->
+    <!-- =================================================================== -->
+    <div id="panel-transfer-money" class="subtab-panel active">
+      <div class="content-grid">
+        <!-- Left / Main Column -->
+        <div class="left-column">
+          <section class="card transfer-card" aria-label="Schedule a transfer form">
+            <form id="transferForm" novalidate>
+              <!-- Transfer from -->
+              <div class="form-row">
+                <label class="form-label" id="fromLabel">Transfer from</label>
+                <div class="account-select-wrapper" id="fromSelectWrapper">
+                  <button type="button" class="account-select-trigger" id="fromTrigger" aria-labelledby="fromLabel" aria-expanded="false">
+                    <span class="account-trigger-left" id="fromSelectedDisplay"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6577" stroke-width="2.2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="account-dropdown-menu" id="fromMenu" role="listbox"></div>
+                </div>
+              </div>
+
+              <!-- Transfer to -->
+              <div class="form-row">
+                <label class="form-label" id="toLabel">Transfer to</label>
+                <div class="account-select-wrapper" id="toSelectWrapper">
+                  <button type="button" class="account-select-trigger" id="toTrigger" aria-labelledby="toLabel" aria-expanded="false">
+                    <span class="account-trigger-left" id="toSelectedDisplay"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6577" stroke-width="2.2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="account-dropdown-menu" id="toMenu" role="listbox"></div>
+                  <div class="field-error" id="accountPairError">Please select two different accounts.</div>
+                </div>
+              </div>
+
+              <!-- Amount -->
+              <div class="form-row align-top">
+                <label for="amountInput" class="form-label top-pad">Amount</label>
+                <div>
+                  <div class="amount-input-box">
+                    <span class="amount-dollar-prefix">$</span>
+                    <input
+                      type="text"
+                      id="amountInput"
+                      class="amount-input"
+                      value="250.00"
+                      inputmode="decimal"
+                      aria-label="Transfer amount in dollars"
+                    />
+                  </div>
+                  <div class="field-error" id="amountError">Enter a valid amount greater than $0.00.</div>
+                </div>
+              </div>
+
+              <!-- Transfer date -->
+              <div class="form-row align-top">
+                <label for="transferDateSelect" class="form-label top-pad">Transfer date</label>
+                <div class="date-control-stack">
+                  <div class="date-select-box">
+                    <span class="date-icon-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                    </span>
+                    <select id="transferDateSelect" class="date-select">
+                      <option value="Today, Nov 28, 2026" selected>Today, Nov 28, 2026</option>
+                      <option value="Tomorrow, Nov 29, 2026">Tomorrow, Nov 29, 2026</option>
+                      <option value="Mon, Nov 30, 2026">Mon, Nov 30, 2026</option>
+                      <option value="custom">Choose a custom date...</option>
+                    </select>
+                    <span class="date-chevron-right">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                  <input type="date" id="customDateInput" class="custom-date-input" min="2026-11-28" />
+                </div>
+              </div>
+
+              <!-- Memo (optional) -->
+              <div class="form-row">
+                <label for="memoInput" class="form-label">Memo (optional)</label>
+                <input
+                  type="text"
+                  id="memoInput"
+                  class="text-input"
+                  placeholder="Add a note"
+                  maxlength="80"
+                />
+              </div>
+
+              <!-- Repeating Transfers Checkbox -->
+              <div class="repeating-section">
+                <label class="checkbox-label" for="repeatingCheckbox">
+                  <input type="checkbox" id="repeatingCheckbox" class="custom-checkbox" />
+                  <span>
+                    <span class="checkbox-title">Set up repeating transfers</span>
+                    <span class="checkbox-subtext">Make this a recurring transfer (e.g., weekly, biweekly, or monthly).</span>
+                  </span>
+                </label>
+
+                <div class="frequency-panel" id="frequencyPanel">
+                  <div style="font-size: 12.5px; font-weight: 600; color: #1E293B;">Repeat frequency</div>
+                  <div class="frequency-pills" id="frequencyPills">
+                    <button type="button" class="freq-pill active" data-freq="Weekly">Weekly</button>
+                    <button type="button" class="freq-pill" data-freq="Biweekly">Biweekly</button>
+                    <button type="button" class="freq-pill" data-freq="Monthly">Monthly</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info Banner -->
+              <div class="info-banner" role="note">
+                <span class="info-circle-i" aria-hidden="true">i</span>
+                <span>Transfers between eligible Chase accounts may be available the same day.</span>
+              </div>
+
+              <!-- Bottom Action Buttons -->
+              <div class="form-actions">
+                <button type="button" class="btn-cancel" id="cancelTransferBtn">Cancel</button>
+                <button type="submit" class="btn-next" id="nextTransferBtn">Next</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Recent transfers Card -->
+          <section class="card recent-card" aria-label="Recent transfers">
+            <div class="recent-header">
+              <h2 class="recent-title">Recent transfers</h2>
+              <button type="button" class="view-activity-link" id="viewActivityLink">
+                <span>View transfer activity</span>
+                <span aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+            <ul class="recent-list" id="recentTransfersList"></ul>
+          </section>
+        </div>
+
+        <!-- Right Sidebar Column -->
+        <aside class="card help-card" aria-label="Need help?">
+          <h2 class="help-title">Need help?</h2>
+          <ul class="help-list">
+            <li>
+              <button type="button" class="help-row-btn" id="helpLimitsBtn">
+                <span class="help-row-left">
+                  <svg class="help-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <line x1="8" y1="17" x2="13" y2="17"></line>
+                  </svg>
+                  <span>
+                    <span class="help-item-title">Transfer limits</span>
+                    <span class="help-item-desc">See daily and monthly transfer limits.</span>
+                  </span>
+                </span>
+                <svg class="help-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" class="help-row-btn" id="helpTimingBtn">
+                <span class="help-row-left">
+                  <svg class="help-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                  <span>
+                    <span class="help-item-title">Transfer timing</span>
+                    <span class="help-item-desc">Learn when your money will arrive.</span>
+                  </span>
+                </span>
+                <svg class="help-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" class="help-row-btn" id="helpExternalBtn">
+                <span class="help-row-left">
+                  <svg class="help-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span>
+                    <span class="help-item-title">Add an external account</span>
+                    <span class="help-item-desc">Link an account at another bank to transfer money.</span>
+                  </span>
+                </span>
+                <svg class="help-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUB-TAB 2: TRANSFER ACTIVITY                                        -->
+    <!-- =================================================================== -->
+    <div id="panel-transfer-activity" class="subtab-panel">
+      <section class="card recent-card">
+        <div class="recent-header">
+          <h2 class="recent-title">Transfer activity</h2>
+          <button type="button" class="btn-next" style="height: 34px; padding: 0 16px; font-size: 12.5px;" id="backToScheduleFromActivity">
+            + New transfer
+          </button>
+        </div>
+        <div class="activity-table-wrap">
+          <table class="activity-table">
+            <thead>
+              <tr>
+                <th>Transfer</th>
+                <th>Date</th>
+                <th>Schedule</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="activityTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUB-TAB 3: EXTERNAL ACCOUNTS                                        -->
+    <!-- =================================================================== -->
+    <div id="panel-external-accounts" class="subtab-panel">
+      <section class="card recent-card">
+        <div class="recent-header">
+          <div>
+            <h2 class="recent-title">External bank accounts</h2>
+            <p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">
+              Linked accounts outside Chase available for transfers.
+            </p>
+          </div>
+          <button type="button" class="btn-next" style="height: 36px; padding: 0 16px; font-size: 13px;" id="openLinkExternalBtn">
+            Add an external account
+          </button>
+        </div>
+        <div id="externalAccountsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DIALOG                                                          -->
+  <!-- ===================================================================== -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <h3 class="modal-heading" id="modalTitle">Transfer Review</h3>
+        <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalContent"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST BANNER                                                          -->
+  <!-- ===================================================================== -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // Accounts state
+      const ACCOUNTS = [
+        {
+          id: "checking-1234",
+          name: "Chase Total Checking",
+          mask: "•••• 1234",
+          balance: 8420.50,
+          isChase: true
+        },
+        {
+          id: "savings-5678",
+          name: "Chase Savings",
+          mask: "•••• 5678",
+          balance: 12500.00,
+          isChase: true
+        },
+        {
+          id: "external-9012",
+          name: "External Checking",
+          mask: "•••• 9012",
+          balance: 4180.00,
+          isChase: false
+        }
+      ];
+
+      // Initial recent transfers matching the screenshot
+      const RECENT_TRANSFERS = [
+        {
+          id: "rt-1",
+          title: "Transfer to Chase Savings •••• 5678",
+          fromName: "Chase Total Checking •••• 1234",
+          date: "Nov 27, 2026",
+          amount: 500.00,
+          status: "Completed",
+          schedule: "One-time",
+          memo: ""
+        },
+        {
+          id: "rt-2",
+          title: "Transfer to Chase Savings •••• 5678",
+          fromName: "Chase Total Checking •••• 1234",
+          date: "Nov 30, 2026",
+          amount: 250.00,
+          status: "Scheduled",
+          schedule: "One-time",
+          memo: ""
+        }
+      ];
+
+      let selectedFromId = "checking-1234";
+      let selectedToId = "savings-5678";
+      let selectedFrequency = "Weekly";
+      let toastTimer = null;
+
+      function formatUSD(amount) {
+        return "$" + Number(amount).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toastBanner");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+
+      function getAccount(id) {
+        return ACCOUNTS.find((a) => a.id === id);
+      }
+
+      function renderAccountIcon(isChase) {
+        if (isChase) {
+          return `
+            <span class="account-badge-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 100 100" fill="currentColor">
+                <polygon points="33,4 67,4 82,19 67,33 33,33" />
+                <polygon points="96,33 96,67 81,82 67,67 67,33" />
+                <polygon points="67,96 33,96 18,81 33,67 67,67" />
+                <polygon points="4,67 4,33 19,18 33,33 33,67" />
+              </svg>
+            </span>
+          `;
+        }
+        return `
+          <span class="account-badge-icon external" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10l9-6 9 6"></path>
+              <path d="M5 10v8M10 10v8M14 10v8M19 10v8"></path>
+              <line x1="3" y1="20" x2="21" y2="20"></line>
+            </svg>
+          </span>
+        `;
+      }
+
+      function renderAccountSelectors() {
+        const fromAcc = getAccount(selectedFromId);
+        const toAcc = getAccount(selectedToId);
+
+        document.getElementById("fromSelectedDisplay").innerHTML = `
+          ${renderAccountIcon(fromAcc.isChase)}
+          <span class="account-meta">
+            <span class="account-title-line">
+              <span>${escapeHTML(fromAcc.name)}</span>
+              <span class="account-mask">${escapeHTML(fromAcc.mask)}</span>
+            </span>
+            <span class="account-subtext">Available balance: ${formatUSD(fromAcc.balance)}</span>
+          </span>
+        `;
+
+        document.getElementById("toSelectedDisplay").innerHTML = `
+          ${renderAccountIcon(toAcc.isChase)}
+          <span class="account-meta">
+            <span class="account-title-line">
+              <span>${escapeHTML(toAcc.name)}</span>
+              <span class="account-mask">${escapeHTML(toAcc.mask)}</span>
+            </span>
+            <span class="account-subtext">Available balance: ${formatUSD(toAcc.balance)}</span>
+          </span>
+        `;
+
+        document.getElementById("fromMenu").innerHTML = ACCOUNTS.map((acc) => `
+          <button type="button" class="account-option ${acc.id === selectedFromId ? "selected" : ""}" data-select-from="${acc.id}">
+            <span class="account-trigger-left">
+              ${renderAccountIcon(acc.isChase)}
+              <span class="account-meta">
+                <span class="account-title-line">
+                  <span>${escapeHTML(acc.name)}</span>
+                  <span class="account-mask">${escapeHTML(acc.mask)}</span>
+                </span>
+                <span class="account-subtext">Available balance: ${formatUSD(acc.balance)}</span>
+              </span>
+            </span>
+            ${acc.id === selectedFromId ? '<span class="account-option-check">&#10003;</span>' : ""}
+          </button>
+        `).join("");
+
+        document.getElementById("toMenu").innerHTML = ACCOUNTS.map((acc) => `
+          <button type="button" class="account-option ${acc.id === selectedToId ? "selected" : ""}" data-select-to="${acc.id}">
+            <span class="account-trigger-left">
+              ${renderAccountIcon(acc.isChase)}
+              <span class="account-meta">
+                <span class="account-title-line">
+                  <span>${escapeHTML(acc.name)}</span>
+                  <span class="account-mask">${escapeHTML(acc.mask)}</span>
+                </span>
+                <span class="account-subtext">Available balance: ${formatUSD(acc.balance)}</span>
+              </span>
+            </span>
+            ${acc.id === selectedToId ? '<span class="account-option-check">&#10003;</span>' : ""}
+          </button>
+        `).join("");
+
+        document.querySelectorAll("[data-select-from]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectedFromId = btn.getAttribute("data-select-from");
+            document.getElementById("accountPairError").classList.remove("visible");
+            closeAllDropdowns();
+            renderAccountSelectors();
+          });
+        });
+
+        document.querySelectorAll("[data-select-to]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectedToId = btn.getAttribute("data-select-to");
+            document.getElementById("accountPairError").classList.remove("visible");
+            closeAllDropdowns();
+            renderAccountSelectors();
+          });
+        });
+      }
+
+      function closeAllDropdowns() {
+        document.getElementById("fromMenu").classList.remove("open");
+        document.getElementById("toMenu").classList.remove("open");
+        document.getElementById("fromTrigger").setAttribute("aria-expanded", "false");
+        document.getElementById("toTrigger").setAttribute("aria-expanded", "false");
+      }
+
+      document.getElementById("fromTrigger").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const menu = document.getElementById("fromMenu");
+        const willOpen = !menu.classList.contains("open");
+        closeAllDropdowns();
+        if (willOpen) {
+          menu.classList.add("open");
+          document.getElementById("fromTrigger").setAttribute("aria-expanded", "true");
+        }
+      });
+
+      document.getElementById("toTrigger").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const menu = document.getElementById("toMenu");
+        const willOpen = !menu.classList.contains("open");
+        closeAllDropdowns();
+        if (willOpen) {
+          menu.classList.add("open");
+          document.getElementById("toTrigger").setAttribute("aria-expanded", "true");
+        }
+      });
+
+      document.addEventListener("click", closeAllDropdowns);
+
+      // Amount parsing & formatting
+      const amountInput = document.getElementById("amountInput");
+      function parseAmount(raw) {
+        const cleaned = String(raw || "").replace(/[^0-9.]/g, "");
+        const num = parseFloat(cleaned);
+        return isNaN(num) ? NaN : num;
+      }
+
+      amountInput.addEventListener("input", () => {
+        document.getElementById("amountError").classList.remove("visible");
+      });
+
+      amountInput.addEventListener("blur", () => {
+        const val = parseAmount(amountInput.value);
+        if (!isNaN(val) && val > 0) {
+          amountInput.value = val.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        }
+      });
+
+      // Date selector & custom date
+      const dateSelect = document.getElementById("transferDateSelect");
+      const customDateInput = document.getElementById("customDateInput");
+
+      dateSelect.addEventListener("change", () => {
+        if (dateSelect.value === "custom") {
+          customDateInput.classList.add("visible");
+          if (!customDateInput.value) customDateInput.value = "2026-12-01";
+        } else {
+          customDateInput.classList.remove("visible");
+        }
+      });
+
+      function getSelectedDateLabel() {
+        if (dateSelect.value === "custom" && customDateInput.value) {
+          const parts = customDateInput.value.split("-");
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        }
+        return dateSelect.value;
+      }
+
+      // Repeating transfers toggle
+      const repeatingCheckbox = document.getElementById("repeatingCheckbox");
+      const frequencyPanel = document.getElementById("frequencyPanel");
+
+      repeatingCheckbox.addEventListener("change", () => {
+        frequencyPanel.classList.toggle("open", repeatingCheckbox.checked);
+      });
+
+      document.querySelectorAll(".freq-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          selectedFrequency = pill.getAttribute("data-freq");
+          document.querySelectorAll(".freq-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+        });
+      });
+
+      // Render Recent Transfers & Activity Table
+      function renderStatusPill(status) {
+        if (status === "Completed") {
+          return `
+            <span class="status-pill completed">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Completed
+            </span>
+          `;
+        }
+        return `
+          <span class="status-pill scheduled">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Scheduled
+          </span>
+        `;
+      }
+
+      function renderRecentTransfers() {
+        const listEl = document.getElementById("recentTransfersList");
+        listEl.innerHTML = RECENT_TRANSFERS.map((item) => `
+          <li class="recent-item">
+            <div class="recent-item-left">
+              <span class="swap-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M7 8h10M14 5l3 3-3 3"></path>
+                  <path d="M17 16H7M10 13l-3 3 3 3"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="recent-item-title">${escapeHTML(item.title)}</div>
+                <div class="recent-item-date">${escapeHTML(item.date)}</div>
+              </div>
+            </div>
+            <div class="recent-item-right">
+              <span class="recent-item-amount">${formatUSD(item.amount)}</span>
+              ${renderStatusPill(item.status)}
+            </div>
+          </li>
+        `).join("");
+
+        const tbody = document.getElementById("activityTableBody");
+        tbody.innerHTML = RECENT_TRANSFERS.map((item) => `
+          <tr>
+            <td>
+              <div style="font-weight: 700;">${escapeHTML(item.title)}</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">From ${escapeHTML(item.fromName)}${item.memo ? " &bull; " + escapeHTML(item.memo) : ""}</div>
+            </td>
+            <td>${escapeHTML(item.date)}</td>
+            <td>${escapeHTML(item.schedule)}</td>
+            <td style="font-weight: 700;">${formatUSD(item.amount)}</td>
+            <td>${renderStatusPill(item.status)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderExternalAccounts() {
+        const extList = document.getElementById("externalAccountsList");
+        const externals = ACCOUNTS.filter((a) => !a.isChase);
+        extList.innerHTML = externals.map((acc) => `
+          <div class="external-acc-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">${escapeHTML(acc.name)} <span style="color: var(--text-secondary); font-weight: 600;">${escapeHTML(acc.mask)}</span></div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">Verified &bull; Available balance: ${formatUSD(acc.balance)}</div>
+            </div>
+            <span class="status-pill completed">Active</span>
+          </div>
+        `).join("");
+      }
+
+      // Sub-tab switching
+      function switchSubtab(tabName) {
+        document.querySelectorAll(".subtab-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-subtab") === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".subtab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+      }
+
+      document.querySelectorAll(".subtab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchSubtab(btn.getAttribute("data-subtab")));
+      });
+
+      document.getElementById("viewActivityLink").addEventListener("click", () => switchSubtab("transfer-activity"));
+      document.getElementById("backToScheduleFromActivity").addEventListener("click", () => switchSubtab("transfer-money"));
+      document.getElementById("breadcrumbPayLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchSubtab("transfer-activity");
+      });
+      document.getElementById("breadcrumbTransferLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchSubtab("transfer-money");
+      });
+
+      // Top nav active state
+      document.querySelectorAll("[data-top-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const label = btn.getAttribute("data-top-nav");
+          document.querySelectorAll("[data-top-nav]").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-top-nav") === label);
+          });
+          if (label === "Pay & Transfer") {
+            switchSubtab("transfer-money");
+          } else {
+            showToast(`Viewing ${label} (Transfer Money mockup active)`);
+          }
+        });
+      });
+
+      // Modal controller
+      const modalBackdrop = document.getElementById("appModal");
+      function openModal(title, contentHtml, footerHtml) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalContent").innerHTML = contentHtml;
+        document.getElementById("modalFooter").innerHTML = footerHtml;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("open")) closeModal();
+      });
+
+      // Cancel button resets form
+      document.getElementById("cancelTransferBtn").addEventListener("click", () => {
+        selectedFromId = "checking-1234";
+        selectedToId = "savings-5678";
+        amountInput.value = "250.00";
+        dateSelect.value = "Today, Nov 28, 2026";
+        customDateInput.classList.remove("visible");
+        customDateInput.value = "";
+        document.getElementById("memoInput").value = "";
+        repeatingCheckbox.checked = false;
+        frequencyPanel.classList.remove("open");
+        document.getElementById("accountPairError").classList.remove("visible");
+        document.getElementById("amountError").classList.remove("visible");
+        renderAccountSelectors();
+        showToast("Transfer form reset");
+      });
+
+      // Next button -> Review & Confirm Modal
+      document.getElementById("transferForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fromAcc = getAccount(selectedFromId);
+        const toAcc = getAccount(selectedToId);
+        const amount = parseAmount(amountInput.value);
+        const dateLabel = getSelectedDateLabel();
+        const memo = document.getElementById("memoInput").value.trim();
+        const isRepeating = repeatingCheckbox.checked;
+        const scheduleLabel = isRepeating ? selectedFrequency : "One-time";
+        const isToday = dateLabel.startsWith("Today");
+
+        let valid = true;
+        if (selectedFromId === selectedToId) {
+          document.getElementById("accountPairError").classList.add("visible");
+          valid = false;
+        }
+        if (isNaN(amount) || amount <= 0) {
+          document.getElementById("amountError").textContent = "Enter a valid amount greater than $0.00.";
+          document.getElementById("amountError").classList.add("visible");
+          valid = false;
+        } else if (amount > fromAcc.balance) {
+          document.getElementById("amountError").textContent = `Amount exceeds available balance (${formatUSD(fromAcc.balance)}).`;
+          document.getElementById("amountError").classList.add("visible");
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const summaryHtml = `
+          <p style="font-size: 13.5px; color: var(--text-secondary);">Please review your transfer details before confirming.</p>
+          <div class="modal-summary-box">
+            <div class="modal-summary-row"><span class="modal-summary-label">Transfer from</span><span class="modal-summary-val">${escapeHTML(fromAcc.name)} ${escapeHTML(fromAcc.mask)}</span></div>
+            <div class="modal-summary-row"><span class="modal-summary-label">Transfer to</span><span class="modal-summary-val">${escapeHTML(toAcc.name)} ${escapeHTML(toAcc.mask)}</span></div>
+            <div class="modal-summary-row"><span class="modal-summary-label">Amount</span><span class="modal-summary-val" style="color: var(--chase-royal); font-size: 15px;">${formatUSD(amount)}</span></div>
+            <div class="modal-summary-row"><span class="modal-summary-label">Transfer date</span><span class="modal-summary-val">${escapeHTML(dateLabel)}</span></div>
+            <div class="modal-summary-row"><span class="modal-summary-label">Frequency</span><span class="modal-summary-val">${escapeHTML(scheduleLabel)}</span></div>
+            ${memo ? `<div class="modal-summary-row"><span class="modal-summary-label">Memo</span><span class="modal-summary-val">${escapeHTML(memo)}</span></div>` : ""}
+          </div>
+        `;
+
+        const footerHtml = `
+          <button type="button" class="btn-cancel" id="modalBackBtn">Back</button>
+          <button type="button" class="btn-next" id="modalConfirmTransferBtn">Confirm transfer</button>
+        `;
+
+        openModal("Review transfer", summaryHtml, footerHtml);
+
+        document.getElementById("modalBackBtn").addEventListener("click", closeModal);
+        document.getElementById("modalConfirmTransferBtn").addEventListener("click", () => {
+          fromAcc.balance = Number((fromAcc.balance - amount).toFixed(2));
+          toAcc.balance = Number((toAcc.balance + amount).toFixed(2));
+
+          const status = isToday ? "Completed" : "Scheduled";
+          RECENT_TRANSFERS.unshift({
+            id: "rt-" + Date.now(),
+            title: `Transfer to ${toAcc.name} ${toAcc.mask}`,
+            fromName: `${fromAcc.name} ${fromAcc.mask}`,
+            date: dateLabel.replace(/^Today,\s*/, "").replace(/^Tomorrow,\s*/, ""),
+            amount,
+            status,
+            schedule: scheduleLabel,
+            memo
+          });
+
+          renderAccountSelectors();
+          renderRecentTransfers();
+          closeModal();
+          showToast(`${status} transfer of ${formatUSD(amount)} to ${toAcc.name}`);
+        });
+      });
+
+      // Right Sidebar ("Need help?") modals
+      document.getElementById("helpLimitsBtn").addEventListener("click", () => {
+        openModal(
+          "Transfer limits",
+          `
+            <p style="font-size: 13.5px; color: var(--text-secondary);">Standard daily and monthly limits for eligible accounts:</p>
+            <div class="modal-summary-box">
+              <div class="modal-summary-row"><span class="modal-summary-label">Chase-to-Chase transfers</span><span class="modal-summary-val">$50,000 / day</span></div>
+              <div class="modal-summary-row"><span class="modal-summary-label">External bank transfers</span><span class="modal-summary-val">$10,000 / day</span></div>
+              <div class="modal-summary-row"><span class="modal-summary-label">Monthly rolling limit</span><span class="modal-summary-val">$100,000 / month</span></div>
+            </div>
+          `,
+          `<button type="button" class="btn-next" id="modalOkBtn">Got it</button>`
+        );
+        document.getElementById("modalOkBtn").addEventListener("click", closeModal);
+      });
+
+      document.getElementById("helpTimingBtn").addEventListener("click", () => {
+        openModal(
+          "Transfer timing",
+          `
+            <p style="font-size: 13.5px; color: var(--text-secondary);">When your transferred funds become available:</p>
+            <div class="modal-summary-box">
+              <div class="modal-summary-row"><span class="modal-summary-label">Eligible Chase accounts</span><span class="modal-summary-val">Same day / Immediate</span></div>
+              <div class="modal-summary-row"><span class="modal-summary-label">External linked banks</span><span class="modal-summary-val">1–3 business days</span></div>
+              <div class="modal-summary-row"><span class="modal-summary-label">Scheduled / Recurring</span><span class="modal-summary-val">Processed on selected date</span></div>
+            </div>
+          `,
+          `<button type="button" class="btn-next" id="modalOkBtn">Got it</button>`
+        );
+        document.getElementById("modalOkBtn").addEventListener("click", closeModal);
+      });
+
+      function openLinkExternalModal() {
+        openModal(
+          "Add an external account",
+          `
+            <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 12px;">Link a checking or savings account at another bank.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div>
+                <label for="extBankName" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Bank or account name</label>
+                <input type="text" id="extBankName" class="text-input" placeholder="e.g., External Savings" />
+              </div>
+              <div>
+                <label for="extLast4" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Last 4 digits</label>
+                <input type="text" id="extLast4" class="text-input" maxlength="4" placeholder="e.g., 3456" inputmode="numeric" />
+              </div>
+              <div>
+                <label for="extInitBal" style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Starting balance ($)</label>
+                <input type="text" id="extInitBal" class="text-input" value="2,150.00" inputmode="decimal" />
+              </div>
+            </div>
+          `,
+          `
+            <button type="button" class="btn-cancel" id="cancelExtBtn">Cancel</button>
+            <button type="button" class="btn-next" id="saveExtBtn">Link account</button>
+          `
+        );
+
+        document.getElementById("cancelExtBtn").addEventListener("click", closeModal);
+        document.getElementById("saveExtBtn").addEventListener("click", () => {
+          const name = (document.getElementById("extBankName").value || "External Savings").trim();
+          const rawDigits = (document.getElementById("extLast4").value || "").replace(/\D/g, "").padEnd(4, "8").slice(0, 4);
+          const bal = parseAmount(document.getElementById("extInitBal").value);
+          const finalBal = !isNaN(bal) && bal >= 0 ? bal : 2150.00;
+
+          ACCOUNTS.push({
+            id: "external-" + Date.now(),
+            name,
+            mask: "•••• " + rawDigits,
+            balance: finalBal,
+            isChase: false
+          });
+
+          renderAccountSelectors();
+          renderExternalAccounts();
+          closeModal();
+          showToast(`Linked ${name} •••• ${rawDigits}`);
+        });
+      }
+
+      document.getElementById("helpExternalBtn").addEventListener("click", openLinkExternalModal);
+      document.getElementById("openLinkExternalBtn").addEventListener("click", openLinkExternalModal);
+
+      // Header utility buttons
+      document.getElementById("searchBtn").addEventListener("click", () => showToast("Search transfers & accounts"));
+      document.getElementById("notifBtn").addEventListener("click", () => showToast("1 scheduled transfer on Nov 30, 2026"));
+      document.getElementById("mailBtn").addEventListener("click", () => showToast("No unread messages"));
+      document.getElementById("profileMenuBtn").addEventListener("click", () => showToast("Signed in as Kingsley A. (KA)"));
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchSubtab("transfer-money"));
+
+      // Initial render
+      renderAccountSelectors();
+      renderRecentTransfers();
+      renderExternalAccounts();
+    })();
+  </script>
+</body>
+</html>
