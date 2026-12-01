@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Withdrawals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>Admin Panel</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <div class="workspace-switch"><button class="active" style="grid-column:1 / -1;cursor:default" type="button">Admin</button></div>
+    <div class="side-label">ADMINISTRATION</div>
+    <nav class="nav" id="nav">
+      <a href="dashboard.html"><span class="ico">▦</span>Overview</a>
+      <a href="transactions.html"><span class="ico">↗</span>Transactions</a>
+      <a class="active" href="withdrawals.html"><span class="ico">⇧</span>Withdrawals <span class="count" id="pendingNavCount">3</span></a>
+      <a href="customers.html"><span class="ico">♙</span>Customers</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="security-note"><span class="shield">✓</span><div><strong>Admin workspace secured</strong><small>Review customer activity and requests from one place.</small></div></div>
+      <div class="admin-profile"><span class="avatar">AD</span><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="crumb">Workspace　/　 <b>Withdrawals</b></div>
+      <div class="top-right">
+        <button class="top-icon" onclick="showToast('You are all caught up.')">♧<i class="dot"></i></button>
+        <span class="date" id="todayDate">Tuesday, 1 December 2026</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="section active">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">PAYOUT CONTROL</div>
+            <h1>Withdrawal requests</h1>
+            <p>Review customer payout requests, verify destination details and update request status.</p>
+          </div>
+          <button class="secondary" id="exportBtn">↓ Export CSV</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat dark">
+            <div class="stat-top"><span>PENDING REQUEST VALUE</span><span>● Needs review</span></div>
+            <div class="stat-value" id="pendingValue">$ 175,000<span style="font-size:16px;color:#8fb7aa">.00</span></div>
+            <div class="stat-foot">Total amount awaiting admin review</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>PENDING REQUESTS</span><span class="stat-icon" style="background:#fff5e8;color:#b27c32">◷</span></div>
+            <div class="stat-value" id="pendingCount">3</div>
+            <div class="stat-foot">Awaiting administrator decision</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>PROCESSING</span><span class="stat-icon">↗</span></div>
+            <div class="stat-value" id="processingCount">1</div>
+            <div class="stat-foot">Approved / being processed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>APPROVED THIS MONTH</span><span class="stat-icon">✓</span></div>
+            <div class="stat-value" id="approvedCount">2</div>
+            <div class="stat-foot">Requests approved in this demo</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Withdrawal queue</h2><p>Review each request before it proceeds to payout processing.</p></div>
+            <span class="status pending" id="queueBadge">3 awaiting review</span>
+          </div>
+          <div class="toolbar">
+            <div class="searchbox"><span>⌕</span><input id="withdrawalSearch" type="search" placeholder="Search customer, bank or request ID..."></div>
+            <select id="statusFilter" aria-label="Filter by request status">
+              <option value="all">All requests</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <button class="secondary" id="resetFilters">Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table id="withdrawalsTable">
+              <thead><tr>
+                <th>CUSTOMER</th><th>DESTINATION ACCOUNT</th><th>REQUEST DATE</th>
+                <th>STATUS</th><th style="text-align:right">AMOUNT</th><th style="text-align:right">ACTIONS</th>
+              </tr></thead>
+              <tbody id="withdrawalRows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="tableSummary">Showing 5 withdrawal requests</span><span>Sample request records</span></div>
+        </div>
+
+        <div class="notice" style="margin-top:18px">
+          Verify the customer's identity, available balance, destination account ownership and applicable approval requirements before authorizing a payout. This page currently uses demonstration records only.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="detailsModal">
+    <div class="modal">
+      <h3 id="modalTitle">Withdrawal details</h3>
+      <p id="modalDescription"></p>
+      <div id="modalContent"></div>
+      <div class="modal-actions"><button class="secondary" onclick="closeModal()">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3 id="confirmTitle">Confirm decision</h3>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button class="secondary" onclick="closeConfirm()">Cancel</button>
+        <button class="primary" id="confirmAction">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/withdrawal.js"></script>
+</body>
+</html>

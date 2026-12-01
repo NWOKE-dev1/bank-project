@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Fund a Customer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <style>
+    .fund-layout{display:grid;grid-template-columns:minmax(0,650px) minmax(280px,1fr);gap:20px;align-items:start}
+    .fund-panel{padding:26px 28px}
+    .fund-panel .panel-head{padding:0 0 22px;margin-bottom:22px}
+    .fund-panel .panel-head h2{font-size:18px}
+    .fund-panel .panel-head p{font-size:12px;margin-top:6px}
+    .fund-plus{width:42px;height:42px;border-radius:13px;background:#eff7f3;color:var(--green);display:grid;place-items:center;font-size:24px;flex:none}
+    .fund-panel .field{gap:8px;margin-bottom:17px}
+    .fund-panel .field label{font-size:12px}
+    .fund-panel .field input{min-height:53px;font-size:14px;padding:14px}
+    .fund-panel .primary{min-height:54px;margin-top:2px}
+    .fund-panel .hint{margin-top:17px;padding:14px;font-size:11px}
+    .suggestions{border:1px solid #e2eae6;border-radius:10px;margin-top:6px;overflow:hidden;display:none;background:#fff;box-shadow:0 8px 20px #183c3210}
+    .suggestions.show{display:block}
+    .suggestion{width:100%;border:0;border-bottom:1px solid #edf1ef;background:#fff;padding:12px 14px;text-align:left;display:flex;justify-content:space-between;gap:10px;color:#40575a}
+    .suggestion:last-child{border-bottom:0}
+    .suggestion:hover{background:#f3f8f5}
+    .suggestion small{display:block;color:#9aa5a7;margin-top:3px;font-size:10px}
+    .fund-side{display:grid;gap:16px}
+    .fund-side .panel-body{padding:19px 21px}
+    .fund-total{font:800 25px Manrope;color:#1d3338;margin:5px 0}
+    .fund-history-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #edf1ef;font-size:11px}
+    .fund-history-row strong{display:block;color:#31484b}
+    .fund-history-row small{display:block;color:#99a5a6;margin-top:4px}
+    @media(max-width:900px){.fund-layout{grid-template-columns:1fr}}
+    @media(max-width:760px){.fund-panel{padding:20px 17px}}
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>Admin Panel</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <div class="workspace-switch"><button class="active" style="grid-column:1 / -1;cursor:default" type="button">Admin</button></div>
+    <div class="side-label">ADMINISTRATION</div>
+    <nav class="nav" id="nav">
+      <a href="dashboard.html"><span class="ico">▦</span>Overview</a>
+      <a href="transactions.html"><span class="ico">↗</span>Transactions</a>
+      <!-- <a href="withdrawal.html"><span class="ico">⇧</span>Withdrawals <span class="count">3</span></a> -->
+      <a class="active" href="fund-customer.html"><span class="ico">＋</span>Fund customer</a>
+      <a href="customers.html"><span class="ico">♙</span>Customers</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="security-note"><span class="shield">✓</span><div><strong>Admin workspace secured</strong><small>Review customer activity and requests from one place.</small></div></div>
+      <div class="admin-profile"><span class="avatar">AD</span><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="crumb">Workspace　/　 <b>Fund customer</b></div>
+      <div class="top-right"><button class="top-icon" onclick="showToast('You are all caught up.')">♧<i class="dot"></i></button><span class="date" id="todayDate">Tuesday, 1 December 2026</span></div>
+    </header>
+
+    <div class="content">
+      <section class="section active">
+        <div class="page-heading">
+          <div><div class="eyebrow">ACCOUNT OPERATIONS</div><h1>Fund a customer</h1><p>Manually credit a customer account and record the funding activity.</p></div>
+        </div>
+
+        <div class="fund-layout">
+          <div class="panel fund-panel">
+            <div class="panel-head">
+              <div><h2>Fund a customer</h2><p>Credit a customer account manually</p></div>
+              <span class="fund-plus">＋</span>
+            </div>
+            <form id="fundForm" novalidate>
+              <div class="field">
+                <label for="customerSearch">Customer</label>
+                <input id="customerSearch" type="text" placeholder="Search customer name, customer ID or account ID" autocomplete="off" aria-autocomplete="list" aria-controls="customerSuggestions">
+                <div class="suggestions" id="customerSuggestions" role="listbox"></div>
+                <small class="sub" id="selectedCustomerText">Search by customer name, customer ID or account ID.</small>
+              </div>
+              <div class="field">
+                <label for="fundAmount">Amount to add</label>
+                <input id="fundAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="$ 0.00">
+              </div>
+              <div class="field">
+                <label for="fundNote">Note (optional)</label>
+                <input id="fundNote" type="text" maxlength="120" placeholder="e.g. Monthly allowance">
+              </div>
+              <button class="primary full" type="submit">Confirm account funding　→</button>
+            </form>
+            <div class="hint">ⓘ　Funding is recorded in the customer's activity history.</div>
+          </div>
+
+          <div class="fund-side">
+            <div class="panel">
+              <div class="panel-head"><div><h2>Funding summary</h2><p>Manual credits recorded in this session</p></div></div>
+              <div class="panel-body">
+                <div class="muted" style="font-size:11px">Total demo funding</div>
+                <div class="fund-total" id="fundTotal">$ 0.00</div>
+                <div class="muted" style="font-size:11px"><span id="fundCount">0</span> funding records created</div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h2>Recent funding activity</h2><p>Latest manual account credits</p></div></div>
+              <div class="panel-body" id="fundHistory"><div class="empty" style="padding:20px 5px">No funding activity yet.</div></div>
+            </div>
+            <div class="notice">For a live banking system, manual credits must be authorized by a trusted backend, verified against the selected customer and account, and recorded in an auditable ledger.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3>Confirm account funding</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="secondary" type="button" id="cancelFunding">Cancel</button>
+        <button class="primary" type="button" id="confirmFunding">Confirm funding</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/fund-customer.js"></script>
+</body>
+</html>

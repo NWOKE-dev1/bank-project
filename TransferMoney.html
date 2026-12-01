@@ -379,6 +379,8 @@
 
     .account-select-trigger {
       width: 100%;
+      min-height: 68px;
+      box-sizing: border-box;
       background-color: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-control);
@@ -407,6 +409,59 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .account-select-trigger > svg {
+      flex: 0 0 auto;
+    }
+
+    .account-select-trigger .account-meta {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .account-select-trigger .account-title-line {
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .account-select-trigger .account-subtext {
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .recipient-field {
+      width: 100%;
+      min-height: 68px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background: #fff;
+      padding: 12px 15px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .recipient-field::placeholder {
+      color: #8A96A8;
+      font-weight: 400;
+    }
+
+    .recipient-field:focus {
+      border-color: var(--chase-royal);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, .14);
+    }
+
+    .recipient-hint {
+      color: var(--text-secondary);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.45;
     }
 
     .account-badge-icon {
@@ -1293,12 +1348,18 @@
           </svg>
         </button>
 
-        <button type="button" class="avatar-pill" id="profileMenuBtn" aria-label="Profile menu for KA">
-          <span class="avatar-circle">KA</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
+         <button
+  type="button"
+  class="avatar-pill"
+  id="profileBtn"
+  aria-label="Profile menu for KA"
+  onclick="window.location.href='profile.html'"
+>
+  <span class="avatar-circle">KA</span>
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+</button>
       </div>
     </div>
 
@@ -1364,18 +1425,23 @@
                 </div>
               </div>
 
-              <!-- Transfer to -->
-              <div class="form-row">
-                <label class="form-label" id="toLabel">Transfer to</label>
-                <div class="account-select-wrapper" id="toSelectWrapper">
-                  <button type="button" class="account-select-trigger" id="toTrigger" aria-labelledby="toLabel" aria-expanded="false">
-                    <span class="account-trigger-left" id="toSelectedDisplay"></span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6577" stroke-width="2.2">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                  <div class="account-dropdown-menu" id="toMenu" role="listbox"></div>
-                  <div class="field-error" id="accountPairError">Please select two different accounts.</div>
+              <!-- Transfer to: customer-entered destination account -->
+              <div class="form-row align-top">
+                <label class="form-label top-pad" for="recipientAccountInput">Transfer to</label>
+                <div>
+                  <input
+                    type="text"
+                    id="recipientAccountInput"
+                    class="recipient-field"
+                    placeholder="Put account number or IBAN number"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="34"
+                    aria-describedby="recipientAccountHint recipientAccountError"
+                    required
+                  />
+                  <p class="recipient-hint" id="recipientAccountHint">Enter the destination bank account number or IBAN.</p>
+                  <div class="field-error" id="recipientAccountError">Enter a valid account number or IBAN.</div>
                 </div>
               </div>
 
@@ -1742,17 +1808,6 @@
           </span>
         `;
 
-        document.getElementById("toSelectedDisplay").innerHTML = `
-          ${renderAccountIcon(toAcc.isChase)}
-          <span class="account-meta">
-            <span class="account-title-line">
-              <span>${escapeHTML(toAcc.name)}</span>
-              <span class="account-mask">${escapeHTML(toAcc.mask)}</span>
-            </span>
-            <span class="account-subtext">Available balance: ${formatUSD(toAcc.balance)}</span>
-          </span>
-        `;
-
         document.getElementById("fromMenu").innerHTML = ACCOUNTS.map((acc) => `
           <button type="button" class="account-option ${acc.id === selectedFromId ? "selected" : ""}" data-select-from="${acc.id}">
             <span class="account-trigger-left">
@@ -1769,22 +1824,6 @@
           </button>
         `).join("");
 
-        document.getElementById("toMenu").innerHTML = ACCOUNTS.map((acc) => `
-          <button type="button" class="account-option ${acc.id === selectedToId ? "selected" : ""}" data-select-to="${acc.id}">
-            <span class="account-trigger-left">
-              ${renderAccountIcon(acc.isChase)}
-              <span class="account-meta">
-                <span class="account-title-line">
-                  <span>${escapeHTML(acc.name)}</span>
-                  <span class="account-mask">${escapeHTML(acc.mask)}</span>
-                </span>
-                <span class="account-subtext">Available balance: ${formatUSD(acc.balance)}</span>
-              </span>
-            </span>
-            ${acc.id === selectedToId ? '<span class="account-option-check">&#10003;</span>' : ""}
-          </button>
-        `).join("");
-
         document.querySelectorAll("[data-select-from]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -1795,22 +1834,13 @@
           });
         });
 
-        document.querySelectorAll("[data-select-to]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            selectedToId = btn.getAttribute("data-select-to");
-            document.getElementById("accountPairError").classList.remove("visible");
-            closeAllDropdowns();
-            renderAccountSelectors();
-          });
+      });
         });
       }
 
       function closeAllDropdowns() {
         document.getElementById("fromMenu").classList.remove("open");
-        document.getElementById("toMenu").classList.remove("open");
         document.getElementById("fromTrigger").setAttribute("aria-expanded", "false");
-        document.getElementById("toTrigger").setAttribute("aria-expanded", "false");
       }
 
       document.getElementById("fromTrigger").addEventListener("click", (e) => {
@@ -1821,17 +1851,6 @@
         if (willOpen) {
           menu.classList.add("open");
           document.getElementById("fromTrigger").setAttribute("aria-expanded", "true");
-        }
-      });
-
-      document.getElementById("toTrigger").addEventListener("click", (e) => {
-        e.stopPropagation();
-        const menu = document.getElementById("toMenu");
-        const willOpen = !menu.classList.contains("open");
-        closeAllDropdowns();
-        if (willOpen) {
-          menu.classList.add("open");
-          document.getElementById("toTrigger").setAttribute("aria-expanded", "true");
         }
       });
 
@@ -1847,6 +1866,10 @@
 
       amountInput.addEventListener("input", () => {
         document.getElementById("amountError").classList.remove("visible");
+      });
+
+      document.getElementById("recipientAccountInput").addEventListener("input", () => {
+        document.getElementById("recipientAccountError").classList.remove("visible");
       });
 
       amountInput.addEventListener("blur", () => {
@@ -2040,7 +2063,7 @@
       // Cancel button resets form
       document.getElementById("cancelTransferBtn").addEventListener("click", () => {
         selectedFromId = "checking-1234";
-        selectedToId = "savings-5678";
+        document.getElementById("recipientAccountInput").value = "";
         amountInput.value = "250.00";
         dateSelect.value = "Today, Nov 28, 2026";
         customDateInput.classList.remove("visible");
@@ -2048,7 +2071,7 @@
         document.getElementById("memoInput").value = "";
         repeatingCheckbox.checked = false;
         frequencyPanel.classList.remove("open");
-        document.getElementById("accountPairError").classList.remove("visible");
+        document.getElementById("recipientAccountError").classList.remove("visible");
         document.getElementById("amountError").classList.remove("visible");
         renderAccountSelectors();
         showToast("Transfer form reset");
@@ -2059,7 +2082,7 @@
         e.preventDefault();
 
         const fromAcc = getAccount(selectedFromId);
-        const toAcc = getAccount(selectedToId);
+        const recipientAccount = document.getElementById("recipientAccountInput").value.trim();
         const amount = parseAmount(amountInput.value);
         const dateLabel = getSelectedDateLabel();
         const memo = document.getElementById("memoInput").value.trim();
@@ -2068,9 +2091,13 @@
         const isToday = dateLabel.startsWith("Today");
 
         let valid = true;
-        if (selectedFromId === selectedToId) {
-          document.getElementById("accountPairError").classList.add("visible");
+        const normalizedRecipient = recipientAccount.replace(/[\\s-]/g, "");
+        const recipientLooksValid = /^[A-Za-z0-9]{6,34}$/.test(normalizedRecipient);
+        if (!recipientLooksValid) {
+          document.getElementById("recipientAccountError").classList.add("visible");
           valid = false;
+        } else {
+          document.getElementById("recipientAccountError").classList.remove("visible");
         }
         if (isNaN(amount) || amount <= 0) {
           document.getElementById("amountError").textContent = "Enter a valid amount greater than $0.00.";
@@ -2088,7 +2115,7 @@
           <p style="font-size: 13.5px; color: var(--text-secondary);">Please review your transfer details before confirming.</p>
           <div class="modal-summary-box">
             <div class="modal-summary-row"><span class="modal-summary-label">Transfer from</span><span class="modal-summary-val">${escapeHTML(fromAcc.name)} ${escapeHTML(fromAcc.mask)}</span></div>
-            <div class="modal-summary-row"><span class="modal-summary-label">Transfer to</span><span class="modal-summary-val">${escapeHTML(toAcc.name)} ${escapeHTML(toAcc.mask)}</span></div>
+            <div class="modal-summary-row"><span class="modal-summary-label">Destination account</span><span class="modal-summary-val">${escapeHTML(recipientAccount)}</span></div>
             <div class="modal-summary-row"><span class="modal-summary-label">Amount</span><span class="modal-summary-val" style="color: var(--chase-royal); font-size: 15px;">${formatUSD(amount)}</span></div>
             <div class="modal-summary-row"><span class="modal-summary-label">Transfer date</span><span class="modal-summary-val">${escapeHTML(dateLabel)}</span></div>
             <div class="modal-summary-row"><span class="modal-summary-label">Frequency</span><span class="modal-summary-val">${escapeHTML(scheduleLabel)}</span></div>
@@ -2106,13 +2133,13 @@
         document.getElementById("modalBackBtn").addEventListener("click", closeModal);
         document.getElementById("modalConfirmTransferBtn").addEventListener("click", () => {
           fromAcc.balance = Number((fromAcc.balance - amount).toFixed(2));
-          toAcc.balance = Number((toAcc.balance + amount).toFixed(2));
-
+          // Destination is customer-entered; this front-end prototype records it
+          // but does not route funds or verify ownership without a secure backend.
           const status = isToday ? "Completed" : "Scheduled";
           RECENT_TRANSFERS.unshift({
             id: "rt-" + Date.now(),
-            title: `Transfer to ${toAcc.name} ${toAcc.mask}`,
-            fromName: `${fromAcc.name} ${fromAcc.mask}`,
+            title: `Transfer to ${recipientAccount}`,
+            fromName: `${fromAcc.name} ${fromAcc.mask}` ,
             date: dateLabel.replace(/^Today,\s*/, "").replace(/^Tomorrow,\s*/, ""),
             amount,
             status,
@@ -2123,7 +2150,7 @@
           renderAccountSelectors();
           renderRecentTransfers();
           closeModal();
-          showToast(`${status} transfer of ${formatUSD(amount)} to ${toAcc.name}`);
+          showToast(`${status} transfer request to account ${recipientAccount} recorded in this demo.`);
         });
       });
 

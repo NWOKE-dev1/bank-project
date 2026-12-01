@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Customers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <style>
+    .customer-cell{display:flex;align-items:center;gap:10px}.customer-avatar{width:36px;height:36px;border-radius:50%;background:#edf5f1;color:#28745f;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+    .customer-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:17px 20px;border-bottom:1px solid #edf1ef}
+    .customer-toolbar .searchbox{flex:1;min-width:220px}
+    .empty-state{padding:35px 15px;text-align:center;color:#8a9998;font-size:12px}
+    .empty-state strong{display:block;color:#3b5553;font:700 15px Manrope;margin-bottom:6px}
+    @media(max-width:600px){.customer-toolbar{padding:13px;}.customer-toolbar .searchbox{min-width:100%}}
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>Admin Panel</span></div>
+    <div class="side-label">WORKSPACE</div><div class="workspace-switch"><button class="active" style="grid-column:1 / -1;cursor:default" type="button">Admin</button></div>
+    <div class="side-label">ADMINISTRATION</div>
+    <nav class="nav" id="nav">
+      <a href="dashboard.html"><span class="ico">▦</span>Overview</a>
+      <a href="transactions.html"><span class="ico">↗</span>Transactions</a>
+      <a href="withdrawal.html"><span class="ico">⇧</span>Withdrawals</a>
+      <a href="transfers.html"><span class="ico">⇄</span>Transfers</a>
+      <a href="deposits.html"><span class="ico">▣</span>Check deposits</a>
+      <a href="fund-customer.html"><span class="ico">＋</span>Fund customer</a>
+      <a class="active" href="customers.html"><span class="ico">♙</span>Customers</a>
+      <a href="accounts.html"><span class="ico">▤</span>Accounts</a>
+      <a href="investments.html"><span class="ico">◒</span>Investments</a>
+      <a href="support.html"><span class="ico">◌</span>Help &amp; support</a>
+    </nav>
+    <div class="side-bottom"><div class="security-note"><span class="shield">✓</span><div><strong>Admin workspace secured</strong><small>Manage customer profiles and account activity.</small></div></div><div class="admin-profile"><span class="avatar">AD</span><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><div class="crumb">Workspace　/　<b>Customers</b></div><div class="top-right"><button class="top-icon" onclick="showToast('You are all caught up.')">♧<i class="dot"></i></button><span class="date" id="todayDate"></span></div></header>
+    <div class="content">
+      <section class="section active">
+        <div class="page-heading"><div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Customers</h1><p>View and manage customer profiles registered on the platform.</p></div><a class="primary" href="create-customer.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">＋ Create customer</a></div>
+        <div class="stats">
+          <div class="stat dark"><div class="stat-top"><span>TOTAL CUSTOMERS</span><span>● All profiles</span></div><div class="stat-value" id="totalCustomers">0</div><div class="stat-foot">Customer profiles in this prototype</div></div>
+          <div class="stat"><div class="stat-top"><span>NEW CUSTOMERS</span><span class="stat-icon">＋</span></div><div class="stat-value" id="newCustomers">0</div><div class="stat-foot">Created in this browser</div></div>
+          <div class="stat"><div class="stat-top"><span>ACTIVE PROFILES</span><span class="stat-icon">✓</span></div><div class="stat-value" id="activeCustomers">0</div><div class="stat-foot">Available customer records</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Customer directory</h2><p>Search customer names, IDs and contact information.</p></div><span class="status completed" id="customerCountBadge">0 customers</span></div>
+          <div class="customer-toolbar"><div class="searchbox"><span>⌕</span><input type="search" id="customerSearch" placeholder="Search name, customer ID, email or phone..."></div><button class="secondary" id="refreshCustomers">↻ Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>CUSTOMER ID</th><th>ACCOUNT ID</th><th>EMAIL</th><th>PHONE</th><th>IDENTITY DOCUMENT</th><th>DATE ADDED</th><th>STATUS</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+          <div class="table-footer"><span id="customerTableSummary">Showing 0 customers</span><span>Browser prototype records</span></div>
+        </div>
+        <div class="notice" style="margin-top:18px">Customer records are currently stored in this browser only. When the backend is added, this directory will load customer records from the secure database.</div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/customers.js"></script>
+</body>
+</html>

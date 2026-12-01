@@ -282,7 +282,7 @@
     data-nav="Accounts" 
     class="main-nav-btn active"
     onclick="window.location.href='dashboard.html'">
-    Accounts
+    Account
 </button>
         <button
           type="button"
@@ -324,7 +324,7 @@
 
         <button
           type="button"
-          onclick="openDetailModal('Notifications (2)', 'You have 2 recent account alerts:', '<ul class=\'mt-3 space-y-2.5 text-sm text-gray-700\'><li class=\'p-3 rounded-xl bg-emerald-50 border border-emerald-200\'><strong class=\'text-emerald-800\'>Direct Deposit Received:</strong> +$2,850.00 from ACME Corp posted to Checking (...1123).</li><li class=\'p-3 rounded-xl bg-blue-50 border border-blue-200\'><strong class=\'text-chase-royal\'>Monthly Spending Alert:</strong> You have used 74% ($1,482.60 of $2,000.00) of your November budget.</li></ul>')"
+          onclick="openDetailModal('Notifications (2)', 'You have 2 recent account alerts:', '<ul class=\'mt-3 space-y-2.5 text-sm text-gray-700\'><li class=\'p-3 rounded-xl bg-emerald-50 border border-emerald-200\'><strong class=\'text-emerald-800\'>Direct Deposit Received:</strong> +$2,850.00 from ACME Corp posted to Checking (...1123).</li><li class=\'p-3 rounded-xl bg-blue-50 border border-blue-200\'><strong class=\'text-chase-royal\'>Monthly Spending Alert:</strong> You have used 64% ($1,482.60 of $11,020.00) </li></ul>')"
           aria-label="Notifications"
           class="util-icon-btn"
         >
@@ -337,7 +337,7 @@
 
         <button
           type="button"
-          onclick="openDetailModal('Messages & Statements', 'Your November 2026 eStatements for Chase Checking (...1123) and Chase Freedom Unlimited® (...4455) are ready to view.', '<div class=\'mt-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-600\'>Paperless delivery enabled &bull; Encrypted document vault active</div>')"
+          onclick="openDetailModal('Messages & Statements', 'Your eStatements for Chase Checking (...1123) and Chase Freedom Unlimited® (...4455) are ready to view.', '<div class=\'mt-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-600\'>Paperless delivery enabled &bull; Encrypted document vault active</div>')"
           aria-label="Messages"
           class="util-icon-btn"
         >
@@ -349,8 +349,9 @@
 
         <button
           type="button"
-          onclick="openDetailModal('Kingsley A. — Profile & Preferences', 'Signed in as <strong>Kingsley A.</strong> &bull; Member since 2019', '<div class=\'mt-3 space-y-2 text-xs text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200\'><div><strong>Primary Checking:</strong> CHASE CHECKING (...1123)</div><div><strong>Security Status:</strong> Two-step verification recommended</div><div><strong>Demo Mode:</strong> Interactive overview prototype</div></div>')"
-          aria-label="Account profile menu for Kingsley A."
+          onclick="window.location.href='profile.html'"
+          aria-label="View customer profile"
+          title="View customer profile"
           class="avatar-pill"
         >
           <span class="avatar-circle">KA</span>
@@ -426,7 +427,7 @@
 
     <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-14 sm:pt-9 sm:pb-16">
       <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white drop-shadow-xs">
-        Good morning, Kingsley
+        Welcome Back, Kingsley
       </h1>
       <p class="mt-1 text-sm sm:text-base text-blue-100 font-normal">
         Here's your account summary
@@ -760,15 +761,15 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
             <!-- Transfer money -->
             <button
-              type="button"
-              onclick="openActionModal('Transfer money', 'Move funds between your Chase accounts or send money via Zelle®.', 'Transfer')"
-              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-btnBlue bg-chase-btnBlue hover:bg-chase-btnHover text-white transition group cursor-pointer"
-            >
-              <svg class="w-6 h-6 text-white mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10m0 0l-3-3m3 3l-3 3M17 16H7m0 0l3-3m-3 3l3 3" />
-              </svg>
-              <span class="text-xs font-bold text-white leading-tight">Transfer money</span>
-            </button>
+  type="button"
+  onclick="window.location.href='TransferMoney.html'"
+  class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-btnBlue bg-chase-btnBlue hover:bg-chase-btnHover text-white transition group cursor-pointer"
+>
+  <svg class="w-6 h-6 text-white mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10m0 0l-3-3m3 3l-3 3M17 16H7m0 0l3-3m-3 3l3 3" />
+  </svg>
+  <span class="text-xs font-bold text-white leading-tight">Transfer money</span>
+</button>
 
             <!-- Pay bills -->
             <button
@@ -784,16 +785,16 @@
 
             <!-- Deposit checks -->
             <button
-              type="button"
-              onclick="openActionModal('Deposit checks', 'Capture front and back images of a check to deposit directly into CHASE CHECKING (...1123).', 'Deposit Check')"
-              class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-line hover:border-chase-btnBlue bg-white hover:bg-blue-50/50 transition group cursor-pointer"
-            >
-              <svg class="w-6 h-6 text-chase-btnBlue mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <circle cx="12" cy="13" r="3" />
-              </svg>
-              <span class="text-xs font-semibold text-chase-charcoal leading-tight">Deposit checks</span>
-            </button>
+  type="button"
+  onclick="window.location.href='depositchecks.html'"
+  class="flex flex-col items-center justify-center text-center p-3 rounded-xl border border-chase-line hover:border-chase-btnBlue bg-white hover:bg-blue-50/50 transition group cursor-pointer"
+>
+  <svg class="w-6 h-6 text-chase-btnBlue mb-1.5 group-hover:scale-105 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+    <circle cx="12" cy="13" r="3" />
+  </svg>
+  <span class="text-xs font-semibold text-chase-charcoal leading-tight">Deposit checks</span>
+</button>
 
             <!-- Manage cards -->
             <button
@@ -829,7 +830,7 @@
               $1,482.60
             </div>
             <p class="text-xs sm:text-sm text-chase-muted mt-0.5">
-              Spent so far in November
+              Spent so far
             </p>
           </div>
 
@@ -1026,7 +1027,7 @@
           balanceText: '$1,248.90',
           label: 'Current balance',
           kind: 'card',
-          note: 'Credit limit: $15,000.00 • Statement closing date: Dec 12, 2026.'
+          note: 'Credit limit: $30,000.00 • '
         },
         {
           id: 'acc-invest',

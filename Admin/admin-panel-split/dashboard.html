@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css"></head><body>
+<div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><span class="brand-mark">N</span><span>Admin Panel</span></div>
+<div class="side-label">WORKSPACE</div>
+<div class="workspace-switch"><button class="active" style="grid-column:1 / -1;cursor:default" type="button">Admin</button></div>
+<div class="side-label">ADMINISTRATION</div>
+<nav class="nav" id="nav">
+<a class="active active" href="dashboard.html"><span class="ico">▦</span>Overview</a>
+<a class="" href="transactions.html"><span class="ico">↗</span>Transactions</a>
+<!-- <a class="" href="withdrawals.html"><span class="ico">⇧</span>Withdrawals <span class="count" id="withdrawCount">3</span></a> -->
+<a class="" href="fund-customer.html"><span class="ico">＋</span>Fund customer</a>
+<a class="" href="customers.html"><span class="ico">♙</span>Customers</a>
+</nav>
+<div class="side-bottom">
+<div class="security-note"><span class="shield">✓</span><div><strong>Admin workspace secured</strong><small>Review customer activity and requests from one place.</small></div></div>
+<div class="admin-profile"><span class="avatar">AD</span><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+</div>
+</aside>
+<main class="main">
+<header class="topbar">
+<button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+<div class="crumb">Workspace　/　 <b id="crumb">Overview</b></div>
+<div class="top-right"><button class="top-icon" onclick="toast('You are all caught up.')">♧<i class="dot"></i></button><span class="date" id="todayDate">Tuesday, 1 December 2026</span></div>
+</header>
+<div class="content">
+<section class="section active" id="page-overview">
+<div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Good morning, Admin <span style="color:#d6a36b">✦</span></h1><p>Here’s an overview of customer accounts and activity.</p></div><button class="primary" onclick="window.location.href='withdrawals.html'">Fund Account　→</button></div>
+<div class="stats">
+<div class="stat dark"><div class="stat-top"><span>TOTAL CUSTOMER BALANCES</span><span>● Live overview</span></div><div class="stat-value">$ 248,500,000<span style="font-size:16px;color:#8fb7aa">.00</span></div><div class="stat-foot">Across 1,284 customer accounts</div></div>
+<div class="stat"><div class="stat-top"><span>RECEIVED THIS MONTH</span><span class="stat-icon">↓</span></div><div class="stat-value">$ 84,250,000</div><div class="stat-foot"><span style="color:#328568;font-weight:700">↗ 12.5%</span> vs. last month</div></div>
+<div class="stat"><div class="stat-top"><span>WITHDRAWN THIS MONTH</span><span class="stat-icon" style="background:#f3eff9;color:#9275b5">↑</span></div><div class="stat-value">$ 12,850,000</div><div class="stat-foot">Across 186 withdrawal requests</div></div>
+<div class="stat"><div class="stat-top"><span>PENDING REVIEWS</span><span class="stat-icon" style="background:#fff5e8;color:#b27c32">◷</span></div><div class="stat-value" id="pendingTotal">5</div><div class="stat-foot">Withdrawals and check deposits</div></div>
+</div>
+<div class="overview-grid">
+<div class="panel">
+<div class="panel-head"><div><h2>Recent account activity</h2><p>Latest customer transactions across the platform</p></div><button class="action-link" onclick="window.location.href='transactions.html'">View all　→</button></div>
+<div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th style="text-align:right">AMOUNT</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+<div class="table-footer"><span>Showing latest activity</span><button class="action-link" onclick="window.location.href='transactions.html'">Open transactions →</button></div>
+</div>
+<div style="display:grid;gap:18px">
+<div class="panel"><div class="panel-head"><div><h2>Requests requiring attention</h2><p>Items waiting for an administrator</p></div><span class="status pending" id="attentionBadge">5 pending</span></div><div class="panel-body" style="display:grid;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:12px">Withdrawal requests</strong><span class="sub">Customer payout requests</span></div><button class="action-link" onclick="window.location.href='withdrawals.html'">Review →</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:12px">Check deposits</strong><span class="sub">Submitted check images and details</span></div><button class="action-link" onclick="window.location.href='deposits.html'">Review →</button></div>
+<div class="notice">Approval actions in this prototype update only the on-screen demo data. Connect a secure backend before using real customer funds.</div>
+</div></div>
+<div class="panel"><div class="panel-head"><div><h2>Monthly activity</h2><p>Illustrative incoming activity</p></div><span class="muted" style="font-size:10px">Last 7 months</span></div><div class="panel-body"><div class="chart"><span style="height:43%"></span><span style="height:58%"></span><span style="height:49%"></span><span style="height:66%"></span><span style="height:58%"></span><span style="height:78%"></span><span style="height:92%"></span></div><div style="display:flex;justify-content:space-between;color:#a0acad;font-size:9px;margin-top:8px"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div></div>
+</div>
+</div>
+<div class="panel" style="margin-top:19px"><div class="panel-head"><div><h2>Quick administration</h2><p>Go directly to the most common review areas</p></div></div><div class="panel-body"><div class="quick-grid">
+<div class="quick"><div class="qicon">⇧</div><strong>Review withdrawals</strong><p>Check payout amount, destination account and request status.</p><button class="action-link" onclick="window.location.href='withdrawals.html'" style="margin-top:12px">Open queue →</button></div>
+<div class="quick"><div class="qicon">▣</div><strong>Review check deposits</strong><p>Inspect submitted deposit details and front/back image placeholders.</p><button class="action-link" onclick="window.location.href='deposits.html'" style="margin-top:12px">Open queue →</button></div>
+<div class="quick"><div class="qicon">＋</div><strong>Fund a customer</strong><p>Manually credit a customer account and record a funding note.</p><button class="action-link" onclick="window.location.href='fund-customer.html'" style="margin-top:12px">Open funding form →</button></div>
+<div class="quick"><div class="qicon">♙</div><strong>Find a customer</strong><p>Search customer profiles and see their linked banking products.</p><button class="action-link" onclick="window.location.href='customers.html'" style="margin-top:12px">View customers →</button></div>
+</div></div></div>
+</section>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/dashboard.js"></script></body></html>

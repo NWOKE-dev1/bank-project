@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Create Customer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <style>
+    .create-layout{display:grid;grid-template-columns:minmax(0,700px) minmax(250px,1fr);gap:20px;align-items:start}
+    .create-panel{padding:25px 27px}
+    .create-panel .panel-head{padding:0 0 21px;margin-bottom:22px}
+    .create-panel .panel-head h2{font-size:18px}
+    .create-panel .panel-head p{font-size:12px;margin-top:6px}
+    .create-icon{width:42px;height:42px;border-radius:13px;background:#eff7f3;color:var(--green);display:grid;place-items:center;font-size:23px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    .create-panel .field{gap:8px;margin-bottom:17px}
+    .create-panel .field label{font-size:12px}
+    .create-panel .field input,.create-panel .field select,.create-panel .field textarea{width:100%;min-height:49px;padding:13px 14px;border:1px solid #e1e9e5;border-radius:10px;background:#fff;color:#33494b;font:13px 'DM Sans',sans-serif;outline:none}
+    .create-panel .field textarea{min-height:88px;resize:vertical}
+    .create-panel .field input:focus,.create-panel .field select:focus,.create-panel .field textarea:focus{border-color:#23836c;box-shadow:0 0 0 3px #23836c18}
+    .create-panel .field.full-width{grid-column:1/-1}
+    .identity-section{grid-column:1/-1;border:1px solid #e3ece7;background:#fbfdfc;border-radius:13px;padding:17px 17px 13px;margin:2px 0 17px}
+    .identity-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+    .identity-heading h3{margin:0;color:#294346;font:700 13px Manrope,sans-serif}
+    .identity-heading h3 span{margin-left:7px;padding:4px 8px;border-radius:20px;background:#eef5f1;color:#6e8c80;font:600 9px 'DM Sans',sans-serif;letter-spacing:.2px;text-transform:uppercase}
+    .identity-heading p{margin:5px 0 0;color:#8b9998;font-size:11px;line-height:1.5}
+    .identity-symbol{width:34px;height:34px;flex:none;border-radius:10px;background:#edf7f2;color:#21816a;display:grid;place-items:center;font-size:17px}
+    .identity-grid{gap:0 14px}
+    .identity-foot{font-size:10px;color:#899895;line-height:1.5;padding-top:2px}
+    .create-panel .primary{min-height:52px;margin-top:5px}
+    .id-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;background:#f2f8f5;border:1px solid #e2eee8;border-radius:11px;margin-bottom:19px}
+    .id-preview small{display:block;color:#8b9b98;font-size:10px;margin-bottom:4px}
+    .id-preview strong{font:700 14px Manrope;color:#176d5d}
+    .info-card{padding:19px 20px}
+    .info-card h3{font:700 14px Manrope;margin:0 0 9px;color:#253d40}
+    .info-card p{font-size:11px;line-height:1.7;color:#879596;margin:0}
+    .info-list{display:grid;gap:14px;margin-top:17px}
+    .info-item{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:#718183;line-height:1.6}
+    .info-check{width:23px;height:23px;flex:none;border-radius:8px;background:#edf7f2;color:#21816a;display:grid;place-items:center}
+    .success-toast{position:fixed;right:25px;top:85px;z-index:1000;display:flex;align-items:flex-start;gap:12px;max-width:380px;padding:16px 18px;background:#fff;border:1px solid #dceee4;border-left:4px solid #208568;border-radius:13px;box-shadow:0 14px 40px #183c321a;opacity:0;transform:translateY(-10px);pointer-events:none;transition:.25s}
+    .success-toast.show{opacity:1;transform:translateY(0)}
+    .success-toast .tick{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e8f6ee;color:#19815f;font-weight:800}
+    .success-toast strong{display:block;color:#245448;font-size:13px;margin:1px 0 4px}
+    .success-toast span{display:block;color:#81918e;font-size:11px}
+    @media(max-width:900px){.create-layout{grid-template-columns:1fr}}
+    @media(max-width:650px){.create-panel{padding:20px 16px}.form-grid{grid-template-columns:1fr}.create-panel .field.full-width{grid-column:auto}.success-toast{left:14px;right:14px;top:70px}}
+  </style>
+</head>
+<body>
+  <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>Admin Panel</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <div class="workspace-switch"><button class="active" style="grid-column:1 / -1;cursor:default" type="button">Admin</button></div>
+    <div class="side-label">ADMINISTRATION</div>
+    <nav class="nav" id="nav">
+      <a href="dashboard.html"><span class="ico">▦</span>Overview</a>
+      <a href="transactions.html"><span class="ico">↗</span>Transactions</a>
+      <a href="withdrawal.html"><span class="ico">⇧</span>Withdrawals</a>
+      <a href="transfers.html"><span class="ico">⇄</span>Transfers</a>
+      <a href="deposits.html"><span class="ico">▣</span>Check deposits</a>
+      <a href="fund-customer.html"><span class="ico">＋</span>Fund customer</a>
+      <a class="active" href="customers.html"><span class="ico">♙</span>Customers</a>
+      <a href="accounts.html"><span class="ico">▤</span>Accounts</a>
+      <a href="investments.html"><span class="ico">◒</span>Investments</a>
+      <a href="support.html"><span class="ico">◌</span>Help &amp; support</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="security-note"><span class="shield">✓</span><div><strong>Admin workspace secured</strong><small>Manage customer profiles and account activity.</small></div></div>
+      <div class="admin-profile"><span class="avatar">AD</span><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="crumb">Workspace　/　<a href="customers.html" style="color:inherit;text-decoration:none">Customers</a>　/　<b>Create customer</b></div>
+      <div class="top-right"><button class="top-icon" onclick="showToast('You are all caught up.')">♧<i class="dot"></i></button><span class="date" id="todayDate"></span></div>
+    </header>
+    <div class="content">
+      <section class="section active">
+        <div class="page-heading">
+          <div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Create customer</h1><p>Create a customer profile, assign unique customer and account IDs, and optionally record an identity document.</p></div>
+          <a class="secondary" href="customers.html" style="text-decoration:none">← Back to customers</a>
+        </div>
+        <div class="create-layout">
+          <div class="panel create-panel">
+            <div class="panel-head"><div><h2>Customer information</h2><p>Enter the customer's details below.</p></div><span class="create-icon">＋</span></div>
+            <div class="id-preview"><div><small>AUTOMATIC CUSTOMER ID</small><strong id="nextCustomerId">CUS-000001</strong><small style="margin-top:8px">UNIQUE ACCOUNT ID</small><strong id="nextAccountId">ACCT-00000001</strong></div><span class="status completed">Auto-generated</span></div>
+            <form id="createCustomerForm">
+              <div class="form-grid">
+                <div class="field"><label for="firstName">First name *</label><input id="firstName" name="firstName" type="text" placeholder="Enter first name" maxlength="60" required></div>
+                <div class="field"><label for="lastName">Last name *</label><input id="lastName" name="lastName" type="text" placeholder="Enter last name" maxlength="60" required></div>
+                <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" placeholder="name@example.com" maxlength="120" required></div>
+                <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" maxlength="25" required></div>
+                <div class="field"><label for="dateOfBirth">Date of birth</label><input id="dateOfBirth" name="dateOfBirth" type="date"></div>
+                <div class="field"><label for="accountType">Initial account type</label><select id="accountType" name="accountType"><option value="Checking">Checking</option><option value="Savings">Savings</option></select></div>
+                <div class="identity-section full-width">
+                  <div class="identity-heading"><div><h3>Identity document <span>Optional</span></h3><p>Add the customer's passport or government-issued ID details if available.</p></div><span class="identity-symbol">▤</span></div>
+                  <div class="form-grid identity-grid">
+                    <div class="field"><label for="identityType">Document type</label><select id="identityType" name="identityType"><option value="">Select document type</option><option value="International Passport">International Passport</option><option value="National ID">National ID</option><option value="Driver's License">Driver's License</option><option value="Voter's Card">Voter's Card</option><option value="Other Government ID">Other Government ID</option></select></div>
+                    <div class="field"><label for="identityNumber">Document / ID number</label><input id="identityNumber" name="identityNumber" type="text" placeholder="Enter passport or ID number" maxlength="60" autocomplete="off"></div>
+                  </div>
+                  <div class="identity-foot">ⓘ This section is optional. Leave it blank if the customer has not provided an identity document.</div>
+                </div>
+                <div class="field full-width"><label for="address">Residential address</label><textarea id="address" name="address" placeholder="Enter street, city and state" maxlength="250"></textarea></div>
+              </div>
+              <button class="primary full" type="submit">Create customer account　→</button>
+            </form>
+          </div>
+          <div style="display:grid;gap:16px">
+            <div class="panel info-card">
+              <h3>What happens after creation?</h3>
+              <p>The customer profile will be saved in this browser for this prototype and appear in the Customers list.</p>
+              <div class="info-list">
+                <div class="info-item"><span class="info-check">✓</span><span>A unique customer ID is generated automatically.</span></div>
+                <div class="info-item"><span class="info-check">✓</span><span>The customer's name and contact details are saved.</span></div>
+                <div class="info-item"><span class="info-check">✓</span><span>The new customer appears in the Customers page.</span></div>
+                <div class="info-item"><span class="info-check">✓</span><span>A success message confirms the profile was created.</span></div>
+              </div>
+            </div>
+            <div class="notice">Prototype only: customer details are stored in this browser's local storage. A secure backend, authentication and database will be connected later. Do not enter real customer personal information into this demo.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="success-toast" id="successToast"><div class="tick">✓</div><div><strong>Customer account created successfully!</strong><span id="successMessage">The customer has been added to your customer list.</span></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/customers.js"></script>
+</body>
+</html>
