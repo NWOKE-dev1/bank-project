@@ -310,17 +310,7 @@
       </nav>
 
       <div class="header-utilities">
-        <button
-          type="button"
-          onclick="openDetailModal('Search Activity & Accounts', 'Search transactions by merchant (e.g., Starbucks, Amazon.com, Shell), account numbers, or statements.', '<div class=\'mt-3\'><input id=\'quickSearchInput\' type=\'text\' placeholder=\'Type merchant or account...\' class=\'w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-chase-btnBlue\' /></div>', 'Search', () => { const q = document.getElementById(\'quickSearchInput\')?.value?.trim(); showToast(q ? `Searching for &quot;${q}&quot;...` : \'Opened quick search\'); })"
-          aria-label="Search"
-          class="util-icon-btn"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
+        
 
         <button
           type="button"
@@ -692,7 +682,7 @@
             </h2>
             <button
               type="button"
-              onclick="openDetailModal('Full Activity Ledger', 'Showing November 2026 transactions across your linked Chase accounts.', '<div class=\'mt-3 text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200\'>Use the filter tabs on the Recent transactions card to view All transactions, Deposits, Withdrawals, or Payments.</div>')"
+              onclick="openDetailModal('Full Activity Ledger', 'Showing all transactions across your linked Chase accounts.', '<div class=\'mt-3 text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200\'>Use the filter tabs on the Recent transactions card to view All transactions, Deposits, Withdrawals, or Payments.</div>')"
               class="text-xs sm:text-sm font-semibold text-chase-btnBlue hover:text-chase-btnHover inline-flex items-center gap-0.5 hover:underline cursor-pointer"
             >
               <span>See all activity</span>
@@ -943,7 +933,7 @@
           id: 'tx-1',
           title: 'Starbucks',
           category: 'Purchase',
-          date: 'Nov 26, 2026',
+          date: '',
           amountText: '-$6.75',
           amountType: 'negative',
           filterGroup: 'payments',
@@ -951,9 +941,9 @@
         },
         {
           id: 'tx-2',
-          title: 'Chase QuickPay to Michael A.',
+          title: 'Chase QuickPay.',
           category: 'Transfer',
-          date: 'Nov 25, 2026',
+          date: '',
           amountText: '-$50.00',
           amountType: 'negative',
           filterGroup: 'withdrawals',
@@ -963,7 +953,7 @@
           id: 'tx-3',
           title: 'Direct Deposit – ACME Corp',
           category: 'Deposit',
-          date: 'Nov 24, 2026',
+          date: '',
           amountText: '+$2,850.00',
           amountType: 'positive',
           filterGroup: 'deposits',
@@ -973,7 +963,7 @@
           id: 'tx-4',
           title: 'Amazon.com',
           category: 'Purchase',
-          date: 'Nov 23, 2026',
+          date: '',
           amountText: '-$89.99',
           amountType: 'negative',
           filterGroup: 'payments',
@@ -983,7 +973,7 @@
           id: 'tx-5',
           title: 'Shell',
           category: 'Purchase',
-          date: 'Nov 22, 2026',
+          date: '',
           amountText: '-$45.20',
           amountType: 'negative',
           filterGroup: 'payments',

@@ -1278,111 +1278,42 @@
       </button>
 
      <nav aria-label="Main Banking Navigation" class="main-nav">
-        <button 
-    type="button" 
-    data-nav="Accounts" 
-    class="main-nav-btn active"
-    onclick="window.location.href='dashboard.html'">
-    Accounts
-</button>
-        <button
-          type="button"
-          data-nav="Pay & Transfer"
-          class="main-nav-btn"
-          onclick="window.location.href='TransferMoney.html'"
-        >
-          Pay &amp; Transfer
-        </button>
-       <button 
-    type="button" 
-    data-nav="Deposit Checks" 
-    class="main-nav-btn"
-    onclick="window.location.href='depositchecks.html'">
-    Deposit Checks
-</button>
-        <button 
-    type="button" 
-    data-nav="Invest & Trade" 
-    class="main-nav-btn"
-    onclick="window.location.href='invest&trade.html'">
-    Invest &amp; Trade
-</button>
+       <button type="button" class="main-nav-btn" data-top-nav="Accounts">Accounts</button>
+       <button type="button" class="main-nav-btn" data-top-nav="Pay & Transfer">Pay &amp; Transfer</button>
+       <button type="button" class="main-nav-btn active" data-top-nav="Deposit Checks" aria-current="page">Deposit Checks</button>
+       <button type="button" class="main-nav-btn" data-top-nav="Invest & Trade">Invest &amp; Trade</button>
+     </nav>
 
-      </nav>
+     <div class="header-utilities">
+       
+       <button type="button" class="util-icon-btn" id="notifBtn" aria-label="Notifications">
+         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+           <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+         </svg>
+         <span class="notif-dot" aria-hidden="true"></span>
+       </button>
+       <button type="button" class="util-icon-btn" id="mailBtn" aria-label="Messages">
+         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+           <polyline points="3 7 12 13 21 7"></polyline>
+         </svg>
+       </button>
+       <button type="button" class="avatar-pill" id="profileBtn" aria-label="Profile menu for KA" onclick="window.location.href='profile.html'">
+         <span class="avatar-circle">KA</span>
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+           <polyline points="6 9 12 15 18 9"></polyline>
+         </svg>
+       </button>
+     </div>
+   </div>
 
-      <div class="header-utilities">
-        <button type="button" class="util-icon-btn" id="searchBtn" aria-label="Search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-
-        <button type="button" class="util-icon-btn" id="notifBtn" aria-label="Notifications">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span class="notif-dot" aria-hidden="true"></span>
-        </button>
-
-        <button type="button" class="util-icon-btn" id="mailBtn" aria-label="Messages">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <polyline points="3 7 12 13 21 7"></polyline>
-          </svg>
-        </button>
-
-        <button
-  type="button"
-  class="avatar-pill"
-  id="profileBtn"
-  aria-label="Profile menu for KA"
-  onclick="window.location.href='profile.html'"
->
-  <span class="avatar-circle">KA</span>
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-    <polyline points="6 9 12 15 18 9"></polyline>
-  </svg>
-</button>
-      </div>
-    </div>
-
-   <div class="mobile-nav-strip" aria-label="Mobile Banking Navigation">
-      <button 
-    type="button" 
-    class="main-nav-btn" 
-    data-top-nav="Accounts"
-    onclick="window.location.href='dashboard.html'">
-    Accounts
-</button>
-
-      <button
-        type="button"
-        data-nav="Pay & Transfer"
-        class="main-nav-btn"
-        onclick="window.location.href='TransferMoney.html'"
-      >
-        Pay &amp; Transfer
-      </button>
-
-      <button 
-    type="button" 
-    data-nav="Deposit Checks" 
-    class="main-nav-btn"
-    onclick="window.location.href='depositchecks.html'">
-    Deposit Checks
-</button>
-
-     <button 
-    type="button" 
-    data-nav="Invest & Trade" 
-    class="main-nav-btn"
-    onclick="window.location.href='invest&trade.html'">
-    Invest &amp; Trade
-</button>
-
-    </div>
+   <nav class="mobile-nav-strip" aria-label="Mobile Banking Navigation">
+     <button type="button" class="main-nav-btn" data-top-nav="Accounts">Accounts</button>
+     <button type="button" class="main-nav-btn" data-top-nav="Pay & Transfer">Pay &amp; Transfer</button>
+     <button type="button" class="main-nav-btn active" data-top-nav="Deposit Checks" aria-current="page">Deposit Checks</button>
+     <button type="button" class="main-nav-btn" data-top-nav="Invest & Trade">Invest &amp; Trade</button>
+   </nav>
   </header>
 
   <!-- ===================================================================== -->
@@ -2068,14 +1999,18 @@
         if (e.key === "Escape" && modalBackdrop.classList.contains("open")) closeModal();
       });
 
-      // Top nav & utility buttons
+      // Main navigation: identical destinations on desktop and mobile.
+      const NAV_DESTINATIONS = {
+        "Accounts": "dashboard.html",
+        "Pay & Transfer": "TransferMoney.html",
+        "Deposit Checks": "depositchecks.html",
+        "Invest & Trade": "invest&trade.html"
+      };
+
       document.querySelectorAll("[data-top-nav]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const label = btn.getAttribute("data-top-nav");
-          document.querySelectorAll("[data-top-nav]").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-top-nav") === label);
-          });
-          showToast(label === "Deposit Checks" ? "Viewing Deposit Checks workflow" : `Opened ${label} view`);
+          const destination = NAV_DESTINATIONS[btn.getAttribute("data-top-nav")];
+          if (destination) window.location.href = destination;
         });
       });
 

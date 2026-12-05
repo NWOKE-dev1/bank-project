@@ -1296,14 +1296,14 @@
         <button 
     type="button" 
     data-nav="Accounts" 
-    class="main-nav-btn active"
+    class="main-nav-btn"
     onclick="window.location.href='dashboard.html'">
     Accounts
 </button>
         <button
           type="button"
           data-nav="Pay & Transfer"
-          class="main-nav-btn"
+          class="main-nav-btn active"
           onclick="window.location.href='TransferMoney.html'"
         >
           Pay &amp; Transfer
@@ -1326,12 +1326,7 @@
       </nav>
 
       <div class="header-utilities">
-        <button type="button" class="util-icon-btn" id="searchBtn" aria-label="Search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
+        
 
         <button type="button" class="util-icon-btn" id="notifBtn" aria-label="Notifications">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1363,19 +1358,39 @@
       </div>
     </div>
 
-    <div class="mobile-nav-strip" aria-label="Mobile Navigation">
-<button 
-    type="button" 
-    class="main-nav-btn" 
-    data-top-nav="Accounts"
-    onclick="window.location.href='dashboard.html'">
-    Accounts
-</button>
-      <button type="button" class="main-nav-btn active" data-top-nav="Pay & Transfer">Pay &amp; Transfer</button>
-      <button type="button" class="main-nav-btn" data-top-nav="Deposit Checks">Deposit Checks</button>
-      <button type="button" class="main-nav-btn" data-top-nav="Invest & Trade">Invest &amp; Trade</button>
-      <button type="button" class="main-nav-btn" data-top-nav="Explore Products">Explore Products</button>
-    </div>
+    <nav class="mobile-nav-strip" aria-label="Mobile Banking Navigation">
+      <button
+        type="button"
+        class="main-nav-btn"
+        data-top-nav="Accounts"
+        onclick="window.location.href='dashboard.html'">
+        Accounts
+      </button>
+
+      <button
+        type="button"
+        class="main-nav-btn active"
+        data-top-nav="Pay & Transfer"
+        onclick="window.location.href='TransferMoney.html'">
+        Pay &amp; Transfer
+      </button>
+
+      <button
+        type="button"
+        class="main-nav-btn"
+        data-top-nav="Deposit Checks"
+        onclick="window.location.href='depositchecks.html'">
+        Deposit Checks
+      </button>
+
+      <button
+        type="button"
+        class="main-nav-btn"
+        data-top-nav="Invest & Trade"
+        onclick="window.location.href='invest&trade.html'">
+        Invest &amp; Trade
+      </button>
+    </nav>
   </header>
 
   <!-- ===================================================================== -->
@@ -1832,9 +1847,6 @@
             closeAllDropdowns();
             renderAccountSelectors();
           });
-        });
-
-      });
         });
       }
 

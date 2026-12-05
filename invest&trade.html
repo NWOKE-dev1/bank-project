@@ -282,7 +282,7 @@
         <button 
     type="button" 
     data-nav="Accounts" 
-    class="main-nav-btn active"
+    class="main-nav-btn"
     onclick="window.location.href='dashboard.html'">
     Accounts
 </button>
@@ -304,7 +304,7 @@
         <button 
     type="button" 
     data-nav="Invest & Trade" 
-    class="main-nav-btn"
+    class="main-nav-btn active"
     onclick="window.location.href='invest&trade.html'">
     Invest &amp; Trade
 </button>
@@ -312,17 +312,7 @@
       </nav>
 
       <div class="header-utilities">
-        <button
-          type="button"
-          onclick="openAddSymbolModal()"
-          aria-label="Search symbols"
-          class="util-icon-btn"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
+       
 
         <button
           type="button"
@@ -365,11 +355,14 @@
     </div>
 
     <div class="mobile-nav-strip" aria-label="Mobile Navigation">
-      <button type="button" data-nav="Accounts" class="main-nav-btn">Accounts</button>
-      <button type="button" data-nav="Pay & Transfer" class="main-nav-btn">Pay &amp; Transfer</button>
-      <button type="button" data-nav="Deposit Checks" class="main-nav-btn">Deposit Checks</button>
-      <button type="button" data-nav="Invest & Trade" class="main-nav-btn active">Invest &amp; Trade</button>
-      <button type="button" data-nav="Explore Products" class="main-nav-btn">Explore Products</button>
+      <button type="button" data-nav="Accounts" class="main-nav-btn"
+        onclick="window.location.href='dashboard.html'">Accounts</button>
+      <button type="button" data-nav="Pay & Transfer" class="main-nav-btn"
+        onclick="window.location.href='TransferMoney.html'">Pay &amp; Transfer</button>
+      <button type="button" data-nav="Deposit Checks" class="main-nav-btn"
+        onclick="window.location.href='depositchecks.html'">Deposit Checks</button>
+      <button type="button" data-nav="Invest & Trade" class="main-nav-btn active"
+        onclick="window.location.href='invest&trade.html'">Invest &amp; Trade</button>
     </div>
   </header>
 
